@@ -617,5 +617,85 @@ class VCorporateExile(unittest.TestCase):
         g, p, q = new(); u = g.unit(solo(g, p, 'v-corporate-exile')); self.assertEqual(g.power(u), 8); self.assertIn('Corpo', u['classifications'])
 
 
+class PlayLegendByCost(unittest.TestCase):
+    """Rules FAQ: 'Can I play a Legend to the field from the Legends area without using {Go Solo}? Yes, as long as the Legend has a
+    numeric cost value, you may pay its cost to play it to the field. It enters the field with lag, and in the same orientation it was
+    in the Legends area.'  CR 4.5, 4.5.1 (same orientation), 4.5.2 (Lag), 4.5.3 (Null cost cannot be played), 5.7.5."""
+    SLUG = 'goro-takemura-hands-unclean'
+
+    def acts(self, g, kind='play_legend'):
+        return [a for a in g.legal_actions() if a['action'] == kind]
+
+    def test_offered_for_every_costed_legend_at_its_printed_cost(self):
+        for slug in sorted(s for s in LEGENDS if CAT[s]['cost'] is not None):
+            with self.subTest(slug=slug):
+                g, p, q = new(); eddies(g, p, CAT[slug]['cost']); l = legend(g, p, slug)
+                self.assertEqual(self.acts(g), [{'action': 'play_legend', 'card': l['uid'], 'cost': CAT[slug]['cost']}])
+
+    def test_enters_with_lag_ready_and_cannot_attack_unlike_go_solo(self):
+        g, p, q = new(); gigs(g, q, (6, 3)); eddies(g, p, 5); l = legend(g, p, self.SLUG)
+        g.apply(self.acts(g)[0]); drive(g)
+        u = g.unit(l['uid']); self.assertIsNotNone(u); self.assertEqual(zone(g, l), 'field'); self.assertEqual(ready_eddies(g, p), 0)
+        self.assertTrue(u['lag']); self.assertTrue(u['ready']); self.assertFalse(g.can_attack(u, p, 'gigs'))
+        self.assertEqual(g.power(u), CAT[self.SLUG]['power']); self.assertEqual(u['type'], 'Legend')
+
+    def test_go_solo_still_attacks_this_turn(self):
+        g, p, q = new(); gigs(g, q, (6, 3)); eddies(g, p, 5); l = legend(g, p, self.SLUG)
+        g.apply(next(a for a in g.legal_actions() if a['action'] == 'go_solo')); drive(g)
+        self.assertTrue(g.can_attack(g.unit(l['uid']), p, 'gigs'))
+
+    def test_spent_legend_enters_spent(self):
+        g, p, q = new(); eddies(g, p, 5); l = legend(g, p, self.SLUG, ready=False)
+        g.apply(self.acts(g)[0]); drive(g)
+        u = g.unit(l['uid']); self.assertFalse(u['ready']); self.assertTrue(u['lag'])
+
+    def test_legend_spent_to_help_pay_for_itself_enters_spent(self):
+        """Adam Smasher costs 9: 8 Eddies plus the Legend itself (FAQ: a Legend may be spent for an Eddie when playing it)."""
+        g, p, q = new(); eddies(g, p, 8); l = legend(g, p, 'adam-smasher-ender-of-legends')
+        self.assertEqual(len(self.acts(g)), 1); g.apply(self.acts(g)[0])
+        while g.payment: g.apply({'action': 'pay', 'resource': l['uid']} if g.payment['remaining'] == 1 and l['ready'] else g.legal_actions()[0])
+        g.advance(); u = g.unit(l['uid']); self.assertIsNotNone(u); self.assertFalse(u['ready']); self.assertTrue(u['lag'])
+
+    def test_not_offered_when_unaffordable_facedown_or_cost_null(self):
+        g, p, q = new(); eddies(g, p, 3); legend(g, p, self.SLUG); self.assertEqual(self.acts(g), [])       # 3 Eddies + the Legend itself = 4 < 5
+        g, p, q = new(); eddies(g, p, 9); legend(g, p, self.SLUG, up=False); self.assertEqual(self.acts(g), [])       # CR 3.4.1: no card info
+        g, p, q = new(); eddies(g, p, 9); legend(g, p, 'padre-man-of-the-cross'); self.assertEqual(self.acts(g), [])      # CR 4.5.3: Null cost
+
+    def test_main_phase_only(self):
+        g, p, q = new(); eddies(g, p, 5); legend(g, p, self.SLUG); a = field(g, q, 'rockn-rockerboy')
+        g.active = q; g.attack = {'attacker': a['uid'], 'target': 'gigs'}; g.stage = 'react'; g.pending.active = q
+        self.assertEqual(self.acts(g), []); self.assertEqual(self.acts(g, 'go_solo'), [])
+
+    def test_go_solo_modifiers_do_not_apply(self):
+        """Riot Shield (+2 to use {Go Solo}), Nocturne OP55-N1 and solo_discount only change {Go Solo}."""
+        g, p, q = new(); eddies(g, p, 8); l = legend(g, p, self.SLUG); equip(g, field(g, q, 'psycho-squad'), 'riot-shield')
+        self.assertEqual(self.acts(g, 'go_solo')[0]['cost'], 7); self.assertEqual(self.acts(g)[0]['cost'], 5)
+        g.add_mod('solo_discount', l['uid'], 2); self.assertEqual(self.acts(g, 'go_solo')[0]['cost'], 5); self.assertEqual(self.acts(g)[0]['cost'], 5)
+
+    def test_riot_shield_makes_play_legend_the_only_affordable_way(self):
+        g, p, q = new(); eddies(g, p, 5); legend(g, p, self.SLUG); equip(g, field(g, q, 'psycho-squad'), 'riot-shield')
+        self.assertEqual(self.acts(g, 'go_solo'), []); self.assertEqual(len(self.acts(g)), 1)
+
+    def test_play_effects_still_trigger(self):
+        g, p, q = new(); eddies(g, p, 9); a = field(g, q, 'rockn-rockerboy'); l = legend(g, p, 'adam-smasher-ender-of-legends')
+        g.apply(self.acts(g)[0]); drive(g, {'target': a['uid']}); self.assertIsNone(g.unit(a['uid'])); self.assertIsNotNone(g.unit(l['uid']))
+
+    def test_leaving_the_field_removes_the_legend(self):
+        g, p, q = new(); eddies(g, p, 5); l = legend(g, p, self.SLUG); g.apply(self.acts(g)[0]); drive(g)
+        g.defeat(g.unit(l['uid']), p); drive(g); self.assertEqual(zone(g, l), 'removed')
+
+    def test_ai_players_see_and_can_choose_it(self):
+        from agents import GUIDE, HeuristicAgent, LLMAgent
+        g, p, q = new(); eddies(g, p, 5); l = legend(g, p, self.SLUG); equip(g, field(g, q, 'psycho-squad'), 'riot-shield')
+        actions = g.legal_actions(); obs = g.observe(p); self.assertIn('play_legend', GUIDE)
+        idx = next(i for i, a in enumerate(actions) if a['action'] == 'play_legend')
+        seen = []
+        class Fake(LLMAgent):
+            def complete(self, prompt): seen.append(prompt); return '{"action_id":"%d"}' % idx
+        self.assertEqual(Fake().choose(obs, actions), idx); self.assertIn('play_legend', seen[0])
+        # With Go Solo priced out, the offline agent prefers developing the Legend over ending the turn.
+        self.assertEqual(actions[HeuristicAgent(0).choose(obs, actions)]['action'], 'play_legend')
+
+
 if __name__ == '__main__':
     unittest.main()

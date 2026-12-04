@@ -8,6 +8,7 @@ The engine resolves all rules. You will be asked again after each choice; playin
 Win with at least 7 Gig dice at the start of your turn (immediately during overtime). Dice COUNT wins, not Street Cred. Street Cred is the sum of values used by abilities.
 Sell once per turn to develop reusable resources. Face-down Legends are hidden even from you. Pay by spending ready Eddies or eligible Legends. Preserve useful activated Legends when paying.
 Play multiple affordable cards and attack when advantageous. Assess opponent reaction resources and Blockers. Units enter with Lag. Attack targets and effects are already validated by the engine.
+A face-up Legend with a printed cost can be put on the field two ways: "go_solo" enters it ready and able to attack this turn; "play_legend" pays the same printed cost (no Go Solo extras such as Riot Shield's +2) but it enters with Lag and in the orientation it had, so it cannot attack this turn. Prefer go_solo unless play_legend is cheaper or go_solo is not offered. Either way the Legend stops being usable from the Legends area.
 Choose strategy, never invent rules, costs, effects, or hidden information. Return exactly {"action_id":"the ID"}.'''
 class AgentError(RuntimeError):pass
 
@@ -117,6 +118,8 @@ class HeuristicAgent:
             if k=='sell':
                 c=cards[a['card']];return 100-(c.get('power') or 0)/5 if len(friendly['eddies'])<12 else -1
             if k=='go_solo':return 85
+            if k=='play_legend':
+                c=cards[a['card']];return 62+(c.get('power') or 0)/4-c['cost']/5
             if k=='call':return 65
             if k=='activate':return 40
             if k=='play':
