@@ -60,9 +60,10 @@ class Rules(unittest.TestCase):
     def test_one_sell_only(self):
         g=started();a=next(a for a in g.legal_actions() if a['action']=='sell');g.apply(a)
         self.assertFalse(any(a['action']=='sell' for a in g.legal_actions()))
-    def test_effect_sell_counts(self):
-        g=started();p=g.active;g.auto_task(g.task(p,'bootleg'));self.assertTrue(g.sold)
-        self.assertFalse(any(a['action']=='sell' for a in g.legal_actions()))
+    def test_effect_sell_does_not_use_sell_for_turn(self):
+        # Rule 11.12.2.2: an effect that says "Sell" is not the Sell for Turn action.
+        g=started();p=g.active;g.auto_task(g.task(p,'bootleg'));self.assertFalse(g.sold)
+        self.assertTrue(any(a['action']=='sell' for a in g.legal_actions()))
     def test_multiple_cards_same_turn(self):
         g=started();p=g.active
         for _ in range(12):put(g,p,'rockn-rockerboy','eddies',face_up=False)

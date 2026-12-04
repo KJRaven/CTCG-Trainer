@@ -31,7 +31,7 @@ Linux/macOS: install Python and venv support, then run `sh start.sh` and open th
 
 Models receive their own hand, public information, current effects and an enumerated **legal-action menu**. Face-down Legends, rival hands and deck order are hidden. Revealed sales are retained as public information. Card instance IDs are opaque. Models choose an action ID; they cannot set stats, change costs, draw arbitrary cards or mutate state.
 
-The engine validates every choice and applies it transactionally, checks card/die conservation, then produces the next menu. It keeps asking for choices through the same turn, allowing multiple card plays, payments, attacks and reactions until the player ends the turn. Selling for turn and Calling have their specific per-turn limits. Effect selling follows current rule 11.12.2.2 and consumes the sell-for-turn allowance.
+The engine validates every choice and applies it transactionally, checks card/die conservation, then produces the next menu. It keeps asking for choices through the same turn, allowing multiple card plays, payments, attacks and reactions until the player ends the turn. Selling for turn and Calling have their specific per-turn limits. Effect selling follows current rule 11.12.2.2: it is not the Sell for Turn action and does not consume that allowance.
 
 Setup, mulligans, asymmetric first-turn resources, Gig rolls, RAM, payments, Lag, reaction windows, Blocker, Quick Programs, fight outcomes, equipment, pending trigger ordering, Gig theft, deck-out and overtime are resolved in code. Conditional trigger checks happen at resolution. Fight losers are defeated before fight-trigger effects resolve. Gigs are stolen by count based on power, independently of their face values.
 
