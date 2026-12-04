@@ -15,7 +15,7 @@ The engine uses the publisher's comprehensive rules revision of **October 29, 20
 5. For AI play, start your existing Ollama service. Enter its URL and the exact model name for each player. **List installed models** checks `/api/tags`. You may use two different models on one Ollama service or two separate services. Select **Two local models**.
 6. Paste deck lists or choose `.txt` files; click **Validate**. You need `ready: true` for both decks. Then start the search.
 
-Ollama and model weights are not bundled. Use `ollama list` to see your installed names; copy them exactly, including tags. If Ollama is already running, do not start another instance. For a service on another PC, enter its reachable LAN address, such as `http://192.168.1.200:11434`, and configure that service's access separately. The dashboard itself binds only to localhost.
+Ollama and model weights are not bundled. Use `ollama list` to see your installed names; copy them exactly, including tags. If Ollama is already running, do not start another instance. For a service on another PC, enter its reachable LAN address, such as `http://192.168.1.200:11434`, and configure that service's access separately. The dashboard itself listens on all interfaces by default; set `REDLINE_TOKEN` for a login or `--host 127.0.0.1` for localhost only (see the top-level README's Security section).
 
 ### Claude or OpenAI instead of Ollama
 

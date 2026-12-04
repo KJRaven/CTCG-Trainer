@@ -1,5 +1,5 @@
 """Local Redline dashboard. Run: python app.py"""
-import json,threading
+import argparse,hmac,ipaddress,json,os,threading
 from datetime import datetime,timezone
 from pathlib import Path
 from urllib.request import build_opener,ProxyHandler
@@ -11,7 +11,7 @@ from coverage import SUPPORTED,ENGINE_VERSION,RULES_VERSION
 from decks import parse,validate
 from optimizer import Search
 ROOT=Path(__file__).resolve().parent
-app=Flask(__name__);app.config['MAX_CONTENT_LENGTH']=300000
+app=Flask(__name__);app.config['MAX_CONTENT_LENGTH']=300000;app.config['AUTH_TOKEN']=None;app.config['LOCAL_ONLY']=True
 lock=threading.Lock();worker=None;cancel=threading.Event();current=None
 
 def endpoint(value):
@@ -19,6 +19,28 @@ def endpoint(value):
     u=urlparse(value)
     if u.scheme not in ('http','https') or not u.hostname or u.username or u.password:raise ValueError('Use an HTTP(S) Ollama URL without credentials')
     return value.rstrip('/')
+
+def is_loopback(host):
+    if host=='localhost':return True
+    try:return ipaddress.ip_address(host).is_loopback
+    except ValueError:return False
+
+def request_token():
+    auth=request.authorization
+    if auth and auth.type=='basic':return auth.password or ''
+    header=request.headers.get('Authorization','')
+    return header[7:].strip() if header[:7].lower()=='bearer ' else ''
+
+@app.before_request
+def guard():
+    token=app.config['AUTH_TOKEN']
+    if token:
+        if not hmac.compare_digest(request_token().encode(),token.encode()):
+            return jsonify(error='Authentication required'),401,{'WWW-Authenticate':'Basic realm="Redline4 dashboard"'}
+    elif app.config['LOCAL_ONLY']:
+        # Loopback-only mode: reject foreign Host headers (DNS-rebinding defence).
+        host=(request.host or '').rsplit(':',1)[0].strip('[]')
+        if not is_loopback(host):return jsonify(error='Host not allowed; dashboard is localhost-only'),403
 
 @app.before_request
 def local_origin():
@@ -99,6 +121,19 @@ def transcript(run_id,match_id):
     if len(match_id)!=32 or any(c not in '0123456789abcdef' for c in match_id):raise ValueError('Invalid match ID')
     return send_from_directory(run_path(run_id)/'matches',match_id+'.json',as_attachment=True)
 
-if __name__=='__main__':
-    print('Open http://127.0.0.1:5000 — keep this terminal open')
-    app.run(host='0.0.0.0',port=5000,debug=False,threaded=True)
+def main(argv=None):
+    ap=argparse.ArgumentParser(description='Redline4 dashboard (listens on all interfaces by default)')
+    ap.add_argument('--host',default=os.environ.get('REDLINE_HOST','0.0.0.0'),help='Interface to bind (default 0.0.0.0, reachable from your network). Use 127.0.0.1 for localhost-only.')
+    ap.add_argument('--port',type=int,default=int(os.environ.get('REDLINE_PORT','5000')))
+    a=ap.parse_args(argv)
+    token=os.environ.get('REDLINE_TOKEN','').strip()
+    if token and len(token)<12:raise SystemExit('REDLINE_TOKEN must be at least 12 characters (or unset it to disable login).')
+    exposed=not is_loopback(a.host)
+    app.config['LOCAL_ONLY']=not exposed
+    app.config['AUTH_TOKEN']=token or None
+    if token:print('Login required: use any username and the REDLINE_TOKEN value as the password. Traffic is plain HTTP.')
+    elif exposed:print(f'WARNING: dashboard is open to the network on {a.host}:{a.port} with NO login. Anyone who can reach this port can start runs and download results. Set REDLINE_TOKEN to require a password, or use --host 127.0.0.1.')
+    print(f'Open http://127.0.0.1:{a.port} — keep this terminal open')
+    app.run(host=a.host,port=a.port,debug=False,threaded=True)
+
+if __name__=='__main__':main()

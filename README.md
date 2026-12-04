@@ -46,7 +46,7 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-Both start scripts create a `.venv`, install Flask, and run `app.py`. Then open **http://127.0.0.1:5000** and keep the terminal open. Run output is written to `tcg_ai/Redline4/runs/<timestamp>/` (git-ignored).
+Both start scripts create a `.venv`, install Flask, and run `app.py`. Then open **http://127.0.0.1:5000** and keep the terminal open. The dashboard listens on all interfaces by default; see [Security](#security-read-before-exposing-the-dashboard) to set a password or restrict it to localhost. Run output is written to `tcg_ai/Redline4/runs/<timestamp>/` (git-ignored).
 
 ### First run: offline smoke test (no Ollama needed)
 
@@ -94,19 +94,27 @@ cd tcg_ai/Redline4
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-The 40 tests pass in about 15 seconds and do not need Ollama.
+The suite (about 490 tests, including the dashboard security tests) passes in about 20 seconds and does not need Ollama. Run it from `tcg_ai/Redline4` with `python -m unittest discover -s tests` after `pip install -r requirements.txt`.
 
 ## Security: read before exposing the dashboard
 
-**The dashboard is not localhost-only and has no login.** `app.py` binds to `0.0.0.0:5000`, so it is reachable from any device that can reach your machine's network address (verified: it answers on the machine's non-loopback IP as well as `127.0.0.1`), even though the startup message prints `127.0.0.1`. There is no authentication.
+**By default the dashboard listens on all network interfaces (`0.0.0.0:5000`) with no login**, so any device that can reach your machine can use it. On startup it prints a warning saying so. Anyone who can reach the port can start runs, make your machine send requests to the Ollama URL they supply, and download saved runs. A check that rejects browser requests with a foreign `Origin` header is the only other protection.
 
-Anyone who can reach the port can start runs, make your machine send requests to the Ollama URL they supply, and read or download saved runs. The only protection is a check that rejects browser requests carrying a foreign `Origin` header; it does not stop other clients.
+Choose one of these:
 
-Until this is changed in the code:
+- **Require a password:** set `REDLINE_TOKEN` (at least 12 characters) before starting. Every request then needs it: browsers show a sign-in prompt (any username, token as the password) and scripts can send `Authorization: Bearer <token>`. The comparison is constant-time.
 
-- Run it only on a trusted private network, or block inbound port 5000 with your OS firewall.
-- Do not port-forward it or deploy it on a public host.
-- If you need remote access, put it behind an authenticated reverse proxy or an SSH tunnel and firewall the port.
+  ```sh
+  REDLINE_TOKEN='a-long-random-secret' python app.py
+  # PowerShell: $env:REDLINE_TOKEN='a-long-random-secret'; python app.py
+  ```
+
+- **Localhost only:** `python app.py --host 127.0.0.1` (or `REDLINE_HOST=127.0.0.1`). Foreign `Host` headers are then rejected too (DNS-rebinding guard).
+- **Otherwise:** use it only on a trusted private network, or block inbound port 5000 with your OS firewall.
+
+`--port` / `REDLINE_PORT` change the port. Traffic is plain HTTP, so the token is sent unencrypted; for untrusted networks use an SSH tunnel or TLS reverse proxy, and never port-forward it or deploy it on a public host. Treat the token like a password.
+
+API keys (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`) are read only from environment variables on the host. They are never entered in the UI, stored, or returned by any endpoint; a test covers this.
 
 ## Deployment
 
@@ -118,5 +126,5 @@ There is no production deployment story: Redline4 is a single-user local researc
 - **`ensurepip` / venv errors on Linux:** install `python3-venv`.
 - **Model not found:** copy the name exactly from `ollama list`, including the tag.
 - **Deck rejected as unsupported:** it contains cards not yet implemented; the validator lists them. Use the decks in `decks/` as a starting point.
-- **Port 5000 in use:** the port is hard-coded in `app.py`; stop the other service.
+- **Port 5000 in use:** pass `--port 5001` (or set `REDLINE_PORT`), or stop the other service.
 - **Invalid-response stops:** after three invalid or truncated model replies the run stops by design; try a stronger model or longer timeout.
