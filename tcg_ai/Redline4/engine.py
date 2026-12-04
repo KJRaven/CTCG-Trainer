@@ -441,7 +441,7 @@ class Game(CardsExt):
             else:self.players[p]['trash'].append(c)
         elif op=='bootleg':
             if self.players[p]['deck']:
-                self.sold=True  # Current rule 11.12.2.2: effect selling counts as Sell for Turn.
+                # Rule 11.12.2.2: selling via an effect is not the 'Sell for Turn' action, so self.sold is untouched.
                 c=self.players[p]['deck'].pop();c.update(face_up=False,ready=True);self.players[p]['eddies'].append(c)
             if {g['value']%2 for g in self.players[p]['gigs']}=={0,1}:self.draw(p,2)
         elif op=='spend_all':
