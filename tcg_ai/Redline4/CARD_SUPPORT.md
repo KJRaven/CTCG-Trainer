@@ -1,6 +1,6 @@
 # Card implementation coverage
 
-All 152 catalog entries are included in `cyberpunk_tcg_cards.json`. 150 are enabled in simulation. Other cards are rejected, never treated as vanilla cards. Construction legality and implemented coverage are separate checks. Interpretations of ambiguous text are in `CARD_NOTES.md`.
+All 152 catalog entries are included in `cyberpunk_tcg_cards.json`. 151 are enabled in simulation. Other cards are rejected, never treated as vanilla cards. Construction legality and implemented coverage are separate checks. Interpretations of ambiguous text are in `CARD_NOTES.md`; per-card text sources are in `validation/CARD_SOURCES.md`.
 
 ## Legends
 
@@ -124,6 +124,7 @@ All 152 catalog entries are included in `cyberpunk_tcg_cards.json`. 150 are enab
 - Sandevistan
 - Satori: Sword of Saburo
 - Tetratronic Rippler
+- The Relic: Experimental Biochip
 - Zetatech Berserk
 - Zetatech Faceplate
 
@@ -167,4 +168,3 @@ All 152 catalog entries are included in `cyberpunk_tcg_cards.json`. 150 are enab
 ## Not implemented
 
 - Rebecca: Having a Moment
-- The Relic: Experimental Biochip

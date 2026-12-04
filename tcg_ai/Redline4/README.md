@@ -2,7 +2,7 @@
 
 This release runs complete games, imports and validates starting decks, connects two local Ollama models, automatically proposes legal one-card swaps, compares candidates, and exports a ranked deck list with match transcripts.
 
-**Scope: 150 implemented cards out of the supplied 152-card catalog.** The remaining cards (Rebecca: Having a Moment and The Relic: Experimental Biochip) lack usable rules text and are rejected. Unsupported cards are rejected before playing, even when their real-game deck is legal. The included starter decks are legal under the pinned construction rules and use implemented cards. They are test starting points, not established tournament-winning lists. The original imported example decks may contain unsupported cards; the validator lists them explicitly.
+**Scope: 151 implemented cards out of the supplied 152-card catalog.** The one remaining card, Rebecca: Having a Moment, is a text-less promo and is rejected. Unsupported cards are rejected before playing, even when their real-game deck is legal. The included starter decks are legal under the pinned construction rules and use implemented cards. They are test starting points, not established tournament-winning lists. The original imported example decks may contain unsupported cards; the validator lists them explicitly.
 
 The engine uses the publisher's comprehensive rules revision of **October 29, 2026**, and the supplied card catalog snapshot. It does not automatically certify future formats, bans or errata. See `rules_provenance.json` and `CARD_SUPPORT.md`. Having card text in JSON does **not** mean its effect is implemented.
 
@@ -90,7 +90,7 @@ Replays require the matching engine/rules version and catalog checksum. State ha
 
 ## What remains outside this release
 
-- Resolve the 3 unsupported cards (see `CARD_SUPPORT.md`) once their official text is confirmed.
+- Rebecca: Having a Moment has no published rules text and stays unsupported.
 - Establish tournament competitiveness against a broad current metagame with strong local-model play and larger independent samples.
 - Support formats/errata beyond the pinned snapshot, automatic interrupted-search resume, multi-card mutations and exhaustive deck-size/combination search.
 - Run with your installed local models. Development checks used heuristic agents and a mock Ollama HTTP service; no benchmark from your models is claimed.

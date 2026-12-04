@@ -182,9 +182,8 @@ class DexterDeShawnOneLastChance(unittest.TestCase):
         g.unit(u)['lag'] = False; attack(g, u, 'gigs', {'gig': gid(g, p, 6), 'value': 4}); self.assertEqual(val(g, gid(g, p, 6)), 4)
 
     def test_defeated_when_i_have_no_gigs(self):
-        """BUG? No Gigs = 0 Street Cred, so 0 vs a rival's 12 differs by 10+ and Dexter should draw 2.  engine.auto_task('dexter_defeated') needs cred() >= 0 for both
-        players (cred() is -1 when a player has no Gigs)."""
-        g, p, q = new(); gigs(g, q, (20, 12)); u = field(g, p, 'dexter-deshawn-one-last-chance'); n = hand_n(g, p); g.defeat(u, p); drive(g); self.assertEqual(hand_n(g, p), n + 2)
+        """Rule 5.11.4: no Gigs = Null Street Cred, which is not a number, so there is no difference of 10 and Dexter does not draw."""
+        g, p, q = new(); gigs(g, q, (20, 12)); u = field(g, p, 'dexter-deshawn-one-last-chance'); n = hand_n(g, p); g.defeat(u, p); drive(g); self.assertEqual(hand_n(g, p), n)
 
     def test_defeated_draw_two_when_street_cred_differs_by_ten(self):
         for mine, theirs, drew in ((3, 13, 2), (3, 12, 0), (13, 3, 2), (12, 3, 0)):
@@ -238,10 +237,9 @@ class FieldOperator(unittest.TestCase):
             with self.subTest(cred=v):
                 g, p, q = new(); gigs(g, p, (6, v)); n = hand_n(g, p); cast(g, p, 'field-operator'); self.assertEqual(hand_n(g, p), n + drew)
 
-    def test_no_gigs_is_an_even_street_cred_of_zero(self):
-        """BUG? (rules question) With no Gigs my Street Cred is 0, an even number.  engine requires cred() >= 0 (cred() is -1 for no Gigs),
-        so the same 'no Gigs' state is 0 for Royce/Minotaur-style comparisons elsewhere but never even here."""
-        g, p, q = new(); n = hand_n(g, p); cast(g, p, 'field-operator'); self.assertEqual(hand_n(g, p), n + 1)
+    def test_no_gigs_is_not_an_even_street_cred(self):
+        """Rule 5.11.4: no Gigs = Null Street Cred, neither even nor odd."""
+        g, p, q = new(); n = hand_n(g, p); cast(g, p, 'field-operator'); self.assertEqual(hand_n(g, p), n)
 
     def test_cred_is_the_sum_of_gig_values(self):
         g, p, q = new(); gigs(g, p, (6, 3), (8, 3)); n = hand_n(g, p); cast(g, p, 'field-operator'); self.assertEqual(hand_n(g, p), n + 1)       # 3 + 3 = 6

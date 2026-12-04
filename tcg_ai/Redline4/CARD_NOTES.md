@@ -2,9 +2,9 @@
 
 The comprehensive rules text was not available to the implementer (the rules host is blocked from the build container), so these readings of the printed card text are choices to confirm against the official rules and card databases.
 
-Not implemented: **Rebecca: Having a Moment** (catalog has no rules text), **The Relic: Experimental Biochip** (text says "this Unit" and has no equip line, so its trigger timing is unclear).
+Not implemented: **Rebecca: Having a Moment** (a text-less promo with nothing to implement).
 
-- Street Cred: a player with no Gigs has 0 Street Cred everywhere (comparisons, even/odd, Dexter, Minotaur, Towerfall).
+- Street Cred: a player with no Gigs has Null Street Cred (rule 5.11.4): below every number, neither even nor odd, and no 10-point difference for Dexter.
 - "Look at a friendly face-down Legend" records the Legend as known to its owner; it stays face-down and hidden from the rival.
 - Johnny Silverhand: Rocking Renegade: the cost reduction has no stated minimum, so it can reach 0.
 - Kerry Eurodyne: Axe, Attitude, Audience: the min/max draw checks the value that stands after the optional reroll only.

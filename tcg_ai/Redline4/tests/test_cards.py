@@ -103,3 +103,12 @@ class Jackie(unittest.TestCase):
     def test_jackie_declined(self):
         g,u,j=self.setup();g.apply(next(a for a in g.legal_actions() if a['choice'].get('skip')));settle(g)
         self.assertIsNone(g.unit(u['uid']))
+
+class FaqFixes(unittest.TestCase):
+    def test_hanako_swap_needs_gigs_on_both_sides(self):
+        g=started();p=g.active;put(g,p,'hanako-arasaka-daughter-of-the-emperor','legends')
+        self.assertFalse(any(a['action']=='activate' for a in g.legal_actions()))
+        gig(g,1-p,12,3);self.assertTrue(any(a['action']=='activate' for a in g.legal_actions()))
+    def test_goro_needs_a_friendly_legend_for_plus_five(self):
+        g=started();p=g.active;g.players[p]['legends']=[];u=put(g,p,'goro-takemura-losing-his-way')
+        g.auto_task(g.task(p,'goro_power',source=u));self.assertEqual(g.power(u),u['power'])

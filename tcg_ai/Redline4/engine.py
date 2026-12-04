@@ -53,7 +53,7 @@ class Game(CardsExt):
     def faceups(self,p):return self.players[p]['field']+[c for c in self.players[p]['legends'] if c['face_up']]
     def gigs(self):return [(p,g) for p in range(2) for g in self.players[p]['gigs']]
     def gig(self,uid):return next(((p,g) for p,g in self.gigs() if g['uid']==uid),(None,None))
-    def cred(self,p):return sum(g['value'] for g in self.players[p]['gigs'])
+    def cred(self,p):return sum(g['value'] for g in self.players[p]['gigs']) if self.players[p]['gigs'] else -1  # -1 is Null Street Cred (rule 5.11.4): below 0, neither even nor odd
     def pairs(self,p):return sum(n//2 for n in Counter(g['value'] for g in self.players[p]['gigs']).values())
     def minimum(self,p):return sum(g['value']==1 for g in self.players[p]['gigs'])
     def has(self,c,slug):return c['id']==slug or any(g['id']==slug for g in c['gear'])
@@ -187,7 +187,7 @@ class Game(CardsExt):
                 if c['go_solo'] and self.cost(c,p,True)<=resources:out.append({'action':'go_solo','card':c['uid'],'cost':self.cost(c,p,True)})
             for c in self.faceups(p):
                 if not c['ready'] or (c in self.players[p]['field'] and c['lag']):continue
-                if c['id'] in ('muamar-reyes-el-capita-n','hanako-arasaka-daughter-of-the-emperor'):out.append({'action':'activate','card':c['uid']})
+                if c['id']=='muamar-reyes-el-capita-n' or c['id']=='hanako-arasaka-daughter-of-the-emperor' and self.players[0]['gigs'] and self.players[1]['gigs']:out.append({'action':'activate','card':c['uid']})
             out+=self.ext_abilities(p,False)
             forced=self.forced_units(p)
             if any(a['action']=='attack' and a['card'] in forced for a in out):out=[a for a in out if a['action']!='end_turn']
@@ -318,7 +318,7 @@ class Game(CardsExt):
         if slug=='nocturne-op55-n1':return [t('nocturne')]
         if slug=='pyramid-song':return [t('pyramid')]
         if slug=='towerfall':return [t('towerfall')]
-        if slug=='safety-override':return [t('safety')]
+        if slug=='safety-override':return [self.pick(p,'units','safety_set',side=p)]
         if slug=='reboot-optics':return [t('reboot')]
         return self.ext_program_tasks(p,c)
     def task_choices(self,t):
@@ -415,7 +415,7 @@ class Game(CardsExt):
         if op=='draw':self.draw(p,t.get('n',1))
         elif op=='hanako_start':self.draw(p,self.pairs(p))
         elif op=='dexter_defeated':
-            if abs(self.cred(p)-self.cred(1-p))>=10:self.draw(p,2)
+            if self.cred(p)>=0 and self.cred(1-p)>=0 and abs(self.cred(p)-self.cred(1-p))>=10:self.draw(p,2)
         elif op=='squadron_end':
             current=self.unit(source['uid']) or source
             if not current['ready']:self.flow.insert(0,self.task(p,'ready_legend'))
@@ -424,13 +424,14 @@ class Game(CardsExt):
             if c is not None:self.defeat(c,self.card(c['uid'])[1])
         elif op=='conditional_draw':
             condition=t['condition']
-            if condition=='even' and self.cred(p)%2==0:self.draw(p)
+            if condition=='even' and self.cred(p)>=0 and self.cred(p)%2==0:self.draw(p)
             if condition=='swordwise':
                 current=self.unit(source['uid']) or source
                 if self.power(current)>=5:self.draw(p)
         elif op=='lucyna_call':self.draw(p,2 if self.minimum(p)>=2 else 1)
         elif op=='goro_power':
-            if all(c['face_up'] for c in self.players[p]['legends']) and self.unit(source['uid']):self.add_mod('power',source['uid'],5)
+            legends=self.players[p]['legends']+[c for c in self.players[p]['field'] if c['type']=='Legend']
+            if legends and all(c['face_up'] for c in legends) and self.unit(source['uid']):self.add_mod('power',source['uid'],5)
         elif op=='minotaur':
             if self.cred(p)>self.cred(1-p):self.flow.insert(0,self.task(p,'defeat',side=1-p,max_power=5))
         elif op=='oda':self.flow.insert(0,self.task(p,'oda_choose',n=self.pairs(p)))
@@ -463,7 +464,6 @@ class Game(CardsExt):
                     n=len(self.players[i]['deck'])-before[i]
                     if n:moved[i]+=self.players[i]['deck'][:n];del self.players[i]['deck'][:n]
             for i,xs in moved.items():self.rng.shuffle(xs);self.players[i]['deck'][0:0]=xs
-        elif op=='safety':self.add_mod('safety',str(p))
         elif op=='reboot':self.add_mod('reboot',str(1-p))
         else:
             fn=getattr(self,'x_'+op,None)
@@ -480,7 +480,7 @@ class Game(CardsExt):
                 if t['op']=='towerfall' and self.cred(t['p'])<self.cred(1-t['p']):
                     self.flow.pop(0);self.flow[0:0]=self.modal_tasks(t['p'],'towerfall','power')+self.modal_tasks(t['p'],'towerfall','bottom');continue
                 # Pop automatic operations before executing so newly inserted steps stay first.
-                auto={'dexter_defeated','squadron_end','hanako_start','defeat_fixed','draw','conditional_draw','lucyna_call','goro_power','minotaur','oda','ready','finish_program','bootleg','spend_all','free_call_if_min','power_all','bottom_all_zero','safety','reboot'}
+                auto={'dexter_defeated','squadron_end','hanako_start','defeat_fixed','draw','conditional_draw','lucyna_call','goro_power','minotaur','oda','ready','finish_program','bootleg','spend_all','free_call_if_min','power_all','bottom_all_zero','reboot'}
                 if t['op'] in auto or hasattr(self,'x_'+t['op']):self.flow.pop(0);self.auto_task(t);continue
                 if self.task_choices(t):return
                 if hasattr(self,'c_'+t['op']):self.flow.pop(0);self.fizzle(t);continue
@@ -519,7 +519,7 @@ class Game(CardsExt):
             reboot[p]=bool(effects)
             self.mods=[m for m in self.mods if m not in effects]
         for p,loser,opponent,opower in losers:
-            safety=[m for m in self.mods if m['kind']=='safety' and m['uid']==str(p)]
+            safety=[m for m in self.mods if m['kind']=='safety' and m['uid']==loser['uid']]
             for _ in safety:
                 if opower>0:self.enqueue(p,'defeat_fixed',source=loser,target=opponent['uid'])
             self.mods=[m for m in self.mods if m not in safety]

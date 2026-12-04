@@ -475,13 +475,20 @@ class SafetyOverride(unittest.TestCase):
     """{Quick} The next time a friendly Unit loses a fight this turn, defeat the opposing rival Unit."""
     def test_loser_takes_the_winner_with_it(self):
         g, p, q = new(); a = field(g, p, 'rockn-rockerboy', power=1); b = field(g, q, 'rockn-rockerboy', power=5, ready=False)
-        cast(g, p, 'safety-override'); attack(g, a['uid'], b['uid'])
+        cast(g, p, 'safety-override', {'target': a['uid']}); attack(g, a['uid'], b['uid'])
         self.assertIsNone(g.unit(a['uid'])); self.assertIsNone(g.unit(b['uid']))
+
+    def test_only_the_chosen_unit_counts(self):
+        """FAQ: you choose a friendly Unit on resolution; another Unit losing a fight does not trigger it."""
+        g, p, q = new(); a = field(g, p, 'rockn-rockerboy', power=1); c = field(g, p, 'rockn-rockerboy', power=1)
+        b = field(g, q, 'rockn-rockerboy', power=5, ready=False); d = field(g, q, 'rockn-rockerboy', power=5, ready=False)
+        cast(g, p, 'safety-override', {'target': c['uid']}); attack(g, a['uid'], b['uid'])
+        self.assertIsNone(g.unit(a['uid'])); self.assertIsNotNone(g.unit(d['uid']))
 
     def test_not_triggered_by_a_win_and_stays_for_the_next_loss(self):
         g, p, q = new(); a = field(g, p, 'rockn-rockerboy'); b = field(g, q, 'secondhand-bombus', power=1, ready=False)
         c = field(g, p, 'secondhand-bombus', power=1); d = field(g, q, 'rockn-rockerboy', power=5, ready=False)
-        cast(g, p, 'safety-override'); attack(g, a['uid'], b['uid']); self.assertIsNotNone(g.unit(a['uid']))
+        cast(g, p, 'safety-override', {'target': c['uid']}); attack(g, a['uid'], b['uid']); self.assertIsNotNone(g.unit(a['uid']))
         attack(g, c['uid'], d['uid']); self.assertIsNone(g.unit(c['uid'])); self.assertIsNone(g.unit(d['uid']))
 
 
@@ -610,7 +617,7 @@ class StreetCredEdgeCases(unittest.TestCase):
         """BUG? 'loses a fight': a 0 power vs 0 power fight defeats neither Unit (see test_rules.test_zero_power_tie_defeats_neither), so neither lost.
         engine.fight() lists both Units as losers on any tie, so Safety Override defeats the rival Unit anyway."""
         g, p, q = new(); a = field(g, p, 'secondhand-bombus'); b = field(g, q, 'secondhand-bombus', ready=False)
-        cast(g, p, 'safety-override'); attack(g, a['uid'], b['uid']); self.assertIsNotNone(g.unit(b['uid']))
+        cast(g, p, 'safety-override', {'target': a['uid']}); attack(g, a['uid'], b['uid']); self.assertIsNotNone(g.unit(b['uid']))
 
 
 class TrustNoOne(unittest.TestCase):
@@ -964,3 +971,15 @@ class ZetatechFaceplate(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TheRelic(unittest.TestCase):
+    """(Equip to a friendly Unit or face-up Legend.) {Defeated} Play another Unit with cost 9 or less from your trash for free. Then, bottom-deck this Unit.
+    Printed card per validation/CARD_SOURCES.md; the catalog text omits the equip line."""
+    def test_defeated_host_replays_another_unit_then_goes_to_the_bottom(self):
+        g, p, q = new(); host = field(g, p, 'rockn-rockerboy'); equip(g, host, 'the-relic-experimental-biochip')
+        dead = put(g, p, 'psycho-squad', 'trash'); big = put(g, p, 'adam-smasher-metal-over-meat', 'trash')
+        g.defeat(g.unit(host['uid']), p); drive(g, {'target': dead['uid']})
+        self.assertEqual(zone(g, card(g, dead['uid'])), 'field'); self.assertEqual(zone(g, card(g, host['uid'])), 'deck')
+        self.assertEqual(g.players[p]['deck'][0]['uid'], host['uid']); self.assertEqual(zone(g, card(g, big['uid'])), 'trash')
+        g.check()
