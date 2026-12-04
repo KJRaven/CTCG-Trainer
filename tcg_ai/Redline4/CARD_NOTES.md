@@ -1,6 +1,6 @@
 # Interpretation notes for newer cards
 
-The comprehensive rules text was not available to the implementer (the rules host is blocked from the build container), so these readings of the printed card text are choices to confirm against the official rules and card databases.
+Card text was checked against cyberpunktcg.com and the official by-card Rules FAQ (updated 2026-11-09); see `validation/CARD_SOURCES.md`. Where the card text alone was ambiguous, the FAQ ruling decides, listed below.
 
 Not implemented: **Rebecca: Having a Moment** (a text-less promo with nothing to implement).
 
@@ -17,4 +17,5 @@ Not implemented: **Rebecca: Having a Moment** (a text-less promo with nothing to
 - Fool on the Hill, Shattered Memories and Gunpoint Diplomacy offer their rival/each-player choices as decision prompts to the correct player.
 - Valentino Guerrera: the catalog text only lets it attack ready Units with {Blocker}; the Unit is not itself a Blocker.
 - Safety Override triggers only when the Unit is actually defeated in the fight (a 0 vs 0 fight defeats neither).
-- Open rules question: whether a face-up Legend may be spent to pay for its own Go Solo cost is unresolved (currently allowed; one test is marked expectedFailure pending the rule citation).
+- Rules FAQ rulings applied to the newer cards: Alt Cunningham: Soulkiller Architect's discount is fixed when it resolves and stacks per activation, and also applies to its own replay; Appetite for Destruction names a friendly Unit on resolution; Evelyn Parker's must-attack lasts all turn; Jackie Welles: Pour One Out For Me, Yorinobu Arasaka: Embracing Destruction, Yorinobu Arasaka: Steel Dragon and Rogue Amendiares: Queen of the Afterlife count the first qualifying event each turn even if the card was not yet in play; Maelstrom Goons triggers once per Gig stolen; The Relic bottom-decks only the defeated host; Kiroshi Optics must look; Overwatch, River Ward, Dum Dum, Dexter, Padre and Wakako can be used or chosen even when their effect then finds no target; Misty may name Legend; a face-up Legend may help pay its own Go Solo cost (FAQ, CR 5.7.2 and 11.11.1).
+- Not implemented: playing a Legend without Go Solo by paying its numeric cost (FAQ allows it; it enters with Lag in its Legends-area orientation).

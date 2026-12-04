@@ -70,9 +70,9 @@ ABILITY = {
 }
 GEAR_ABILITY = {'overwatch-panam-s-gift': [('overwatch', 1, True)]}
 CALL_MODES = {  # kind -> list of (mode, available(game,p))
-    'dexter-deshawn-off-the-grid': ('power', lambda g, p: bool(g.players[p]['field'])),
-    'padre-man-of-the-cross': ('spend', lambda g, p: bool(g.players[1 - p]['field'])),
-    'wakako-okada-peace-and-harmony': ('power', lambda g, p: bool(g.players[1 - p]['field'])),
+    'dexter-deshawn-off-the-grid': ('power', lambda g, p: True),  # FAQ: may choose it with no Unit to affect
+    'padre-man-of-the-cross': ('spend', lambda g, p: True),
+    'wakako-okada-peace-and-harmony': ('power', lambda g, p: True),
 }
 
 
@@ -147,7 +147,8 @@ class CardsExt:
         if z == 'legends_up': return [c for c in P[owner]['legends'] if c['face_up']]
         if z == 'host_gear': return list(self.card(t['host'])[0]['gear'])
         if z == 'gigs':
-            return [g for g in P[owner]['gigs'] if g['value'] not in t.get('not_values', []) and (not t.get('only_max') or g['value'] == g['sides'])]
+            return [g for g in P[owner]['gigs'] if g['value'] not in t.get('not_values', []) and (not t.get('only_max') or g['value'] == g['sides'])
+                    and ('allowed' not in t or g['uid'] in t['allowed'])]
         raise ValueError('Unknown zone ' + z)
 
     def match(self, c, s):
@@ -305,8 +306,8 @@ class CardsExt:
                 and any(x['id'] == 'viktor-vektor-drop-your-illusions' for x in self.players[p]['field']):
             n = max(1, n - 3)
         if c['type'] == 'Program':
-            for m in self.mods:
-                if m['kind'] == 'program_discount' and m['uid'] == str(p): n = max(1, n - self.minimum(p)); break
+            cut = sum(m['amount'] for m in self.mods if m['kind'] == 'program_discount' and m['uid'] == str(p))
+            if cut: n = max(1, n - cut)
         return n
 
     def ext_power(self, c, opp):
@@ -362,8 +363,9 @@ class CardsExt:
 
     def ext_blue_play(self, p, c):
         if c['color'] == 'Blue' and c['type'] in ('Unit', 'Gear') and ('jpour', p) not in self.once:
+            self.once.add(('jpour', p))  # FAQ: the first Blue Unit/Gear counts even if Jackie is not face-up yet
             for j in self.cards_of(p, 'jackie-welles-pour-one-out-for-me'):
-                self.once.add(('jpour', p)); self.enqueue(p, 'jpour', source=j); break
+                self.enqueue(p, 'jpour', source=j); break
 
     def ext_gear_played(self, p, g):
         if 'CYBERWARE' in self.classes(g): self.once.add(('cyberware', p))
@@ -378,10 +380,11 @@ class CardsExt:
         if op: self.enqueue(p, op, source=c)
         for g in c['gear']:
             if g['id'] in GEAR_ATTACK: self.enqueue(p, GEAR_ATTACK[g['id']], source=c)
-        self.mods = [m for m in self.mods if not (m['kind'] in ('attack_ready', 'must_attack') and m['uid'] == c['uid'])]
+        self.mods = [m for m in self.mods if not (m['kind'] == 'attack_ready' and m['uid'] == c['uid'])]
         if 'ARASAKA' in self.classes(c) and c['type'] == 'Unit' and ('embrace', p) not in self.once:
+            self.once.add(('embrace', p))  # FAQ: the first ARASAKA attack counts even if Yorinobu is called later
             for y in self.cards_of(p, 'yorinobu-arasaka-embracing-destruction'):
-                self.once.add(('embrace', p)); self.enqueue(p, 'embrace', source=y); break
+                self.enqueue(p, 'embrace', source=y); break
 
     def ext_blocked(self, p, c):
         op = ON_BLOCK.get(c['id'])
@@ -399,18 +402,21 @@ class CardsExt:
             if g['id'] == 'the-relic-experimental-biochip': self.enqueue(controller, 'relic', source=snap)
         if snap['gear'] and snap['type'] == 'Unit':
             for r in self.cards_of(controller, 'river-ward-detective-on-the-hunt'): self.enqueue(controller, 'river_search', source=r)
-        if 'ARASAKA' in self.classes(snap) and snap['type'] == 'Unit':
+        if 'ARASAKA' in self.classes(snap) and snap['type'] == 'Unit' and ('dragon_first',) not in self.once:
+            self.once.add(('dragon_first',))  # FAQ: first ARASAKA defeat each turn; a defeated Dragon counts itself
             for q in (0, 1):
-                for d in self.players[q]['field']:
-                    if d['id'] == 'yorinobu-arasaka-steel-dragon' and ('dragon', d['uid']) not in self.once:
-                        self.once.add(('dragon', d['uid'])); self.enqueue(q, 'draw', source=d, n=1)
+                dragons = [d for d in self.players[q]['field'] if d['id'] == 'yorinobu-arasaka-steel-dragon']
+                if snap['id'] == 'yorinobu-arasaka-steel-dragon' and snap['owner'] == q: dragons.append(snap)
+                for d in dragons: self.enqueue(q, 'draw', source=d, n=1)
 
     def ext_end_turn(self, p):
         for c in self.faceups(p):
             op = ON_END.get(c['id'])
             if op: self.enqueue(p, op, source=c)
             for g in c['gear']:
-                if g['id'] == 'dying-night-v-s-pistol': self.enqueue(p, 'dyingnight_end', source=c)
+                if g['id'] == 'dying-night-v-s-pistol' and c['name'].split(':')[0] == 'V': self.once.add(('dnready', g['uid'], p))
+        for key in sorted(k for k in self.once if k[0] == 'dnready' and k[2] == p):
+            self.enqueue(p, 'dyingnight_end', source=None)  # FAQ: still readies after V is defeated
         for q in (0, 1):
             for c in self.players[q]['field']:
                 if ('cyberdoom', c['uid']) in self.once: self.enqueue(q, 'defeat_fixed', source=c, target=c['uid'])
@@ -436,7 +442,7 @@ class CardsExt:
                 self.enqueue(p, 'defeat_fixed', source=c, target=(b if c is a else a)['uid'])
             if win and margin >= 3:
                 for m in list(self.mods):
-                    if m['kind'] == 'appetite' and m['uid'] == str(p):
+                    if m['kind'] == 'appetite' and m['uid'] == c['uid']:
                         self.mods.remove(m); self.enqueue(p, 'appetite_steal', source=c); break
 
     # ------------------------------------------------------------------ stealing
@@ -465,19 +471,18 @@ class CardsExt:
         for g in c['gear']:
             if g['id'] == 'gorilla-arms' and ('gorilla', c['uid']) not in self.once:
                 self.once.add(('gorilla', c['uid'])); self.enqueue(p, 'gorilla', source=c)
-        if c['id'] == 'maelstrom-goons' and c['gear']: self.enqueue(p, 'goons', source=c)
         queens = [x for x in self.players[p]['field'] if x['id'] == 'rogue-amendiares-queen-of-the-afterlife' and x['uid'] != c['uid']]
         for g in moved:
+            if c['id'] == 'maelstrom-goons' and c['gear']: self.enqueue(p, 'goons', source=c)
             for r in self.cards_of_field(p, '6th-street-recruits'):
                 if g['sides'] == 6 and c['type'] == 'Unit': self.enqueue(p, 'sixth_street', source=r)
             if c['id'] == 'v-roamer-of-the-badlands': self.enqueue(p, 'roamer_up', source=c, gig=g['uid'])
             if c['id'] == 'wraith-marauders': self.enqueue(p, 'wraith', source=c, value=g['value'])
             if c['type'] == 'Legend':
                 for r in self.cards_of(p, 'rogue-amendiares-preem-solo'): self.enqueue(p, 'rogue_gig', source=r, value=g['value'])
-            if g['value'] < self.power(c):
-                for q in queens:
-                    if ('queen', q['uid']) not in self.once:
-                        self.once.add(('queen', q['uid'])); self.enqueue(p, 'queen_ready', source=q)
+            if c['type'] == 'Unit' and g['value'] < self.power(c) and ('queenfirst', p) not in self.once:
+                self.once.add(('queenfirst', p))  # FAQ: only the first qualifying steal each turn, whether or not a Queen is out yet
+                if queens: self.enqueue(p, 'queen_ready', source=queens[0])
         if c['type'] == 'Unit' and self.classes(c) & {'CORPO', 'GANGER'}:
             for e in self.cards_of(p, 'evelyn-parker-beautiful-enigma'): self.enqueue(p, 'ready_eddie', source=e, n=1)
 
@@ -496,16 +501,19 @@ class CardsExt:
                 task['gigs'] = [u for u in task['gigs'] if u != t['gig']]
 
     def x_gorilla(self, t):
-        p = t['p']
-        self.push(self.pick(p, 'gigs', 'gorilla_steal', owner=1 - p, not_values=self.gig_values(p), unit=t['source']['uid']))
+        p = t['p']; c = self.unit(t['source']['uid'])
+        if c is None: return
+        self.push(self.pick(p, 'gigs', 'gorilla_steal', owner=1 - p, not_values=self.gig_values(p), unit=c['uid'],
+                            allowed=[g['uid'] for g in self.steal_pool(p, c)]))
 
     def t_gorilla_steal(self, t, g):
         c = self.unit(t['unit'])
         if g is not None and c is not None: self.push(*self.steal_tasks(t['p'], c, [g['uid']]))
 
     def x_appetite_steal(self, t):
-        p = t['p']
-        self.push(self.pick(p, 'gigs', 'gorilla_steal', owner=1 - p, unit=t['source']['uid']))
+        p = t['p']; c = self.unit(t['source']['uid'])
+        if c is None: return
+        self.push(self.pick(p, 'gigs', 'gorilla_steal', owner=1 - p, unit=c['uid'], allowed=[g['uid'] for g in self.steal_pool(p, c)]))
 
     def x_goons(self, t): self.push(self.discard_task(1 - t['p']))
     def x_sixth_street(self, t): self.push(self.task(t['p'], 'adjust', low=0, high=6))
@@ -535,16 +543,16 @@ class CardsExt:
     def ability_ok(self, p, src, key):
         P = self.players[p]; R = self.players[1 - p]
         if key in ('increase', 'decrease'): return bool(self.gigs())
-        if key == 'boost': return any(u['gear'] for u in P['field'])
+        if key == 'boost': return True  # FAQ: may choose a Unit with no Gear
         if key == 'must_attack': return bool(R['field'])
         if key == 'blocker_grant': return any(u['cost'] is not None and u['cost'] <= 4 for u in P['field'])
         if key == 'renegade': return bool(P['field'])
         if key == 'move_gear': return bool(src['gear']) and any(not u['gear'] for u in P['field'])
-        if key == 'free_gear': return any(c['type'] == 'Gear' and c['cost'] is not None and c['cost'] <= 2 for c in P['hand'])
+        if key == 'free_gear': return True  # FAQ: may activate and fail to play a Gear
         if key == 'queen_power': return bool(R['field'])
-        if key == 'overwatch': return bool(P['hand']) and any(not u['ready'] for u in R['field'])
+        if key == 'overwatch': return True  # FAQ: may activate with an empty hand
         if key == 'setgig': return bool(P['gigs']) and bool(R['gigs'])
-        if key in ('mill', 'reveal_play'): return bool(P['deck'])
+        if key == 'mill': return bool(P['deck'])
         return True
 
     def ext_abilities(self, p, react):
@@ -559,8 +567,9 @@ class CardsExt:
                 if not self.ability_ok(p, src if src is host else host, key): continue
                 if key == 'replay':
                     for pr in self.players[p]['trash']:
-                        if pr['type'] == 'Program' and pr['cost'] is not None and 1 + pr['cost'] <= resources - pool:
-                            out.append({'action': 'ability', 'card': src['uid'], 'key': key, 'program': pr['uid'], 'cost': 1 + pr['cost']})
+                        cost = self.cost(pr, p) if pr['type'] == 'Program' else None
+                        if cost is not None and 1 + cost <= resources - pool:
+                            out.append({'action': 'ability', 'card': src['uid'], 'key': key, 'program': pr['uid'], 'cost': 1 + cost})
                     continue
                 cost = self.ability_cost(host, key, base)
                 if cost <= resources - pool:
@@ -571,12 +580,12 @@ class CardsExt:
         src = self.card(a['card'])[0]
         getattr(self, 'ab_' + a['key'])(p, a, src)
 
-    def ab_discount(self, p, a, src): self.add_mod('program_discount', str(p))
+    def ab_discount(self, p, a, src): self.add_mod('program_discount', str(p), self.minimum(p))  # fixed on resolution; activations stack
     def ab_increase(self, p, a, src): self.push(self.task(p, 'adjust', low=0, high=2))
     def ab_decrease(self, p, a, src): self.push(self.task(p, 'adjust', low=-2, high=0))
     def ab_setgig(self, p, a, src): self.push(self.task(p, 'set_gig', cross=True))
     def ab_must_attack(self, p, a, src): self.push(self.pick(p, 'units', 'must_attack', side=1 - p))
-    def ab_boost(self, p, a, src): self.push(self.pick(p, 'units', 'boost_gear', {'equipped': True}, side=p))
+    def ab_boost(self, p, a, src): self.push(self.pick(p, 'units', 'boost_gear', side=p))
     def ab_blocker_grant(self, p, a, src): self.push(self.pick(p, 'units', 'goro_grant', {'max_cost': 4}, side=p))
     def ab_renegade(self, p, a, src): self.push(self.pick(p, 'units', 'renegade', side=p))
     def ab_queen_power(self, p, a, src):
@@ -585,7 +594,9 @@ class CardsExt:
         if self.high_gigs(p): self.draw(p, 2)
 
     def ab_replay(self, p, a, src):
-        c = self.card(a['program'])[0]; self.take(c); self.players[p]['resolving'].append(c); self.cast(p, c, bottom=True)
+        c = self.card(a['program'])[0]; self.take(c); self.players[p]['resolving'].append(c)
+        self.mods = [m for m in self.mods if not (m['kind'] == 'program_discount' and m['uid'] == str(p))]
+        self.cast(p, c, bottom=True)
 
     def ab_mill(self, p, a, src):
         if not self.players[p]['deck']: return
@@ -687,15 +698,16 @@ class CardsExt:
         if 'ARASAKA' in self.classes(c) or 'Go Solo' in c['ability_markers']:
             self.push(self.task(t['p'], 'free_call', only=c['uid']))
 
-    def x_kiroshi(self, t): self.push(self.pick(t['p'], 'legends_down', 'peek', optional=True))
+    def x_kiroshi(self, t): self.push(self.pick(t['p'], 'legends_down', 'peek'))
     def t_peek(self, t, c):
         if c is not None: self.know(t['p'], c)
 
-    def x_dyingnight_attack(self, t): self.push(self.task(t['p'], 'adjust', low=-2, high=0))
-    def x_dyingnight_end(self, t):
-        host = self.card(t['source']['uid'])[0]
-        if host is not None and self.card(host['uid'])[2] in ('field', 'legends') and host['name'].split(':')[0] == 'V':
-            self.ready_eddies(t['p'], 2)
+    def x_dyingnight_attack(self, t):
+        if t['source']['name'].split(':')[0] == 'V':
+            for g in t['source']['gear']:
+                if g['id'] == 'dying-night-v-s-pistol': self.once.add(('dnready', g['uid'], t['p']))
+        self.push(self.task(t['p'], 'adjust', low=-2, high=0))
+    def x_dyingnight_end(self, t): self.ready_eddies(t['p'], 2)
 
     # ------------------------------------------------------------------ Units: Play effects
     def x_smasher_wipe(self, t):
@@ -817,7 +829,7 @@ class CardsExt:
 
     def x_cab_end(self, t):
         if ('stole', t['source']['uid']) in self.once: self.ready_eddies(t['p'], 1)
-    def c_misty_end(self, t): return [{'mode': m} for m in ('Unit', 'Gear', 'Program')]
+    def c_misty_end(self, t): return [{'mode': m} for m in ('Unit', 'Gear', 'Program', 'Legend')]
     def r_misty_end(self, t, x):
         p = t['p']
         if not self.players[p]['deck']: return
@@ -892,7 +904,7 @@ class CardsExt:
         t = lambda op, **kw: self.task(p, op, source=c, **kw)
         R = 1 - p
         if slug == 'all-is-lost': return [t('trash_find', n=3, then='to_hand', spec={'type': 'Unit'})]
-        if slug == 'appetite-for-destruction': return [t('appetite_set')]
+        if slug == 'appetite-for-destruction': return [self.pick(p, 'units', 'appetite_set', side=p)]
         if slug == 'bonnie-and-clyde': return [self.pick(p, 'units', 'bonnie', {'max_power': 4}, side=R)]
         if slug == 'carnage-at-the-colosseum': return [self.pick(p, 'units', 'defeat', {'lt_friendly_max': p}, side=R)]
         if slug == 'cyberpsychosis': return [self.pick(p, 'units', 'cyber', {'equipped': True})]
@@ -910,7 +922,8 @@ class CardsExt:
             return [self.pick(p, 'trash', 'free_unit_more', {'type': 'Unit', 'max_cost': 3}, optional=True, left=2)]
         raise ValueError('No Program handler ' + slug)
 
-    def x_appetite_set(self, t): self.add_mod('appetite', str(t['p']))
+    def t_appetite_set(self, t, c):
+        if c is not None: self.add_mod('appetite', c['uid'])
 
     def t_bonnie(self, t, c):
         p = t['p']

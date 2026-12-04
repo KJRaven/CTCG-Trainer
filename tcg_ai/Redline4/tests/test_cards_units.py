@@ -561,7 +561,7 @@ class MistyOlszewskiMenderOfBrokenSpirits(unittest.TestCase):
         g.apply({'action': 'end_turn'}); drive(g, {'mode': 'Gear'}); self.assertEqual(zone(g, {'uid': ids[0]}), 'trash'); self.assertEqual(ready_eddies(g, p), 0); self.assertEqual(hand_n(g, p), n)
 
     def test_all_three_types_can_be_named(self):
-        g, p, q = new(); field(g, p, 'misty-olszewski-mender-of-broken-spirits'); g.apply({'action': 'end_turn'}); self.assertEqual({o['mode'] for o in options(g)}, {'Unit', 'Gear', 'Program'})
+        g, p, q = new(); field(g, p, 'misty-olszewski-mender-of-broken-spirits'); g.apply({'action': 'end_turn'}); self.assertEqual({o['mode'] for o in options(g)}, {'Unit', 'Gear', 'Program', 'Legend'})   # FAQ: Legend is a valid type
 
 
 class ModdedKusanagi(unittest.TestCase):

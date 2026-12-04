@@ -41,12 +41,11 @@ class LegendBasics(unittest.TestCase):
         self.assertFalse(any(a['action'] == 'go_solo' for a in g.legal_actions()))
         eddies(g, p, 2); self.assertTrue(any(a['action'] == 'go_solo' for a in g.legal_actions()))
 
-    @unittest.expectedFailure
-    def test_legend_cannot_pay_for_its_own_go_solo(self):
-        """BUG? Adam Smasher costs 9 to Go Solo.  With 8 ready Eddies the engine offers it anyway because the (face-up, sellable)
-        Legend itself is counted among the ready resources and can be spent to pay for its own Go Solo."""
+    def test_legend_may_be_spent_to_help_pay_for_its_own_go_solo(self):
+        """Rules FAQ (general): 'Can I spend a Legend for an Eddie when playing it with its own Go Solo? Yes'; CR 5.7.2 and 11.11.1.
+        Adam Smasher costs 9, so 8 ready Eddies plus the Legend itself is enough."""
         g, p, q = new(); legend(g, p, 'adam-smasher-ender-of-legends'); eddies(g, p, 8)
-        self.assertFalse(any(a['action'] == 'go_solo' for a in g.legal_actions()))
+        self.assertTrue(any(a['action'] == 'go_solo' for a in g.legal_actions()))
 
     def test_call_costs_one_and_only_once_per_turn(self):
         """Call a Legend (pay 1 €$ to turn a face-down Legend face up; once per turn)."""
@@ -110,9 +109,10 @@ class DexterDeShawnOffTheGrid(unittest.TestCase):
     def test_call_draw(self):
         g, p, q = new(); n = hand_n(g, p); call(g, p, 'dexter-deshawn-off-the-grid', {'mode': 'draw'}); self.assertEqual(hand_n(g, p), n + 1)
 
-    def test_power_mode_needs_a_friendly_unit(self):
+    def test_power_mode_may_be_chosen_with_no_friendly_unit(self):
+        """FAQ: you may choose the +2 power mode even with no friendly Unit."""
         g, p, q = new(); field(g, q, 'psycho-squad'); c = legend(g, p, 'dexter-deshawn-off-the-grid', up=False)
-        g.execute_paid(p, {'action': 'call', 'card': c['uid']}); self.assertEqual({o['mode'] for o in options(g)}, {'draw'})
+        g.execute_paid(p, {'action': 'call', 'card': c['uid']}); self.assertEqual({o['mode'] for o in options(g)}, {'draw', 'power'})
 
     def test_spend_increase_by_up_to_two(self):
         g, p, q = new(); gigs(g, p, (6, 3)); gigs(g, q, (8, 8)); l = legend(g, p, 'dexter-deshawn-off-the-grid'); g.advance()
@@ -145,7 +145,7 @@ class DumDumMaelstromTriggerman(unittest.TestCase):
 
     def test_boost_needs_an_equipped_unit_and_is_quick(self):
         g, p, q = new(); eddies(g, p, 1); field(g, p, 'psycho-squad'); legend(g, p, 'dum-dum-maelstrom-triggerman')
-        self.assertFalse(any(a['action'] == 'ability' for a in g.legal_actions()))
+        self.assertTrue(any(a['action'] == 'ability' for a in g.legal_actions()))     # FAQ: may choose a Unit with no Gear
         equip(g, g.players[p]['field'][0], 'mantis-blades'); self.assertTrue(any(a['action'] == 'ability' for a in g.legal_actions()))
         a = field(g, q, 'psycho-squad'); gigs(g, p, (6, 2)); g.active = q; g.attack = {'attacker': a['uid'], 'target': 'gigs'}; g.stage = 'react'; g.pending.active = q
         self.assertTrue(any(x['action'] == 'ability' and x['key'] == 'boost' for x in g.legal_actions()))
@@ -581,9 +581,10 @@ class WakakoOkadaPeaceAndHarmony(unittest.TestCase):
     def test_call_draw(self):
         g, p, q = new(); n = hand_n(g, p); call(g, p, 'wakako-okada-peace-and-harmony', {'mode': 'draw'}); self.assertEqual(hand_n(g, p), n + 1)
 
-    def test_power_mode_needs_a_rival_unit(self):
+    def test_power_mode_may_be_chosen_with_no_rival_unit(self):
+        """FAQ: you may choose the -2 power mode even with no rival Unit."""
         g, p, q = new(); field(g, p, 'psycho-squad'); c = legend(g, p, 'wakako-okada-peace-and-harmony', up=False); g.execute_paid(p, {'action': 'call', 'card': c['uid']})
-        self.assertEqual({o['mode'] for o in options(g)}, {'draw'})
+        self.assertEqual({o['mode'] for o in options(g)}, {'draw', 'power'})
 
     def test_spend_decrease_by_up_to_two(self):
         g, p, q = new(); gigs(g, p, (6, 4)); gigs(g, q, (8, 2)); l = legend(g, p, 'wakako-okada-peace-and-harmony')

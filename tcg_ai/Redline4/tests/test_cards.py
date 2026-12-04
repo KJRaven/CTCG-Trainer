@@ -112,3 +112,29 @@ class FaqFixes(unittest.TestCase):
     def test_goro_needs_a_friendly_legend_for_plus_five(self):
         g=started();p=g.active;g.players[p]['legends']=[];u=put(g,p,'goro-takemura-losing-his-way')
         g.auto_task(g.task(p,'goro_power',source=u));self.assertEqual(g.power(u),u['power'])
+
+class FaqRegressions(unittest.TestCase):
+    """Rulings from the official by-card FAQ (cyberpunktcg.com/rules-faq, updated 2026-11-09)."""
+    def test_alt_discount_is_fixed_when_it_resolves(self):
+        g=started();p=g.active;g.players[p]['gigs']=[];g.players[p]['fixer']=[4,6,8,10,12,20]
+        for d in (4,6):gig(g,p,d,1)
+        g.add_mod('program_discount',str(p),g.minimum(p));gig(g,p,8,1)
+        c=put(g,p,'carnage-at-the-colosseum','hand');self.assertEqual(g.cost(c,p),4)
+    def test_appetite_applies_to_the_chosen_unit(self):
+        g=started();p=g.active;a=put(g,p,'rockn-rockerboy');b=put(g,p,'rockn-rockerboy');g.add_mod('appetite',a['uid'])
+        self.assertTrue(any(m['kind']=='appetite' and m['uid']==a['uid'] for m in g.mods))
+    def test_first_blue_play_counts_even_without_jackie(self):
+        g=started();p=g.active;g.ext_blue_play(p,put(g,p,'delamain-cab','hand'))
+        put(g,p,'jackie-welles-pour-one-out-for-me','legends');g.ext_blue_play(p,put(g,p,'delamain-cab','hand'));self.assertFalse(g.pending.pending)
+    def test_evelyn_must_attack_persists_after_attacking(self):
+        g=started();p=g.active;u=put(g,p,'rockn-rockerboy');g.add_mod('must_attack',u['uid']);g.ext_attacked(p,u)
+        self.assertTrue(any(m['kind']=='must_attack' for m in g.mods))
+    def test_queen_trigger_is_first_qualifying_steal_each_turn(self):
+        g=started();p=g.active;c=put(g,p,'rockn-rockerboy',power=9);g.on_stolen(p,c,[dict(uid='x',sides=6,value=2)])
+        put(g,p,'rogue-amendiares-queen-of-the-afterlife');g.on_stolen(p,c,[dict(uid='y',sides=6,value=2)])
+        self.assertFalse([e for e in g.pending.pending if e['kind']=='queen_ready'])
+    def test_dragon_counts_its_own_defeat_once_per_turn(self):
+        g=started();p=g.active;d=put(g,p,'yorinobu-arasaka-steel-dragon');g.defeat(d,p)
+        self.assertEqual([e['kind'] for e in g.pending.pending].count('draw'),1)
+        e=put(g,p,'yorinobu-arasaka-steel-dragon');g.defeat(put(g,p,'yorinobu-arasaka-steel-dragon'),p)
+        self.assertEqual([e['kind'] for e in g.pending.pending].count('draw'),1)

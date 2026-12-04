@@ -874,9 +874,9 @@ class OverwatchPanamsGift(unittest.TestCase):
         self.assertEqual(targets(g), {self.cheap['uid'], self.mid['uid']})   # spent, cost <= 3; not the ready one, not the cost-5 one
         drive(g, {'target': self.mid['uid']}); self.assertIsNone(g.unit(self.mid['uid'])); self.assertIsNotNone(g.unit(self.big['uid']))
 
-    def test_is_quick_and_needs_a_card_to_discard(self):
+    def test_is_quick_and_may_be_used_with_an_empty_hand(self):
         g, p = self.g, self.p
-        self.assertFalse(any(x['action'] == 'ability' for x in g.legal_actions()))       # empty hand
+        self.assertTrue(any(x['action'] == 'ability' for x in g.legal_actions()))        # FAQ: may activate with an empty hand
         hand(g, p, 'field-operator'); g.stage = 'react'; g.attack = {'attacker': self.cheap['uid'], 'target': 'gigs'}; g.active = 1 - p
         gigs(g, p, (6, 1)); g.advance()
         self.assertTrue(any(x['action'] == 'ability' and x['key'] == 'overwatch' for x in g.legal_actions()))
