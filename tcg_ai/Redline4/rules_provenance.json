@@ -6,7 +6,7 @@
   "rules_source_sha256": "d7bf8ce0a085a33a79612a1c8bb1ad90e55109221a99963f59fa82602b96efca",
   "catalog_sha256": "c5160c97f3b70da7f4435b1ddb202c54733bb4a28c1d0aa5ff07dac1136c1dd9",
   "catalog_snapshot": "2026-11-09",
-  "supported_cards": 55,
+  "supported_cards": 150,
   "catalog_cards": 152,
   "note": "Pinned snapshot. Unsupported effects reject a deck. No automatic future legality certification."
 }

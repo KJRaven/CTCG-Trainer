@@ -90,3 +90,16 @@ class Cards(unittest.TestCase):
         g=started();p=board(g);z=put(g,p,'maelstrom-zealots',ready=True);b=put(g,1-p,'rockn-rockerboy',ready=False)
         g.attack={'attacker':z['uid'],'target':b['uid']};g.fight();settle(g)
         self.assertIsNone(g.unit(z['uid']));self.assertIsNone(g.unit(b['uid']))
+
+class Jackie(unittest.TestCase):
+    def setup(self):
+        g=started();p=g.active;u=put(g,p,'rockn-rockerboy');j=put(g,p,'jackie-welles-mama-s-favorite','legends')
+        for _ in range(2):put(g,p,'rockn-rockerboy','eddies',face_up=False)
+        g.defeat(u,p);self.assertIsNotNone(g.unit(u['uid']))
+        g.apply(g.legal_actions()[0]);return g,u,j
+    def test_jackie_replaces_defeat(self):
+        g,u,j=self.setup();g.apply(next(a for a in g.legal_actions() if a['choice'].get('pay')));settle(g)
+        self.assertIsNotNone(g.unit(u['uid']));self.assertEqual(g.card(j['uid'])[2],'removed')
+    def test_jackie_declined(self):
+        g,u,j=self.setup();g.apply(next(a for a in g.legal_actions() if a['choice'].get('skip')));settle(g)
+        self.assertIsNone(g.unit(u['uid']))

@@ -986,3 +986,15 @@ class CardsExt:
     def t_bond(self, t, c):
         if c is None: return
         self.bottom(c); self.push(self.pick(t['p'], 'units', 'bottom_unit', {'ready': False}, side=1 - t['p']))
+
+    # ------------------------------------------------------------------ Jackie Welles: Mama's Favorite
+    def x_jackie_prompt(self, t):
+        u = t['source']
+        if self.unit(u['uid']) is None: return
+        self.push(self.task(t['p'], 'opay', cost=1, then='jackie_swap', unit=u['uid']))
+
+    def t_jackie_swap(self, t, paid):
+        u = self.unit(t['unit'])
+        jackie = next((x for x in self.faceups(t['p']) if x['id'] == 'jackie-welles-mama-s-favorite'), None)
+        if paid and jackie is not None: self.defeat(jackie, t['p'], force=True)
+        elif u is not None: self.defeat(u, t['p'], force=True)
