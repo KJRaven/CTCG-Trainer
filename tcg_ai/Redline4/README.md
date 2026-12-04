@@ -2,7 +2,7 @@
 
 This release runs complete games, imports and validates starting decks, connects two local Ollama models, automatically proposes legal one-card swaps, compares candidates, and exports a ranked deck list with match transcripts.
 
-**Scope: 55 implemented cards out of the supplied 152-card catalog.** This is a usable supported-pool simulator, not a complete implementation of every Cyberpunk card. Unsupported cards are rejected before playing, even when their real-game deck is legal. The included starter decks are legal under the pinned construction rules and use implemented cards. They are test starting points, not established tournament-winning lists. The original imported example decks may contain unsupported cards; the validator lists them explicitly.
+**Scope: 151 implemented cards out of the supplied 152-card catalog.** The one remaining card, Rebecca: Having a Moment, is a text-less promo and is rejected. Unsupported cards are rejected before playing, even when their real-game deck is legal. The included starter decks are legal under the pinned construction rules and use implemented cards. They are test starting points, not established tournament-winning lists. The original imported example decks may contain unsupported cards; the validator lists them explicitly.
 
 The engine uses the publisher's comprehensive rules revision of **October 29, 2026**, and the supplied card catalog snapshot. It does not automatically certify future formats, bans or errata. See `rules_provenance.json` and `CARD_SUPPORT.md`. Having card text in JSON does **not** mean its effect is implemented.
 
@@ -35,7 +35,7 @@ Linux/macOS: install Python and venv support, then run `sh start.sh` and open th
 
 Models receive their own hand, public information, current effects and an enumerated **legal-action menu**. Face-down Legends, rival hands and deck order are hidden. Revealed sales are retained as public information. Card instance IDs are opaque. Models choose an action ID; they cannot set stats, change costs, draw arbitrary cards or mutate state.
 
-The engine validates every choice and applies it transactionally, checks card/die conservation, then produces the next menu. It keeps asking for choices through the same turn, allowing multiple card plays, payments, attacks and reactions until the player ends the turn. Selling for turn and Calling have their specific per-turn limits. Effect selling follows current rule 11.12.2.2 and consumes the sell-for-turn allowance.
+The engine validates every choice and applies it transactionally, checks card/die conservation, then produces the next menu. It keeps asking for choices through the same turn, allowing multiple card plays, payments, attacks and reactions until the player ends the turn. Selling for turn and Calling have their specific per-turn limits. Effect selling follows current rule 11.12.2.2: it is not the Sell for Turn action and does not consume that allowance.
 
 Setup, mulligans, asymmetric first-turn resources, Gig rolls, RAM, payments, Lag, reaction windows, Blocker, Quick Programs, fight outcomes, equipment, pending trigger ordering, Gig theft, deck-out and overtime are resolved in code. Conditional trigger checks happen at resolution. Fight losers are defeated before fight-trigger effects resolve. Gigs are stolen by count based on power, independently of their face values.
 
@@ -90,7 +90,7 @@ Replays require the matching engine/rules version and catalog checksum. State ha
 
 ## What remains outside this release
 
-- Implement and test the other 97 catalog cards, including their interdependent effects. Existing imports using them cannot run yet; the validator will not replace or ignore them.
+- Rebecca: Having a Moment has no published rules text and stays unsupported.
 - Establish tournament competitiveness against a broad current metagame with strong local-model play and larger independent samples.
 - Support formats/errata beyond the pinned snapshot, automatic interrupted-search resume, multi-card mutations and exhaustive deck-size/combination search.
 - Run with your installed local models. Development checks used heuristic agents and a mock Ollama HTTP service; no benchmark from your models is claimed.

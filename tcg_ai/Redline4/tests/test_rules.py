@@ -38,8 +38,8 @@ class Construction(unittest.TestCase):
         cat=CardCatalog();d=decks()[0];high=next(c for c in cat.by_id.values() if c['type']=='Unit' and c['ram']>2)
         d['units'][0]['name']=high['name'];self.assertFalse(validate(d)['legal'])
     def test_unsupported_blocks_engine(self):
-        d=decks()[0];c=next(c for c in CardCatalog().by_id.values() if c['type']=='Unit' and c['ram']<=2 and c['id'] not in SUPPORTED and c['legality']['standard']=='legal')
-        d['units'][0]['name']=c['name'];self.assertFalse(validate(d)['ready'])
+        d=decks()[0];c=CardCatalog().by_id['rebecca-having-a-moment'];self.assertNotIn(c['id'],SUPPORTED)
+        d['legends'][0]['name']=c['name'];self.assertFalse(validate(d)['ready'])
         with self.assertRaises(DeckError):Game([d,decks()[1]])
     def test_mutations_are_legal(self):
         ms=mutations(decks()[0]);self.assertGreater(len(ms),20)
@@ -60,9 +60,10 @@ class Rules(unittest.TestCase):
     def test_one_sell_only(self):
         g=started();a=next(a for a in g.legal_actions() if a['action']=='sell');g.apply(a)
         self.assertFalse(any(a['action']=='sell' for a in g.legal_actions()))
-    def test_effect_sell_counts(self):
-        g=started();p=g.active;g.auto_task(g.task(p,'bootleg'));self.assertTrue(g.sold)
-        self.assertFalse(any(a['action']=='sell' for a in g.legal_actions()))
+    def test_effect_sell_does_not_use_sell_for_turn(self):
+        # Rule 11.12.2.2: an effect that says "Sell" is not the Sell for Turn action.
+        g=started();p=g.active;g.auto_task(g.task(p,'bootleg'));self.assertFalse(g.sold)
+        self.assertTrue(any(a['action']=='sell' for a in g.legal_actions()))
     def test_multiple_cards_same_turn(self):
         g=started();p=g.active
         for _ in range(12):put(g,p,'rockn-rockerboy','eddies',face_up=False)
@@ -114,7 +115,7 @@ class Rules(unittest.TestCase):
         g.add_mod('reboot',str(p));g.attack={'attacker':a['uid'],'target':b['uid']};g.fight();self.assertIsNotNone(g.unit(b['uid']))
     def test_safety_defeats_after_fight(self):
         g=started();p=g.active;a=put(g,p,'rockn-rockerboy',power=10);b=put(g,1-p,'rockn-rockerboy',power=1)
-        g.add_mod('safety',str(1-p));g.attack={'attacker':a['uid'],'target':b['uid']};g.fight();self.assertIsNotNone(g.unit(a['uid']))
+        g.add_mod('safety',b['uid']);g.attack={'attacker':a['uid'],'target':b['uid']};g.fight();self.assertIsNotNone(g.unit(a['uid']))
         g.apply(g.legal_actions()[0]);self.assertIsNone(g.unit(a['uid']))
     def test_bottom_moves_gear_and_removes_legend(self):
         g=started();p=g.active;c=put(g,p,'adam-smasher-ender-of-legends');gear=put(g,p,'mantis-blades','hand');g.players[p]['hand'].remove(gear);c['gear'].append(gear)

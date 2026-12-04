@@ -11,10 +11,11 @@ from card_catalog import CardCatalog
 from decks import require
 from coverage import RULES_VERSION,ENGINE_VERSION
 from effect_queue import EffectQueue
+from cards_ext import CardsExt,BLOCKERS
 
 class RuleError(ValueError):pass
 
-class Game:
+class Game(CardsExt):
     def __init__(self,decks,seed=1,max_turns=150):
         if len(decks)!=2:raise RuleError('Exactly two decks required')
         for d in decks:require(d)
@@ -22,7 +23,7 @@ class Game:
         self.active=self.rng.randrange(2);self.first=None;self.stage='choose_first';self.setup_actor=self.active
         self.players=[];self.winner=None;self.reason=None;self.attack=None;self.flow=[];self.payment=None
         self.pending=EffectQueue(self.active);self.called=[False,False];self.sold=False;self.overtime=False;self.empty_starts=0
-        self.mods=[];self.programs=[0,0];self.once=set();self.mulligans=0;self.revision=0;self.notices=[]
+        self.known=[set(),set()];self.mods=[];self.programs=[0,0];self.once=set();self.mulligans=0;self.revision=0;self.notices=[]
         cat=CardCatalog();self.names=[d.get('name','Deck') for d in decks]
         for owner,d in enumerate(decks):
             p={k:[] for k in ('deck','hand','legends','field','trash','eddies','removed','resolving','gigs')};p['fixer']=[4,6,8,10,12,20]
@@ -52,30 +53,32 @@ class Game:
     def faceups(self,p):return self.players[p]['field']+[c for c in self.players[p]['legends'] if c['face_up']]
     def gigs(self):return [(p,g) for p in range(2) for g in self.players[p]['gigs']]
     def gig(self,uid):return next(((p,g) for p,g in self.gigs() if g['uid']==uid),(None,None))
-    def cred(self,p):return sum(g['value'] for g in self.players[p]['gigs']) if self.players[p]['gigs'] else -1
+    def cred(self,p):return sum(g['value'] for g in self.players[p]['gigs']) if self.players[p]['gigs'] else -1  # -1 is Null Street Cred (rule 5.11.4): below 0, neither even nor odd
     def pairs(self,p):return sum(n//2 for n in Counter(g['value'] for g in self.players[p]['gigs']).values())
     def minimum(self,p):return sum(g['value']==1 for g in self.players[p]['gigs'])
     def has(self,c,slug):return c['id']==slug or any(g['id']==slug for g in c['gear'])
     def power(self,c,fighting=False):
         value=(c['power'] or 0)+sum(g['power'] or 0 for g in c['gear'])
         value+=sum(m['amount'] for m in self.mods if m['kind']=='power' and m['uid']==c['uid'])
+        value+=self.ext_power(c,fighting)
         return max(0,value)
     def blocked_flag(self,c,kind):return any(m['kind']==kind and m['uid']==c['uid'] for m in self.mods)
-    def blocker(self,c):return c['id'] in ('secondhand-bombus','corpo-security','goro-takemura-hands-unclean') or any(g['id'] in ('mandibular-upgrade','riot-shield') for g in c['gear'])
+    def blocker(self,c):return c['id'] in ('secondhand-bombus','corpo-security','goro-takemura-hands-unclean') or c['id'] in BLOCKERS or self.blocked_flag(c,'blocker') or any(g['id'] in ('mandibular-upgrade','riot-shield') for g in c['gear'])
     def adrenaline(self,c,p,target):
-        if c['go_solo'] or c['id']=='riding-nomad' or self.blocked_flag(c,'adrenaline'):return True
+        if c['go_solo'] or c['id'] in ('riding-nomad','modded-kusanagi') or self.blocked_flag(c,'adrenaline'):return True
+        if target!='gigs' and self.blocked_flag(c,'adrenaline_units'):return True
         if self.has(c,'adrenaline-converter') and len(self.players[1-p]['gigs'])>=len(self.players[p]['gigs'])+2:return True
         if c['id']=='sandayu-oda-hanako-s-guardian' and target!='gigs':return True
         return c['id']=='nadia-fighting-through-grief' and target=='gigs' and len(self.players[1-p]['gigs'])>len(self.players[p]['gigs'])
     def can_attack(self,c,p,target,declaring=True):
         if declaring and not c['ready']:return False
-        if c['id']=='corpo-security' or self.blocked_flag(c,'no_attack'):return False
+        if c['id'] in ('corpo-security','misty-olszewski-mender-of-broken-spirits') or self.blocked_flag(c,'no_attack'):return False
         if c['id']=='jacked-in-voodoo-boy' and not self.programs[p]:return False
         if c['lag']:
             if any(x['id']=='maxtac-suppression-team' for x in self.players[1-p]['field']):return False
             if not self.adrenaline(c,p,target):return False
         if target=='gigs':return c['id']!='ruthless-lowlife' and bool(self.players[1-p]['gigs'])
-        t=self.unit(target);return t is not None and self.card(target)[1]==1-p and not t['ready']
+        t=self.unit(target);return t is not None and self.card(target)[1]==1-p and (not t['ready'] or self.can_hit_ready(c,p,t))
     def ready_resources(self,p):
         return [c for c in self.players[p]['eddies'] if c['ready']]+[c for c in self.players[p]['legends'] if c['ready'] and (not c['face_up'] or c['sellable'])]
     def cost(self,c,p,solo=False):
@@ -84,6 +87,7 @@ class Game:
         if solo:n+=2*sum(g['id']=='riot-shield' for x in self.faceups(1-p) for g in x['gear'])
         if c['id']=='maxtac-heavy':n=max(1,n-len(self.players[1-p]['field']))
         if c['id']=='nocturne-op55-n1' and not self.players[p]['fixer']:n=1
+        if not solo:n=self.ext_cost(c,p,n)
         if solo:n=max(1,n-sum(m['amount'] for m in self.mods if m['kind']=='solo_discount' and m['uid']==c['uid']))
         return n
     def enqueue(self,p,op,source=None,**data):self.pending.add(p,op,source=source,**data)
@@ -99,12 +103,18 @@ class Game:
         for g in c['gear']:
             if g['id']=='netwatch-netdriver':self.enqueue(p,'draw',source=c,n=1)
             if g['id']=='zetatech-faceplate':self.enqueue(p,'adjust',source=c,low=-1,high=1,follow='faceplate')
+        self.ext_spent(c,p)
     def add_mod(self,kind,uid,amount=0,until=None):self.mods.append(dict(kind=kind,uid=uid,amount=amount,until=until))
-    def defeat(self,c,p,fight=False):
+    def defeat(self,c,p,fight=False,force=False):
         if c is None:return
         if fight and self.blocked_flag(c,'fight_protect'):return
         found,controller,z,host=self.card(c['uid'])
         if z not in ('field','legends'):return
+        if host is None and not force and c['type']=='Unit' and any(x['id']=='jackie-welles-mama-s-favorite' and x['uid']!=c['uid'] for x in self.faceups(controller)) and self.ready_resources(controller):
+            self.enqueue(controller,'jackie_prompt',source=c);return
+        if host is None:
+            dead=next((g for g in c['gear'] if g['id']=='deadman-transmitter'),None)
+            if dead is not None:self.defeat(dead,controller);return
         if host is not None:host['gear'].remove(c);self.players[c['owner']]['trash'].append(c);return
         snapshot=deepcopy(c);self.players[controller][z].remove(c)
         self.mods=[m for m in self.mods if m['uid']!=c['uid']]
@@ -113,6 +123,7 @@ class Game:
         self.players[c['owner']]['removed' if c['type']=='Legend' else 'trash'].append(c)
         # Newer rules resolve fight/defeat triggers after the fight.
         if snapshot['id']=='dexter-deshawn-one-last-chance':self.enqueue(controller,'dexter_defeated',source=snapshot)
+        self.ext_defeated(snapshot,controller)
     def bottom(self,c):
         if c is None:return
         _,p,z,host=self.card(c['uid'])
@@ -127,13 +138,15 @@ class Game:
             else:
                 x.update(ready=True,face_up=True,lag=False);groups[x['owner']].append(x)
         for owner,items in groups.items():self.rng.shuffle(items);self.players[owner]['deck'][0:0]=items
-    def swap(self,a,b):
+    def swap(self,a,b,actor=None):
         pa,ga=self.gig(a);pb,gb=self.gig(b)
         if ga is None or gb is None or pa==pb:return
+        self.ext_gig_changed(actor,[pa,pb])
         self.players[pa]['gigs'].remove(ga);self.players[pb]['gigs'].remove(gb);self.players[pa]['gigs'].append(gb);self.players[pb]['gigs'].append(ga);self.check_win()
-    def adjust(self,uid,value):
-        _,g=self.gig(uid)
-        if g is not None and 1<=value<=g['sides']:g['value']=value
+    def adjust(self,uid,value,actor=None):
+        owner,g=self.gig(uid)
+        if g is not None and 1<=value<=g['sides']:
+            g['value']=value;self.ext_gig_changed(actor,[owner])
     def begin_payment(self,p,a,cost):
         if cost is None or len(self.ready_resources(p))<cost:raise RuleError('Unaffordable action')
         if cost:self.payment={'p':p,'remaining':cost,'action':deepcopy(a)}
@@ -160,7 +173,7 @@ class Game:
         if self.stage=='steal':
             c=self.unit(self.attack['attacker']);n=self.power(c)//10+1 if self.power(c)>0 else 0
             n=max(0,n-sum(m['amount'] for m in self.mods if m['kind']=='steal_less' and m['uid']==c['uid']))
-            gs=self.players[1-p]['gigs'];n=min(n,len(gs))
+            gs=self.steal_pool(p,c);n=min(n,len(gs))
             return [{'action':'steal','gigs':list(x)} for x in combinations([g['uid'] for g in gs],n)]
         out=[];resources=len(self.ready_resources(p))
         if self.stage=='main':
@@ -174,13 +187,18 @@ class Game:
                 if c['go_solo'] and self.cost(c,p,True)<=resources:out.append({'action':'go_solo','card':c['uid'],'cost':self.cost(c,p,True)})
             for c in self.faceups(p):
                 if not c['ready'] or (c in self.players[p]['field'] and c['lag']):continue
-                if c['id'] in ('muamar-reyes-el-capita-n','hanako-arasaka-daughter-of-the-emperor'):out.append({'action':'activate','card':c['uid']})
+                if c['id']=='muamar-reyes-el-capita-n' or c['id']=='hanako-arasaka-daughter-of-the-emperor' and self.players[0]['gigs'] and self.players[1]['gigs']:out.append({'action':'activate','card':c['uid']})
+            out+=self.ext_abilities(p,False)
+            forced=self.forced_units(p)
+            if any(a['action']=='attack' and a['card'] in forced for a in out):out=[a for a in out if a['action']!='end_turn']
         elif self.stage=='react':
             out.append({'action':'end_reactions'})
-            out += [{'action':'block','card':c['uid']} for c in self.players[p]['field'] if c['ready'] and self.blocker(c) and c['uid']!=self.attack['target']]
+            if not self.unblockable(self.unit(self.attack['attacker'])):out += [{'action':'block','card':c['uid']} for c in self.players[p]['field'] if c['ready'] and self.blocker(c) and c['uid']!=self.attack['target']]
+            out+=self.ext_abilities(p,True)
         else:raise RuleError('Unexpected stage '+self.stage)
-        if not self.called[p] and resources>=1:
-            out += [{'action':'call','card':c['uid'],'cost':1} for c in self.players[p]['legends'] if not c['face_up']]
+        if not self.called[p] and (resources>=1 or self.stage=='main' and p==self.active and any(u['id']=='panam-palmer-strength-through-family' for u in self.players[p]['field'])):
+            free=self.stage=='main' and p==self.active and any(u['id']=='panam-palmer-strength-through-family' for u in self.players[p]['field'])
+            out += [{'action':'call','card':c['uid'],'cost':0 if free else 1} for c in self.players[p]['legends'] if not c['face_up']]
         for c in self.players[p]['hand']:
             if self.stage=='react' and not (c['type']=='Program' and 'Quick' in c['ability_markers']):continue
             cost=self.cost(c,p)
@@ -216,43 +234,47 @@ class Game:
         if kind=='effect':
             t=self.flow.pop(0);self.resolve_task(t,a['choice']);return
         if kind=='roll':
-            d=a['sides'];self.players[p]['fixer'].remove(d);self.players[p]['gigs'].append({'uid':f'g{p}:{d}','sides':d,'value':self.rng.randint(1,d)});self.stage='main';return
+            d=a['sides'];self.players[p]['fixer'].remove(d);g={'uid':f'g{p}:{d}','sides':d,'value':self.rng.randint(1,d)};self.players[p]['gigs'].append(g);self.stage='main';self.ext_rolled(p,g);return
         if kind=='sell':
             c,_,_,_=self.card(a['card']);self.players[p]['hand'].remove(c);c.update(face_up=False,ready=True);self.players[p]['eddies'].append(c);self.sold=True;self.notices.append({'turn':self.turn,'player':p,'action':'sell','name':c['name']});return
         if kind in ('call','play','go_solo'):self.begin_payment(p,a,a['cost']);return
+        if kind=='ability':
+            src,_,_,host=self.card(a['card']);self.spend(host or src,p);self.begin_payment(p,a,a['cost']);return
         if kind=='activate':
             c,_,_,_=self.card(a['card']);self.spend(c,p)
             self.flow=[self.task(p,'adjust',low=-1,high=1,mandatory=True)] if c['id']=='muamar-reyes-el-capita-n' else [self.task(p,'swap')];return
         if kind=='attack':
-            c=self.unit(a['card']);self.attack={'attacker':c['uid'],'target':a['target']};self.spend(c,p);self.stage='attack_triggers'
+            c=self.unit(a['card']);self.attack={'attacker':c['uid'],'target':a['target']};self.spend(c,p);self.stage='attack_triggers';self.ext_attacked(p,c)
             if c['id']=='swordwise-huscle':self.enqueue(p,'conditional_draw',source=c,condition='swordwise')
             if c['id']=='dexter-deshawn-one-last-chance':self.enqueue(p,'adjust',source=c,low=-1,high=1)
             if c['id']=='goro-takemura-losing-his-way':self.enqueue(p,'goro_power',source=c)
             return
         if kind=='block':
-            c=self.unit(a['card']);self.spend(c,p);self.attack['target']=c['uid'];return
+            c=self.unit(a['card']);self.spend(c,p);self.attack['target']=c['uid'];self.ext_blocked(p,c);return
         if kind=='end_reactions':
             if self.attack['target']=='gigs':self.stage='steal'
             else:self.fight()
             return
         if kind=='steal':
-            gs=[g for g in self.players[1-p]['gigs'] if g['uid'] in a['gigs']]
-            self.players[1-p]['gigs']=[g for g in self.players[1-p]['gigs'] if g['uid'] not in a['gigs']];self.players[p]['gigs']+=gs
-            self.check_win();self.stage='attack_end';return
+            c=self.unit(self.attack['attacker']);self.stage='attack_end';self.push(*self.steal_tasks(p,c,a['gigs']));return
         if kind=='end_turn':
             self.stage='ending'
             for c in self.faceups(p):
                 for g in c['gear']:
                     if g['id']=='sandevistan':self.enqueue(p,'ready',source=c,target=c['uid'])
                 if c['id']=='maxtac-squadron':self.enqueue(p,'squadron_end',source=c)
+            self.ext_end_turn(p)
             return
         raise RuleError('Unimplemented action '+kind)
     def execute_paid(self,p,a):
+        if a['action']=='effect_paid':self.call_then(a['task'],True);return
+        if a['action']=='ability':self.run_ability(p,a);return
         c,_,zone,_=self.card(a['card'])
         if a['action']=='call':
             c['face_up']=True;self.called[p]=True
             if c['id']=='muamar-reyes-el-capita-n':self.enqueue(p,'muamar_call',source=c)
             if c['id']=='lucyna-kushinada-fresh-beginnings':self.enqueue(p,'lucyna_call',source=c)
+            self.ext_called(p,c)
             return
         if a['action']=='go_solo':
             self.players[p]['legends'].remove(c);c.update(ready=True,lag=True,face_up=True);self.players[p]['field'].append(c)
@@ -260,9 +282,10 @@ class Game:
         elif c['type']=='Gear':
             host,owner,z,_=self.card(a['target'])
             if host is None or owner!=p or z not in ('field','legends'):raise RuleError('Gear target vanished')
-            self.players[p]['hand'].remove(c);host['gear'].append(c);return
+            self.players[p]['hand'].remove(c);host['gear'].append(c);self.ext_gear_played(p,c);return
         elif c['type']=='Program':
             self.players[p]['hand'].remove(c);self.players[p]['resolving'].append(c);self.programs[p]+=1
+            self.mods=[m for m in self.mods if not (m['kind']=='program_discount' and m['uid']==str(p))];self.ext_program_played(p,c)
             self.flow=self.program_tasks(p,c)+[self.task(p,'finish_program',uid=c['uid'])];return
         self.on_play(p,c)
     def on_play(self,p,c):
@@ -275,6 +298,7 @@ class Game:
         if slug=='minotaur':self.enqueue(p,'minotaur',source=c)
         if slug=='sandayu-oda-hanako-s-guardian':self.enqueue(p,'oda',source=c)
         if slug=='dexter-deshawn-one-last-chance':self.enqueue(p,'adjust',source=c,low=-1,high=1)
+        self.ext_on_play(p,c)
     def program_tasks(self,p,c):
         slug=c['id'];t=lambda op,**kw:self.task(p,op,source=deepcopy(c),**kw)
         if slug=='afterparty-at-lizzie-s':return [t('adjust',low=-1,high=1,follow='afterparty')]
@@ -294,16 +318,16 @@ class Game:
         if slug=='nocturne-op55-n1':return [t('nocturne')]
         if slug=='pyramid-song':return [t('pyramid')]
         if slug=='towerfall':return [t('towerfall')]
-        if slug=='safety-override':return [t('safety')]
+        if slug=='safety-override':return [self.pick(p,'units','safety_set',side=p)]
         if slug=='reboot-optics':return [t('reboot')]
-        raise RuleError('No Program handler '+slug)
+        return self.ext_program_tasks(p,c)
     def task_choices(self,t):
         p=t['p'];op=t['op'];units=lambda side:[c for i in range(2) if side is None or i==side for c in self.players[i]['field']]
         if op=='adjust':
-            result=[{'gig':g['uid'],'value':g['value']+d} for _,g in self.gigs() for d in range(t['low'],t['high']+1) if d!=0 and 1<=g['value']+d<=g['sides']]
+            result=[{'gig':g['uid'],'value':g['value']+d} for q,g in self.gigs() if t.get('side') in (None,q) and ('only' not in t or g['uid'] in t['only']) for d in range(t['low'],t['high']+1) if d!=0 and 1<=g['value']+d<=g['sides']]
             if not t.get('mandatory') or not result:result.append({'skip':True})
             return result
-        if op=='set_gig':return [{'skip':True}]+[{'gig':g['uid'],'value':h['value']} for _,g in self.gigs() for _,h in self.gigs() if g['uid']!=h['uid'] and 1<=h['value']<=g['sides']]
+        if op=='set_gig':return [{'skip':True}]+[{'gig':g['uid'],'value':h['value']} for pg,g in self.gigs() for ph,h in self.gigs() if g['uid']!=h['uid'] and (not t.get('cross') or pg!=ph) and 1<=h['value']<=g['sides']]
         if op=='swap':return ([{'skip':True}] if t.get('optional') else [])+[{'a':g['uid'],'b':h['uid']} for g in self.players[p]['gigs'] for h in self.players[1-p]['gigs']]
         if op=='muamar_call':return [{'mode':'draw'}]+[{'mode':'protect','target':c['uid']} for c in self.players[p]['field']]+([{'mode':'protect','target':None}] if not self.players[p]['field'] else [])
         if op in ('defeat','power','spend_unit','no_attack'):
@@ -323,18 +347,20 @@ class Game:
         if op=='oda_choose':
             cs=self.players[1-p]['field'];n=min(t['n'],len(cs))
             return [{'targets':list(x)} for x in combinations([c['uid'] for c in cs],n)]
-        if op=='free_call':return [{'skip':True}]+([{'target':c['uid']} for c in self.players[p]['legends'] if not c['face_up']] if not self.called[p] else [])
+        if op=='free_call':return self.c_free_call(t)
         if op=='nocturne':return [{'mode':mode} for mode in ('draw','lock','discount')]
         if op=='solo_discount':return [{'target':c['uid']} for c in self.faceups(p) if c['type']=='Legend']
         if op in ('pyramid','towerfall'):return [{'mode':'power'},{'mode':'bottom'}]
-        return []
+        fn=getattr(self,'c_'+op,None)
+        return fn(t) if fn else []
     def resolve_task(self,t,x):
         p=t['p'];op=t['op'];uid=x.get('target');c=self.card(uid)[0] if uid is not None else None
         if op in ('adjust','set_gig'):
-            if not x.get('skip'):self.adjust(x['gig'],x['value'])
+            if not x.get('skip'):self.adjust(x['gig'],x['value'],p)
             self.follow(p,t.get('follow'))
+            if t.get('then'):self.call_then(t,None if x.get('skip') else self.gig(x['gig'])[1])
         elif op=='swap':
-            if not x.get('skip'):self.swap(x['a'],x['b'])
+            if not x.get('skip'):self.swap(x['a'],x['b'],p)
         elif op=='muamar_call':
             if x['mode']=='draw':self.draw(p)
             elif c is not None:self.add_mod('fight_protect',c['uid'])
@@ -373,6 +399,7 @@ class Game:
             if c:self.add_mod('solo_discount',c['uid'],2)
         elif op in ('pyramid','towerfall'):
             self.flow[0:0]=self.modal_tasks(p,op,x['mode'])
+        elif hasattr(self,'r_'+op):getattr(self,'r_'+op)(t,x)
         else:raise RuleError('Unknown choice effect '+op)
     def follow(self,p,kind):
         if kind=='faceplate' and len({g['value'] for g in self.players[p]['gigs']})>=3:self.draw(p)
@@ -403,18 +430,21 @@ class Game:
                 if self.power(current)>=5:self.draw(p)
         elif op=='lucyna_call':self.draw(p,2 if self.minimum(p)>=2 else 1)
         elif op=='goro_power':
-            if all(c['face_up'] for c in self.players[p]['legends']) and self.unit(source['uid']):self.add_mod('power',source['uid'],5)
+            legends=self.players[p]['legends']+[c for c in self.players[p]['field'] if c['type']=='Legend']
+            if legends and all(c['face_up'] for c in legends) and self.unit(source['uid']):self.add_mod('power',source['uid'],5)
         elif op=='minotaur':
-            if self.cred(p)>=0 and self.cred(1-p)>=0 and self.cred(p)>self.cred(1-p):self.flow.insert(0,self.task(p,'defeat',side=1-p,max_power=5))
+            if self.cred(p)>self.cred(1-p):self.flow.insert(0,self.task(p,'defeat',side=1-p,max_power=5))
         elif op=='oda':self.flow.insert(0,self.task(p,'oda_choose',n=self.pairs(p)))
         elif op=='ready':
             c=self.unit(t['target']) or (self.card(t['target'])[0] if self.card(t['target'])[2]=='legends' else None)
             if c and not self.blocked_flag(c,'no_ready'):c['ready']=True
         elif op=='finish_program':
-            c,_,_,_=self.card(t['uid']);self.players[p]['resolving'].remove(c);self.players[p]['trash'].append(c)
+            c,_,_,_=self.card(t['uid']);self.players[p]['resolving'].remove(c)
+            if t.get('bottom'):c.update(ready=True,face_up=True);self.players[c['owner']]['deck'].insert(0,c)
+            else:self.players[p]['trash'].append(c)
         elif op=='bootleg':
             if self.players[p]['deck']:
-                self.sold=True  # Current rule 11.12.2.2: effect selling counts as Sell for Turn.
+                # Rule 11.12.2.2: selling via an effect is not the 'Sell for Turn' action, so self.sold is untouched.
                 c=self.players[p]['deck'].pop();c.update(face_up=False,ready=True);self.players[p]['eddies'].append(c)
             if {g['value']%2 for g in self.players[p]['gigs']}=={0,1}:self.draw(p,2)
         elif op=='spend_all':
@@ -434,9 +464,11 @@ class Game:
                     n=len(self.players[i]['deck'])-before[i]
                     if n:moved[i]+=self.players[i]['deck'][:n];del self.players[i]['deck'][:n]
             for i,xs in moved.items():self.rng.shuffle(xs);self.players[i]['deck'][0:0]=xs
-        elif op=='safety':self.add_mod('safety',str(p))
         elif op=='reboot':self.add_mod('reboot',str(1-p))
-        else:return False
+        else:
+            fn=getattr(self,'x_'+op,None)
+            if fn is None:return False
+            fn(t)
         return True
     def advance(self):
         for _ in range(10000):
@@ -445,12 +477,13 @@ class Game:
                 t=self.flow[0]
                 if t['op']=='pyramid' and any(g['sides']==4 and g['value']==1 for g in self.players[t['p']]['gigs']):
                     self.flow.pop(0);self.flow[0:0]=self.modal_tasks(t['p'],'pyramid','power')+self.modal_tasks(t['p'],'pyramid','bottom');continue
-                if t['op']=='towerfall' and self.cred(t['p'])>=0 and self.cred(1-t['p'])>=0 and self.cred(t['p'])<self.cred(1-t['p']):
+                if t['op']=='towerfall' and self.cred(t['p'])<self.cred(1-t['p']):
                     self.flow.pop(0);self.flow[0:0]=self.modal_tasks(t['p'],'towerfall','power')+self.modal_tasks(t['p'],'towerfall','bottom');continue
                 # Pop automatic operations before executing so newly inserted steps stay first.
-                auto={'dexter_defeated','squadron_end','hanako_start','defeat_fixed','draw','conditional_draw','lucyna_call','goro_power','minotaur','oda','ready','finish_program','bootleg','spend_all','free_call_if_min','power_all','bottom_all_zero','safety','reboot'}
-                if t['op'] in auto:self.flow.pop(0);self.auto_task(t);continue
+                auto={'dexter_defeated','squadron_end','hanako_start','defeat_fixed','draw','conditional_draw','lucyna_call','goro_power','minotaur','oda','ready','finish_program','bootleg','spend_all','free_call_if_min','power_all','bottom_all_zero','reboot'}
+                if t['op'] in auto or hasattr(self,'x_'+t['op']):self.flow.pop(0);self.auto_task(t);continue
                 if self.task_choices(t):return
+                if hasattr(self,'c_'+t['op']):self.flow.pop(0);self.fizzle(t);continue
                 if t['op'] not in {'adjust','set_gig','swap','defeat','power','spend_unit','no_attack','adrenaline','take_control','detonate','bottom_lowest','bottom_zero','ready_legend','solo_discount'}:raise RuleError('Unknown or empty mandatory effect '+t['op'])
                 self.flow.pop(0)
                 if t['op'] in ('adjust','set_gig'):self.follow(t['p'],t.get('follow'))
@@ -468,7 +501,7 @@ class Game:
     def fight(self):
         a=self.unit(self.attack['attacker']);b=self.unit(self.attack['target'])
         if a is None or b is None:self.stage='attack_end';return
-        ap,bp=self.power(a,True),self.power(b,True)
+        ap,bp=self.power(a,b),self.power(b,a)
         aw=ap>bp;bw=bp>ap
         if a['id']=='johnny-silverhand-never-stop-fighting' and 'CORPO' in {t.upper() for t in b['classifications']}:aw=True;bw=False
         elif b['id']=='johnny-silverhand-never-stop-fighting' and 'CORPO' in {t.upper() for t in a['classifications']}:bw=True;aw=False
@@ -479,14 +512,16 @@ class Game:
                     self.once.add(('johnny',c['uid']));self.enqueue(p,'ready',source=c,target=c['uid'])
                 for g in c['gear']:
                     if g['id']=='satori-sword-of-saburo':self.enqueue(p,'draw',source=c,n=1)
+        self.ext_fight(a,b,aw,bw,ap,bp)
         reboot={}
         for p in (0,1):
             effects=[m for m in self.mods if m['kind']=='reboot' and m['uid']==str(p)]
             reboot[p]=bool(effects)
             self.mods=[m for m in self.mods if m not in effects]
         for p,loser,opponent,opower in losers:
-            safety=[m for m in self.mods if m['kind']=='safety' and m['uid']==str(p)]
-            for _ in safety:self.enqueue(p,'defeat_fixed',source=loser,target=opponent['uid'])
+            safety=[m for m in self.mods if m['kind']=='safety' and m['uid']==loser['uid']]
+            for _ in safety:
+                if opower>0:self.enqueue(p,'defeat_fixed',source=loser,target=opponent['uid'])
             self.mods=[m for m in self.mods if m not in safety]
             if opower>0 and not reboot[1-p]:self.defeat(loser,p,fight=True)
         self.stage='attack_end'
@@ -522,10 +557,10 @@ class Game:
         return {'engine':ENGINE_VERSION,'rules':RULES_VERSION,'turn':self.turn,'stage':self.stage,'active':self.active,'you':p,'attack':deepcopy(self.attack),'overtime':self.overtime,'players':[
             {'name':self.names[i],'hand':[public(c) for c in x['hand']] if i==p else {'count':len(x['hand'])},'deck_count':len(x['deck']),
              'field':[dict(public(c),effective_power=self.power(c)) for c in x['field']],
-             'legends':[public(c) if c['face_up'] else {'uid':c['uid'],'face_up':False,'ready':c['ready']} for c in x['legends']],
+             'legends':[public(c) if c['face_up'] else (dict(public(c),known=True) if i==p and c['uid'] in self.known[p] else {'uid':c['uid'],'face_up':False,'ready':c['ready']}) for c in x['legends']],
              'eddies':[{'uid':c['uid'],'ready':c['ready']} for c in x['eddies']],
              'trash':[public(c) for c in x['trash']],'removed':[public(c) for c in x['removed']],
-             'gigs':deepcopy(x['gigs']),'fixer':x['fixer'][:],'street_cred':None if self.cred(i)<0 else self.cred(i)} for i,x in enumerate(self.players)],
+             'gigs':deepcopy(x['gigs']),'fixer':x['fixer'][:],'street_cred':self.cred(i) if x['gigs'] else None} for i,x in enumerate(self.players)],
              'modifiers':deepcopy(self.mods),'called':self.called[:],'sold_this_turn':self.sold,'programs_played':self.programs[:],
              'revealed_sales':deepcopy(self.notices),'effect':deepcopy(self.flow[0]) if self.flow else None,'pending':deepcopy(self.pending.pending)}
     def check(self):
@@ -541,5 +576,5 @@ class Game:
         if len(ids)!=len(set(ids)) or set(ids)!=self.card_ids:raise RuleError('Card conservation violated')
         if len(gids)!=len(set(gids)) or sum(len(p['gigs'])+len(p['fixer']) for p in self.players)!=12:raise RuleError('Gig conservation violated')
     def digest(self):
-        state={'players':self.players,'turn':self.turn,'stage':self.stage,'active':self.active,'attack':self.attack,'mods':self.mods,'flow':self.flow,'pending':self.pending.__dict__,'first':self.first,'setup_actor':self.setup_actor,'mulligans':self.mulligans,'overtime':self.overtime,'empty_starts':self.empty_starts,'programs':self.programs,'notices':self.notices,'revision':self.revision,'payment':self.payment,'called':self.called,'sold':self.sold,'once':sorted(self.once),'random':repr(self.rng.getstate()),'result':self.result()}
+        state={'players':self.players,'turn':self.turn,'stage':self.stage,'active':self.active,'attack':self.attack,'mods':self.mods,'flow':self.flow,'pending':self.pending.__dict__,'first':self.first,'setup_actor':self.setup_actor,'mulligans':self.mulligans,'overtime':self.overtime,'empty_starts':self.empty_starts,'programs':self.programs,'notices':self.notices,'revision':self.revision,'payment':self.payment,'called':self.called,'sold':self.sold,'once':sorted(self.once,key=repr),'known':[sorted(k) for k in self.known],'random':repr(self.rng.getstate()),'result':self.result()}
         return hashlib.sha256(json.dumps(state,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
