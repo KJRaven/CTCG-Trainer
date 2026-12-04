@@ -46,7 +46,7 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-Both start scripts create a `.venv`, install Flask, and run `app.py`. Then open **http://127.0.0.1:5000** and keep the terminal open. Run output is written to `tcg_ai/Redline4/runs/<timestamp>/` (git-ignored).
+Both start scripts create a `.venv`, install Flask, and run `app.py`. Then open **http://127.0.0.1:5000** and keep the terminal open. The dashboard listens on localhost only; see [Security](#security-read-before-exposing-the-dashboard) to enable network access. Run output is written to `tcg_ai/Redline4/runs/<timestamp>/` (git-ignored).
 
 ### First run: offline smoke test (no Ollama needed)
 
@@ -98,15 +98,20 @@ The 40 tests pass in about 15 seconds and do not need Ollama.
 
 ## Security: read before exposing the dashboard
 
-**The dashboard is not localhost-only and has no login.** `app.py` binds to `0.0.0.0:5000`, so it is reachable from any device that can reach your machine's network address (verified: it answers on the machine's non-loopback IP as well as `127.0.0.1`), even though the startup message prints `127.0.0.1`. There is no authentication.
+**By default the dashboard is localhost-only.** `app.py` binds to `127.0.0.1:5000` and rejects requests whose `Host` header is not `localhost`/loopback (a DNS-rebinding guard). Other devices on your network cannot reach it. A check that rejects browser requests with a foreign `Origin` header remains in place.
 
-Anyone who can reach the port can start runs, make your machine send requests to the Ollama URL they supply, and read or download saved runs. The only protection is a check that rejects browser requests carrying a foreign `Origin` header; it does not stop other clients.
+**Opt in to network access** only if you need it, by choosing a non-loopback host with `--host` (or `REDLINE_HOST`). The server refuses to start in that mode unless `REDLINE_TOKEN` (at least 12 characters) is set:
 
-Until this is changed in the code:
+```sh
+REDLINE_TOKEN='a-long-random-secret' python app.py --host 0.0.0.0 --port 5000
+# PowerShell: $env:REDLINE_TOKEN='a-long-random-secret'; python app.py --host 0.0.0.0
+```
 
-- Run it only on a trusted private network, or block inbound port 5000 with your OS firewall.
-- Do not port-forward it or deploy it on a public host.
-- If you need remote access, put it behind an authenticated reverse proxy or an SSH tunnel and firewall the port.
+Every request then needs the token: browsers show a sign-in prompt (any username, token as the password), and scripts can send `Authorization: Bearer <token>`. Comparison is constant-time. Notes:
+
+- Traffic is plain HTTP, so the token is sent unencrypted. Use a trusted network, or an SSH tunnel / TLS reverse proxy for anything else. Do not port-forward it or deploy it on a public host.
+- Anyone with the token can start runs, make your machine send requests to the Ollama URL they supply, and download saved runs. Treat it like a password.
+- API keys (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`) are read only from environment variables on the host. They are never entered in the UI, stored, or returned by any endpoint; this is covered by a test.
 
 ## Deployment
 
@@ -118,5 +123,5 @@ There is no production deployment story: Redline4 is a single-user local researc
 - **`ensurepip` / venv errors on Linux:** install `python3-venv`.
 - **Model not found:** copy the name exactly from `ollama list`, including the tag.
 - **Deck rejected as unsupported:** it contains cards not yet implemented; the validator lists them. Use the decks in `decks/` as a starting point.
-- **Port 5000 in use:** the port is hard-coded in `app.py`; stop the other service.
+- **Port 5000 in use:** pass `--port 5001` (or set `REDLINE_PORT`), or stop the other service.
 - **Invalid-response stops:** after three invalid or truncated model replies the run stops by design; try a stronger model or longer timeout.

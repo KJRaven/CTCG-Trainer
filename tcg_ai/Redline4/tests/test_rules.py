@@ -1,6 +1,7 @@
-import json,random,tempfile,unittest
+import json,os,random,tempfile,unittest
 from copy import deepcopy
 from pathlib import Path
+from unittest import mock
 from unittest.mock import patch
 from agents import HeuristicAgent,OllamaAgent,AgentError
 from card_catalog import CardCatalog
@@ -183,4 +184,35 @@ class Integration(unittest.TestCase):
             self.assertEqual(c.post('/api/start',json={}).status_code,400)
             self.assertEqual(c.post('/api/stop',json={},headers={'Origin':'https://untrusted.example'}).status_code,403)
             self.assertEqual(c.get('/api/catalog').status_code,200)
+class DashboardSecurity(unittest.TestCase):
+    def setUp(self):
+        import app as m;self.m=m;m.app.config.update(AUTH_TOKEN=None,LOCAL_ONLY=True)
+    def tearDown(self):self.m.app.config.update(AUTH_TOKEN=None,LOCAL_ONLY=True)
+    def test_default_localhost_only(self):
+        with self.m.app.test_client() as c:
+            self.assertEqual(c.get('/api/catalog',base_url='http://127.0.0.1:5000').status_code,200)
+            self.assertEqual(c.get('/api/catalog',base_url='http://localhost:5000').status_code,200)
+            self.assertEqual(c.get('/api/catalog',base_url='http://192.168.1.50:5000').status_code,403)
+            self.assertEqual(c.get('/api/catalog',base_url='http://evil.example').status_code,403)
+    def test_token_required_when_exposed(self):
+        import base64
+        self.m.app.config.update(AUTH_TOKEN='s3cret-token-123',LOCAL_ONLY=False)
+        with self.m.app.test_client() as c:
+            r=c.get('/api/catalog',base_url='http://192.168.1.50:5000');self.assertEqual(r.status_code,401);self.assertIn('Basic',r.headers['WWW-Authenticate'])
+            self.assertEqual(c.get('/').status_code,401)
+            self.assertEqual(c.post('/api/start',json={}).status_code,401)
+            self.assertEqual(c.get('/api/catalog',headers={'Authorization':'Bearer wrong'}).status_code,401)
+            self.assertEqual(c.get('/api/catalog',headers={'Authorization':'Bearer s3cret-token-123'}).status_code,200)
+            basic='Basic '+base64.b64encode(b'user:s3cret-token-123').decode()
+            self.assertEqual(c.get('/',headers={'Authorization':basic}).status_code,200)
+    def test_refuses_exposed_start_without_token(self):
+        with mock.patch.dict(os.environ,{'REDLINE_TOKEN':''}):
+            with self.assertRaises(SystemExit):self.m.main(['--host','0.0.0.0'])
+            with mock.patch.object(self.m.app,'run') as run:
+                self.m.main(['--port','5001']);run.assert_called_once();self.assertEqual(run.call_args.kwargs['host'],'127.0.0.1')
+    def test_api_keys_not_exposed(self):
+        with mock.patch.dict(os.environ,{'ANTHROPIC_API_KEY':'sk-secret-xyz','OPENAI_API_KEY':'sk-secret-abc'}):
+            with self.m.app.test_client() as c:
+                for path in ('/','/api/catalog','/api/starters','/api/runs','/api/status'):
+                    self.assertNotIn(b'sk-secret',c.get(path).data)
 if __name__=='__main__':unittest.main()
