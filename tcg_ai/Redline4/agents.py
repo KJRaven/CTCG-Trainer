@@ -9,7 +9,7 @@ Win with at least 7 Gig dice at the start of your turn (immediately during overt
 Sell once per turn to develop reusable resources. Face-down Legends are hidden even from you. Pay by spending ready Eddies or eligible Legends. Preserve useful activated Legends when paying.
 Play multiple affordable cards and attack when advantageous. Assess opponent reaction resources and Blockers. Units enter with Lag. Attack targets and effects are already validated by the engine.
 A face-up Legend with a printed cost can be put on the field two ways: "go_solo" enters it ready and able to attack this turn; "play_legend" pays the same printed cost (no Go Solo extras such as Riot Shield's +2) but it enters with Lag and in the orientation it had, so it cannot attack this turn. Prefer go_solo unless play_legend is cheaper or go_solo is not offered. Either way the Legend stops being usable from the Legends area.
-Choose strategy, never invent rules, costs, effects, or hidden information. Return exactly {"action_id":"the ID"}.'''
+Choose strategy, never invent rules, costs, effects, or hidden information. The ID is the number key in legal_actions (such as "0"), never the action name. Return exactly {"action_id":"the ID"}.'''
 class AgentError(RuntimeError):pass
 
 class LLMAgent:
@@ -51,7 +51,11 @@ class OllamaAgent(LLMAgent):
         self.model=model;self.url=url.rstrip('/');self.timeout=timeout;self.retries=retries
         self.opener=build_opener(ProxyHandler({}))
     def request(self,prompt):
-        payload={'model':self.model,'prompt':prompt,'system':GUIDE,'stream':False,'format':'json','options':{'temperature':0.2,'num_predict':256,'num_ctx':16384}}
+        # think=False: thinking models otherwise return empty or whitespace-only replies under a constrained format.
+        # Constrain the reply to the menu keys; local models otherwise answer with the action name.
+        ids=list(json.JSONDecoder().raw_decode(prompt)[0]['legal_actions'])
+        schema={'type':'object','properties':{'action_id':{'type':'string','enum':ids}},'required':['action_id'],'additionalProperties':False}
+        payload={'model':self.model,'prompt':prompt,'system':GUIDE,'stream':False,'format':schema,'think':False,'options':{'temperature':0.2,'num_predict':256,'num_ctx':16384}}
         req=Request(self.url+'/api/generate',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
         with self.opener.open(req,timeout=self.timeout) as r:return json.loads(r.read())
     def complete(self,prompt):return self.request(prompt)['response']
@@ -68,7 +72,8 @@ class ClaudeAgent(LLMAgent):
             client=anthropic.Anthropic(timeout=timeout)
         self.client=client
     def complete(self,prompt):
-        r=self.client.messages.create(model=self.model,max_tokens=1024,system=GUIDE,messages=[{'role':'user','content':prompt}])
+        # Thinking tokens count against the cap; a low cap truncates before the answer.
+        r=self.client.messages.create(model=self.model,max_tokens=16000,system=GUIDE,messages=[{'role':'user','content':prompt}])
         return ''.join(b.text for b in r.content if b.type=='text')
 
 class OpenAIAgent(LLMAgent):
@@ -83,7 +88,7 @@ class OpenAIAgent(LLMAgent):
             client=openai.OpenAI(timeout=timeout,base_url=base_url or os.environ.get('OPENAI_BASE_URL'))
         self.client=client
     def complete(self,prompt):
-        r=self.client.chat.completions.create(model=self.model,max_completion_tokens=1024,response_format={'type':'json_object'},
+        r=self.client.chat.completions.create(model=self.model,max_completion_tokens=16000,response_format={'type':'json_object'},
             messages=[{'role':'system','content':GUIDE},{'role':'user','content':prompt}])
         return r.choices[0].message.content or ''
 

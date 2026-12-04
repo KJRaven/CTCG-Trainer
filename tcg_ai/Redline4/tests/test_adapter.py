@@ -14,5 +14,5 @@ class Adapter(unittest.TestCase):
         try:
             agent=OllamaAgent('mock-local-model','http://127.0.0.1:'+str(server.server_port),timeout=5)
             self.assertEqual(agent.choose({'you':0},[{'action':'keep'},{'action':'mulligan'}]),1)
-            self.assertEqual(received[0]['model'],'mock-local-model');self.assertFalse(received[0]['stream']);self.assertEqual(received[0]['format'],'json')
+            self.assertEqual(received[0]['model'],'mock-local-model');self.assertFalse(received[0]['stream']);self.assertEqual(received[0]['format']['properties']['action_id']['enum'],['0','1']);self.assertFalse(received[0]['think'])
         finally:server.shutdown();server.server_close();thread.join()
