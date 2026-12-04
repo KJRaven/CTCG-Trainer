@@ -94,7 +94,7 @@ cd tcg_ai/Redline4
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-The 40 tests pass in about 15 seconds and do not need Ollama.
+The suite (about 490 tests, including the dashboard security tests) passes in about 20 seconds and does not need Ollama. Run it from `tcg_ai/Redline4` with `python -m unittest discover -s tests` after `pip install -r requirements.txt`.
 
 ## Security: read before exposing the dashboard
 
