@@ -139,16 +139,17 @@ class BootlegBlackSapphireShow(unittest.TestCase):
         g, p, q = new(); gigs(g, p, (6, 2), (8, 3)); ids = top(g, p, 'riding-nomad'); n = hand_n(g, p)
         cast(g, p, 'bootleg-black-sapphire-show')
         c = g.card(ids[0]); self.assertEqual(c[2], 'eddies'); self.assertFalse(c[0]['face_up'])
-        self.assertEqual(hand_n(g, p), n + 2); self.assertTrue(g.sold)
+        self.assertEqual(hand_n(g, p), n + 2)
 
     def test_no_draw_when_all_same_parity(self):
         g, p, q = new(); gigs(g, p, (6, 2), (8, 4)); n = hand_n(g, p); e = len(g.players[p]['eddies'])
         cast(g, p, 'bootleg-black-sapphire-show')
         self.assertEqual(hand_n(g, p), n); self.assertEqual(len(g.players[p]['eddies']), e + 1)
 
-    def test_selling_uses_up_the_turn_sell(self):
-        g, p, q = new(); hand(g, p, 'rockn-rockerboy'); cast(g, p, 'bootleg-black-sapphire-show')
-        self.assertFalse(any(a['action'] == 'sell' for a in g.legal_actions()))
+    def test_effect_selling_is_not_the_once_per_turn_sell(self):
+        """Rule 11.12.2.2: selling via an effect is not the 'Sell for Turn' action, so the turn's sell is still available afterwards."""
+        g, p, q = new(); hand(g, p, 'mantis-blades'); cast(g, p, 'bootleg-black-sapphire-show')
+        self.assertFalse(g.sold); self.assertTrue(any(a['action'] == 'sell' for a in g.legal_actions()))
 
 
 class CarnageAtTheColosseum(unittest.TestCase):

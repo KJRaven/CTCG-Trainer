@@ -262,6 +262,35 @@ class JackieWellesPourOneOutForMe(unittest.TestCase):
         g, p, q = new(); gigs(g, p, (6, 4)); legend(g, p, 'jackie-welles-pour-one-out-for-me'); cast_open(g, p, 'riding-nomad'); self.assertFalse(g.flow or g.pending.pending)
 
 
+class JackieWellesMamasFavorite(unittest.TestCase):
+    """{Go Solo} If a friendly Unit would be defeated, you may pay 1 €$ to defeat this Legend instead. (Remove it from the game.)"""
+    def test_pay_one_to_save_a_unit(self):
+        g, p, q = new(); eddies(g, p, 2); j = legend(g, p, 'jackie-welles-mama-s-favorite'); u = field(g, p, 'psycho-squad')
+        g.defeat(u, p); drive(g, {'pay': True}); self.assertIsNotNone(g.unit(u['uid'])); self.assertEqual(zone(g, j), 'removed'); self.assertEqual(ready_eddies(g, p), 1); g.check()
+
+    def test_declining_lets_the_unit_be_defeated(self):
+        g, p, q = new(); eddies(g, p, 2); j = legend(g, p, 'jackie-welles-mama-s-favorite'); u = field(g, p, 'psycho-squad')
+        g.defeat(u, p); drive(g, 'skip'); self.assertIsNone(g.unit(u['uid'])); self.assertEqual(zone(g, j), 'legends'); self.assertEqual(ready_eddies(g, p), 2)
+
+    def test_applies_to_units_in_a_lost_fight_and_to_equipped_units(self):
+        g, p, q = new(); eddies(g, p, 2); j = legend(g, p, 'jackie-welles-mama-s-favorite'); u = field(g, p, 'psycho-squad', power=1); equip(g, u, 'mantis-blades')
+        t = field(g, q, 'rockn-rockerboy', ready=False); attack(g, u['uid'], t['uid'], post=[{'pay': True}])
+        self.assertIsNotNone(g.unit(u['uid'])); self.assertEqual(zone(g, j), 'removed')
+
+    def test_only_protects_friendly_units(self):
+        g, p, q = new(); eddies(g, p, 2); eddies(g, q, 2); legend(g, p, 'jackie-welles-mama-s-favorite'); r = field(g, q, 'psycho-squad'); g.defeat(r, q); drive(g)
+        self.assertIsNone(g.unit(r['uid']))
+        g.defeat(legend(g, p, 'lucyna-kushinada-fresh-beginnings'), p); self.assertFalse(g.pending.pending)               # a Legend is not a Unit
+
+    def test_a_face_down_jackie_does_nothing(self):
+        g, p, q = new(); eddies(g, p, 2); legend(g, p, 'jackie-welles-mama-s-favorite', up=False); u = field(g, p, 'psycho-squad'); g.defeat(u, p); self.assertIsNone(g.unit(u['uid']))
+        self.assertFalse(g.pending.pending)
+
+    def test_nothing_to_pay_with_no_prompt(self):
+        g, p, q = new(); j = legend(g, p, 'jackie-welles-mama-s-favorite', ready=False); u = field(g, p, 'psycho-squad'); g.defeat(u, p); self.assertIsNone(g.unit(u['uid']))
+        self.assertFalse(g.pending.pending)
+
+
 class JohnnySilverhandRockingRenegade(unittest.TestCase):
     """2 €$, {Spend} A friendly Unit can attack spent rival Units the turn it's played. If it's a ROCKER Unit, also give it +2 power this turn.
     This effect costs -1 €$ for each friendly Gig with 8+ value."""
