@@ -600,14 +600,12 @@ class Towerfall(unittest.TestCase):
 
 
 class StreetCredEdgeCases(unittest.TestCase):
-    @unittest.expectedFailure
     def test_towerfall_is_behind_a_rival_when_i_have_no_gigs(self):
         """BUG? With no Gigs my Street Cred is 0, which is less than a rival's 5, so Towerfall should apply both effects.
         engine.advance() only compares when BOTH players control a Gig (cred() is -1 for 'no Gigs'), so I am asked to choose one effect."""
         g, p, q = new(); gigs(g, q, (6, 5)); field(g, q, 'psycho-squad', power=2); cast_open(g, p, 'towerfall')
         self.assertEqual(options(g), [])
 
-    @unittest.expectedFailure
     def test_safety_override_does_not_trigger_on_a_fight_nobody_loses(self):
         """BUG? 'loses a fight': a 0 power vs 0 power fight defeats neither Unit (see test_rules.test_zero_power_tie_defeats_neither), so neither lost.
         engine.fight() lists both Units as losers on any tie, so Safety Override defeats the rival Unit anyway."""

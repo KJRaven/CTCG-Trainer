@@ -181,7 +181,6 @@ class DexterDeShawnOneLastChance(unittest.TestCase):
         g, p, q = new(); gigs(g, p, (6, 3)); gigs(g, q, (8, 5)); u = cast(g, p, 'dexter-deshawn-one-last-chance', {'gig': gid(g, q, 8), 'value': 4}); self.assertEqual(val(g, gid(g, q, 8)), 4)
         g.unit(u)['lag'] = False; attack(g, u, 'gigs', {'gig': gid(g, p, 6), 'value': 4}); self.assertEqual(val(g, gid(g, p, 6)), 4)
 
-    @unittest.expectedFailure
     def test_defeated_when_i_have_no_gigs(self):
         """BUG? No Gigs = 0 Street Cred, so 0 vs a rival's 12 differs by 10+ and Dexter should draw 2.  engine.auto_task('dexter_defeated') needs cred() >= 0 for both
         players (cred() is -1 when a player has no Gigs)."""
@@ -239,7 +238,6 @@ class FieldOperator(unittest.TestCase):
             with self.subTest(cred=v):
                 g, p, q = new(); gigs(g, p, (6, v)); n = hand_n(g, p); cast(g, p, 'field-operator'); self.assertEqual(hand_n(g, p), n + drew)
 
-    @unittest.expectedFailure
     def test_no_gigs_is_an_even_street_cred_of_zero(self):
         """BUG? (rules question) With no Gigs my Street Cred is 0, an even number.  engine requires cred() >= 0 (cred() is -1 for no Gigs),
         so the same 'no Gigs' state is 0 for Royce/Minotaur-style comparisons elsewhere but never even here."""
@@ -545,7 +543,6 @@ class Minotaur(unittest.TestCase):
         g, p, q = new(); gigs(g, p, (6, 5)); gigs(g, q, (6, 1)); a = field(g, q, 'psycho-squad', power=5); b = field(g, q, 'psycho-squad', power=6); cast_open(g, p, 'minotaur')
         self.assertEqual(targets(g), {a['uid']})
 
-    @unittest.expectedFailure
     def test_ahead_of_a_rival_with_no_gigs(self):
         """BUG? A rival with no Gigs has 0 Street Cred, so 5 > 0 and Minotaur should trigger.  engine.auto_task requires BOTH players to control a Gig
         (cred() is -1 for none), while the newer cards (Royce, Valentino Guerrera, Gunpoint...) treat 'no Gigs' as 0 via sc()/more_cred()."""
@@ -903,10 +900,9 @@ class ValentinoGuerrera(unittest.TestCase):
                 g, p, q = new(); gigs(g, p, (6, mine)); gigs(g, q, (6, theirs)); u = field(g, p, 'valentino-guerrera'); b = field(g, q, 'secondhand-bombus'); other = field(g, q, 'psycho-squad')
                 self.assertEqual(g.can_attack(u, p, b['uid']), ok); self.assertFalse(g.can_attack(u, p, other['uid']))
 
-    @unittest.expectedFailure
-    def test_is_a_blocker(self):
-        """BUG: Valentino Guerrera's text starts with {Blocker} but engine.Game.blocker() does not list 'valentino-guerrera' (nor is it in cards_ext.BLOCKERS)."""
-        g, p, q = new(); self.assertTrue(g.blocker(field(g, p, 'valentino-guerrera')))
+    def test_is_not_itself_a_blocker(self):
+        """The catalog text only lets it attack ready Units with {Blocker}; it does not grant {Blocker} to this Unit."""
+        g, p, q = new(); self.assertFalse(g.blocker(field(g, p, 'valentino-guerrera')))
 
 
 class ValentinoStreetRacer(unittest.TestCase):

@@ -79,7 +79,7 @@ CALL_MODES = {  # kind -> list of (mode, available(game,p))
 class CardsExt:
     # ------------------------------------------------------------------ queries
     def classes(self, c): return {x.upper() for x in c['classifications']}
-    def sc(self, p): return max(0, self.cred(p))
+    def sc(self, p): return self.cred(p)
     def more_cred(self, p): return self.sc(p) > self.sc(1 - p)
     def less_cred(self, p): return self.sc(p) < self.sc(1 - p)
     def gig_values(self, p): return [g['value'] for g in self.players[p]['gigs']]
@@ -748,7 +748,7 @@ class CardsExt:
         self.push(self.pick(t['p'], 'units', 'spend_unit', side=1 - t['p']))
 
     def x_pacifica(self, t):
-        if self.cred(t['p']) >= 0 and self.cred(t['p']) % 2 == 0:
+        if self.cred(t['p']) % 2 == 0:
             self.push(self.pick(t['p'], 'units', 'lock_ready', side=1 - t['p']))
 
     def x_placide(self, t): self.push(self.pick(t['p'], 'hand', 'placide_disc', {'type': 'Program'}, optional=True))

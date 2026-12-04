@@ -53,7 +53,7 @@ class Game(CardsExt):
     def faceups(self,p):return self.players[p]['field']+[c for c in self.players[p]['legends'] if c['face_up']]
     def gigs(self):return [(p,g) for p in range(2) for g in self.players[p]['gigs']]
     def gig(self,uid):return next(((p,g) for p,g in self.gigs() if g['uid']==uid),(None,None))
-    def cred(self,p):return sum(g['value'] for g in self.players[p]['gigs']) if self.players[p]['gigs'] else -1
+    def cred(self,p):return sum(g['value'] for g in self.players[p]['gigs'])
     def pairs(self,p):return sum(n//2 for n in Counter(g['value'] for g in self.players[p]['gigs']).values())
     def minimum(self,p):return sum(g['value']==1 for g in self.players[p]['gigs'])
     def has(self,c,slug):return c['id']==slug or any(g['id']==slug for g in c['gear'])
@@ -415,7 +415,7 @@ class Game(CardsExt):
         if op=='draw':self.draw(p,t.get('n',1))
         elif op=='hanako_start':self.draw(p,self.pairs(p))
         elif op=='dexter_defeated':
-            if self.cred(p)>=0 and self.cred(1-p)>=0 and abs(self.cred(p)-self.cred(1-p))>=10:self.draw(p,2)
+            if abs(self.cred(p)-self.cred(1-p))>=10:self.draw(p,2)
         elif op=='squadron_end':
             current=self.unit(source['uid']) or source
             if not current['ready']:self.flow.insert(0,self.task(p,'ready_legend'))
@@ -424,7 +424,7 @@ class Game(CardsExt):
             if c is not None:self.defeat(c,self.card(c['uid'])[1])
         elif op=='conditional_draw':
             condition=t['condition']
-            if condition=='even' and self.cred(p)>=0 and self.cred(p)%2==0:self.draw(p)
+            if condition=='even' and self.cred(p)%2==0:self.draw(p)
             if condition=='swordwise':
                 current=self.unit(source['uid']) or source
                 if self.power(current)>=5:self.draw(p)
@@ -432,7 +432,7 @@ class Game(CardsExt):
         elif op=='goro_power':
             if all(c['face_up'] for c in self.players[p]['legends']) and self.unit(source['uid']):self.add_mod('power',source['uid'],5)
         elif op=='minotaur':
-            if self.cred(p)>=0 and self.cred(1-p)>=0 and self.cred(p)>self.cred(1-p):self.flow.insert(0,self.task(p,'defeat',side=1-p,max_power=5))
+            if self.cred(p)>self.cred(1-p):self.flow.insert(0,self.task(p,'defeat',side=1-p,max_power=5))
         elif op=='oda':self.flow.insert(0,self.task(p,'oda_choose',n=self.pairs(p)))
         elif op=='ready':
             c=self.unit(t['target']) or (self.card(t['target'])[0] if self.card(t['target'])[2]=='legends' else None)
@@ -477,7 +477,7 @@ class Game(CardsExt):
                 t=self.flow[0]
                 if t['op']=='pyramid' and any(g['sides']==4 and g['value']==1 for g in self.players[t['p']]['gigs']):
                     self.flow.pop(0);self.flow[0:0]=self.modal_tasks(t['p'],'pyramid','power')+self.modal_tasks(t['p'],'pyramid','bottom');continue
-                if t['op']=='towerfall' and self.cred(t['p'])>=0 and self.cred(1-t['p'])>=0 and self.cred(t['p'])<self.cred(1-t['p']):
+                if t['op']=='towerfall' and self.cred(t['p'])<self.cred(1-t['p']):
                     self.flow.pop(0);self.flow[0:0]=self.modal_tasks(t['p'],'towerfall','power')+self.modal_tasks(t['p'],'towerfall','bottom');continue
                 # Pop automatic operations before executing so newly inserted steps stay first.
                 auto={'dexter_defeated','squadron_end','hanako_start','defeat_fixed','draw','conditional_draw','lucyna_call','goro_power','minotaur','oda','ready','finish_program','bootleg','spend_all','free_call_if_min','power_all','bottom_all_zero','safety','reboot'}
@@ -520,7 +520,8 @@ class Game(CardsExt):
             self.mods=[m for m in self.mods if m not in effects]
         for p,loser,opponent,opower in losers:
             safety=[m for m in self.mods if m['kind']=='safety' and m['uid']==str(p)]
-            for _ in safety:self.enqueue(p,'defeat_fixed',source=loser,target=opponent['uid'])
+            for _ in safety:
+                if opower>0:self.enqueue(p,'defeat_fixed',source=loser,target=opponent['uid'])
             self.mods=[m for m in self.mods if m not in safety]
             if opower>0 and not reboot[1-p]:self.defeat(loser,p,fight=True)
         self.stage='attack_end'
@@ -559,7 +560,7 @@ class Game(CardsExt):
              'legends':[public(c) if c['face_up'] else (dict(public(c),known=True) if i==p and c['uid'] in self.known[p] else {'uid':c['uid'],'face_up':False,'ready':c['ready']}) for c in x['legends']],
              'eddies':[{'uid':c['uid'],'ready':c['ready']} for c in x['eddies']],
              'trash':[public(c) for c in x['trash']],'removed':[public(c) for c in x['removed']],
-             'gigs':deepcopy(x['gigs']),'fixer':x['fixer'][:],'street_cred':None if self.cred(i)<0 else self.cred(i)} for i,x in enumerate(self.players)],
+             'gigs':deepcopy(x['gigs']),'fixer':x['fixer'][:],'street_cred':self.cred(i) if x['gigs'] else None} for i,x in enumerate(self.players)],
              'modifiers':deepcopy(self.mods),'called':self.called[:],'sold_this_turn':self.sold,'programs_played':self.programs[:],
              'revealed_sales':deepcopy(self.notices),'effect':deepcopy(self.flow[0]) if self.flow else None,'pending':deepcopy(self.pending.pending)}
     def check(self):
