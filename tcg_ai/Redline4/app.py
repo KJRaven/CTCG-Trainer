@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.request import build_opener,ProxyHandler
 from urllib.parse import urlparse
 from flask import Flask,jsonify,request,send_from_directory
-from agents import OllamaAgent,HeuristicAgent
+from agents import make_agent,AgentError,PROVIDERS
 from card_catalog import CardCatalog
 from coverage import SUPPORTED,ENGINE_VERSION,RULES_VERSION
 from decks import parse,validate
@@ -52,7 +52,13 @@ def start():
     if type(seed) is not int:raise ValueError('Seed must be integer')
     timeout=data.get('timeout',120)
     if type(timeout) is not int or not 1<=timeout<=600:raise ValueError('Timeout must be 1–600 seconds')
-    agents=[OllamaAgent('llama3:8b-instruct-q5_K_M','http://192.168.0.200:11434',timeout) for _ in range(2)]
+    provider=data.get('provider','ollama')
+    if provider not in PROVIDERS:raise ValueError('Provider must be one of: '+', '.join(PROVIDERS))
+    model=(data.get('model') or '').strip() or None
+    url=endpoint(data['url']) if data.get('url') else None
+    if provider=='claude':url=None
+    try:agents=[make_agent(provider,model,url,timeout) for _ in range(2)]
+    except AgentError as e:raise ValueError(str(e))
     config={k:data[k] for k in ('rounds','games_per_evaluation','final_games','seed','lock_legends') if k in data}
     if 'lock_legends' in config and type(config['lock_legends']) is not bool:raise ValueError('lock_legends must be boolean')
     with lock:
