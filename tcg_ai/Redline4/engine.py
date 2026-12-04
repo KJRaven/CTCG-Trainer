@@ -65,7 +65,7 @@ class Game(CardsExt):
     def blocked_flag(self,c,kind):return any(m['kind']==kind and m['uid']==c['uid'] for m in self.mods)
     def blocker(self,c):return c['id'] in ('secondhand-bombus','corpo-security','goro-takemura-hands-unclean') or c['id'] in BLOCKERS or self.blocked_flag(c,'blocker') or any(g['id'] in ('mandibular-upgrade','riot-shield') for g in c['gear'])
     def adrenaline(self,c,p,target):
-        if c['go_solo'] or c['id'] in ('riding-nomad','modded-kusanagi') or self.blocked_flag(c,'adrenaline'):return True
+        if c.get('went_solo') or c['id'] in ('riding-nomad','modded-kusanagi') or self.blocked_flag(c,'adrenaline'):return True
         if target!='gigs' and self.blocked_flag(c,'adrenaline_units'):return True
         if self.has(c,'adrenaline-converter') and len(self.players[1-p]['gigs'])>=len(self.players[p]['gigs'])+2:return True
         if c['id']=='sandayu-oda-hanako-s-guardian' and target!='gigs':return True
@@ -185,6 +185,8 @@ class Game(CardsExt):
             for c in self.players[p]['legends']:
                 if not c['face_up']:continue
                 if c['go_solo'] and self.cost(c,p,True)<=resources:out.append({'action':'go_solo','card':c['uid'],'cost':self.cost(c,p,True)})
+                # CR 4.5 / Rules FAQ: any face-up Legend with a numeric cost may be played to the field by paying that cost (Lag, same orientation).
+                if c['cost'] is not None and self.cost(c,p)<=resources:out.append({'action':'play_legend','card':c['uid'],'cost':self.cost(c,p)})
             for c in self.faceups(p):
                 if not c['ready'] or (c in self.players[p]['field'] and c['lag']):continue
                 if c['id']=='muamar-reyes-el-capita-n' or c['id']=='hanako-arasaka-daughter-of-the-emperor' and self.players[0]['gigs'] and self.players[1]['gigs']:out.append({'action':'activate','card':c['uid']})
@@ -237,7 +239,7 @@ class Game(CardsExt):
             d=a['sides'];self.players[p]['fixer'].remove(d);g={'uid':f'g{p}:{d}','sides':d,'value':self.rng.randint(1,d)};self.players[p]['gigs'].append(g);self.stage='main';self.ext_rolled(p,g);return
         if kind=='sell':
             c,_,_,_=self.card(a['card']);self.players[p]['hand'].remove(c);c.update(face_up=False,ready=True);self.players[p]['eddies'].append(c);self.sold=True;self.notices.append({'turn':self.turn,'player':p,'action':'sell','name':c['name']});return
-        if kind in ('call','play','go_solo'):self.begin_payment(p,a,a['cost']);return
+        if kind in ('call','play','go_solo','play_legend'):self.begin_payment(p,a,a['cost']);return
         if kind=='ability':
             src,_,_,host=self.card(a['card']);self.spend(host or src,p);self.begin_payment(p,a,a['cost']);return
         if kind=='activate':
@@ -277,7 +279,10 @@ class Game(CardsExt):
             self.ext_called(p,c)
             return
         if a['action']=='go_solo':
-            self.players[p]['legends'].remove(c);c.update(ready=True,lag=True,face_up=True);self.players[p]['field'].append(c)
+            self.players[p]['legends'].remove(c);c.update(ready=True,lag=True,face_up=True,went_solo=True);self.players[p]['field'].append(c)
+        elif a['action']=='play_legend':
+            # CR 4.5.1/4.5.2: enters the field with Lag, in the orientation it had in the Legends area (a Legend spent to help pay stays spent).
+            self.players[p]['legends'].remove(c);c.update(lag=True,face_up=True);self.players[p]['field'].append(c)
         elif c['type']=='Unit':self.players[p]['hand'].remove(c);c.update(ready=True,lag=True,face_up=True);self.players[p]['field'].append(c)
         elif c['type']=='Gear':
             host,owner,z,_=self.card(a['target'])
