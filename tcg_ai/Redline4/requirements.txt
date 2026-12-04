@@ -1,1 +1,4 @@
 Flask>=3.0,<4
+# Optional AI backends (install only what you use):
+# anthropic>=1.0   # Claude
+# openai>=1.0      # OpenAI

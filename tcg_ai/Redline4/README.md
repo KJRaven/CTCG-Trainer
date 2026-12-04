@@ -17,6 +17,10 @@ The engine uses the publisher's comprehensive rules revision of **October 29, 20
 
 Ollama and model weights are not bundled. Use `ollama list` to see your installed names; copy them exactly, including tags. If Ollama is already running, do not start another instance. For a service on another PC, enter its reachable LAN address, such as `http://192.168.1.200:11434`, and configure that service's access separately. The dashboard itself binds only to localhost.
 
+### Claude or OpenAI instead of Ollama
+
+Pick **AI provider** in the dashboard, or use `python run_tournament.py --mode claude|openai`. Keys are read only from environment variables and are never stored: set `ANTHROPIC_API_KEY` (Claude, default model `claude-sonnet-5-5`) or `OPENAI_API_KEY` (OpenAI; set the model with `--model-a/--model-b`, the Model box, or `OPENAI_MODEL`). Install the SDK you use: `pip install anthropic` and/or `pip install openai`. Cloud runs make many calls and are billed to your account; start with few rounds and games.
+
 Manual PowerShell alternative, from the extracted folder:
 
 ```powershell
