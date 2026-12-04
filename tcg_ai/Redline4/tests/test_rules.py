@@ -38,8 +38,8 @@ class Construction(unittest.TestCase):
         cat=CardCatalog();d=decks()[0];high=next(c for c in cat.by_id.values() if c['type']=='Unit' and c['ram']>2)
         d['units'][0]['name']=high['name'];self.assertFalse(validate(d)['legal'])
     def test_unsupported_blocks_engine(self):
-        d=decks()[0];c=next(c for c in CardCatalog().by_id.values() if c['type']=='Unit' and c['ram']<=2 and c['id'] not in SUPPORTED and c['legality']['standard']=='legal')
-        d['units'][0]['name']=c['name'];self.assertFalse(validate(d)['ready'])
+        d=decks()[0];c=CardCatalog().by_id['the-relic-experimental-biochip'];self.assertNotIn(c['id'],SUPPORTED)
+        d['gears'][0]['name']=c['name'];self.assertFalse(validate(d)['ready'])
         with self.assertRaises(DeckError):Game([d,decks()[1]])
     def test_mutations_are_legal(self):
         ms=mutations(decks()[0]);self.assertGreater(len(ms),20)
