@@ -105,11 +105,13 @@ class Game(CardsExt):
             if g['id']=='zetatech-faceplate':self.enqueue(p,'adjust',source=c,low=-1,high=1,follow='faceplate')
         self.ext_spent(c,p)
     def add_mod(self,kind,uid,amount=0,until=None):self.mods.append(dict(kind=kind,uid=uid,amount=amount,until=until))
-    def defeat(self,c,p,fight=False):
+    def defeat(self,c,p,fight=False,force=False):
         if c is None:return
         if fight and self.blocked_flag(c,'fight_protect'):return
         found,controller,z,host=self.card(c['uid'])
         if z not in ('field','legends'):return
+        if host is None and not force and c['type']=='Unit' and any(x['id']=='jackie-welles-mama-s-favorite' and x['uid']!=c['uid'] for x in self.faceups(controller)) and self.ready_resources(controller):
+            self.enqueue(controller,'jackie_prompt',source=c);return
         if host is None:
             dead=next((g for g in c['gear'] if g['id']=='deadman-transmitter'),None)
             if dead is not None:self.defeat(dead,controller);return
