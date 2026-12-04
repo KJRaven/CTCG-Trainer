@@ -1,0 +1,98 @@
+"""Local Redline dashboard. Run: python app.py"""
+import json,threading
+from datetime import datetime,timezone
+from pathlib import Path
+from urllib.request import build_opener,ProxyHandler
+from urllib.parse import urlparse
+from flask import Flask,jsonify,request,send_from_directory
+from agents import OllamaAgent,HeuristicAgent
+from card_catalog import CardCatalog
+from coverage import SUPPORTED,ENGINE_VERSION,RULES_VERSION
+from decks import parse,validate
+from optimizer import Search
+ROOT=Path(__file__).resolve().parent
+app=Flask(__name__);app.config['MAX_CONTENT_LENGTH']=300000
+lock=threading.Lock();worker=None;cancel=threading.Event();current=None
+
+def endpoint(value):
+    if not isinstance(value,str):raise ValueError('Model URL must be text')
+    u=urlparse(value)
+    if u.scheme not in ('http','https') or not u.hostname or u.username or u.password:raise ValueError('Use an HTTP(S) Ollama URL without credentials')
+    return value.rstrip('/')
+
+@app.before_request
+def local_origin():
+    origin=request.headers.get('Origin')
+    if origin and origin.rstrip('/')!=request.host_url.rstrip('/'):return jsonify(error='Cross-origin requests denied'),403
+
+@app.errorhandler(ValueError)
+def bad(e):return jsonify(error=str(e)),400
+
+@app.get('/')
+def index():return send_from_directory(ROOT/'static','index.html')
+
+@app.get('/api/catalog')
+def catalog():
+    cat=CardCatalog()
+    return jsonify(engine=ENGINE_VERSION,rules=RULES_VERSION,snapshot=cat.data['snapshot_date'],cards=[dict(c,implemented=c['id'] in SUPPORTED) for c in cat.by_id.values()])
+
+@app.get('/api/starters')
+def starters():return jsonify([(ROOT/'decks'/f'starter_{i}.txt').read_text(encoding='utf-8') for i in (1,2)])
+
+@app.post('/api/validate')
+def check_deck():
+    d=parse((request.get_json() or {}).get('text'));return jsonify(deck=d,**validate(d))
+
+@app.post('/api/start')
+def start():
+    global worker,current,cancel
+    data=request.get_json() or {}
+    decks=[parse(data.get('deck_a')),parse(data.get('deck_b'))]
+    seed=data.get('seed',1)
+    if type(seed) is not int:raise ValueError('Seed must be integer')
+    timeout=data.get('timeout',120)
+    if type(timeout) is not int or not 1<=timeout<=600:raise ValueError('Timeout must be 1–600 seconds')
+    agents=[OllamaAgent('llama3:8b-instruct-q5_K_M','http://192.168.0.200:11434',timeout) for _ in range(2)]
+    config={k:data[k] for k in ('rounds','games_per_evaluation','final_games','seed','lock_legends') if k in data}
+    if 'lock_legends' in config and type(config['lock_legends']) is not bool:raise ValueError('lock_legends must be boolean')
+    with lock:
+        if worker and worker.is_alive():return jsonify(error='A run is already active'),409
+        run_id=datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S_%f');event=threading.Event()
+        search=Search(decks,agents,ROOT/'runs'/run_id,config,stop=event.is_set)
+        current=run_id;cancel=event;worker=threading.Thread(target=search.run,daemon=True);worker.start()
+    return jsonify(run_id=run_id)
+
+@app.post('/api/stop')
+def stop():
+    cancel.set();return jsonify(message='Stopping after the current model decision completes (including retries); partial games will not be scored.')
+
+@app.get('/api/runs')
+def runs():return jsonify(sorted([p.name for p in (ROOT/'runs').glob('*') if p.is_dir()],reverse=True))
+
+def run_path(run_id):
+    if not run_id or any(c not in '0123456789_' for c in run_id):raise ValueError('Invalid run ID')
+    return ROOT/'runs'/run_id
+
+@app.get('/api/status')
+def status():
+    run_id=request.args.get('run') or current
+    if not run_id:return jsonify(status='idle')
+    path=run_path(run_id)/'status.json'
+    if not path.exists():return jsonify(error='Run not found'),404
+    state=json.loads(path.read_text(encoding='utf-8'))
+    if state['status'] in ('running','starting') and (run_id!=current or not worker or not worker.is_alive()):state.update(status='interrupted',phase='Process stopped. Saved matches remain available; start a new run.')
+    return jsonify(run_id=run_id,**state)
+
+@app.get('/api/download/<run_id>/<name>')
+def download(run_id,name):
+    if name not in ('best_deck.txt','best_deck.json','status.json','run_config.json'):return jsonify(error='Unknown file'),404
+    return send_from_directory(run_path(run_id),name,as_attachment=True)
+
+@app.get('/api/match/<run_id>/<match_id>')
+def transcript(run_id,match_id):
+    if len(match_id)!=32 or any(c not in '0123456789abcdef' for c in match_id):raise ValueError('Invalid match ID')
+    return send_from_directory(run_path(run_id)/'matches',match_id+'.json',as_attachment=True)
+
+if __name__=='__main__':
+    print('Open http://127.0.0.1:5000 — keep this terminal open')
+    app.run(host='0.0.0.0',port=5000,debug=False,threaded=True)

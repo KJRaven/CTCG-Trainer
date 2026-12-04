@@ -1,0 +1,170 @@
+[
+  {
+    "seed": 50,
+    "status": "completed",
+    "winner": 0,
+    "reason": "overtime",
+    "action_count": 279
+  },
+  {
+    "seed": 51,
+    "status": "completed",
+    "winner": 0,
+    "reason": "overtime",
+    "action_count": 302
+  },
+  {
+    "seed": 52,
+    "status": "completed",
+    "winner": 1,
+    "reason": "seven_gigs",
+    "action_count": 213
+  },
+  {
+    "seed": 53,
+    "status": "completed",
+    "winner": 0,
+    "reason": "overtime",
+    "action_count": 257
+  },
+  {
+    "seed": 54,
+    "status": "completed",
+    "winner": 0,
+    "reason": "seven_gigs",
+    "action_count": 152
+  },
+  {
+    "seed": 55,
+    "status": "completed",
+    "winner": 0,
+    "reason": "seven_gigs",
+    "action_count": 144
+  },
+  {
+    "seed": 56,
+    "status": "completed",
+    "winner": 0,
+    "reason": "seven_gigs",
+    "action_count": 180
+  },
+  {
+    "seed": 57,
+    "status": "completed",
+    "winner": 1,
+    "reason": "overtime",
+    "action_count": 244
+  },
+  {
+    "seed": 58,
+    "status": "completed",
+    "winner": 1,
+    "reason": "overtime",
+    "action_count": 288
+  },
+  {
+    "seed": 59,
+    "status": "completed",
+    "winner": 0,
+    "reason": "overtime",
+    "action_count": 240
+  },
+  {
+    "seed": 60,
+    "status": "completed",
+    "winner": 0,
+    "reason": "overtime",
+    "action_count": 259
+  },
+  {
+    "seed": 61,
+    "status": "completed",
+    "winner": 1,
+    "reason": "seven_gigs",
+    "action_count": 147
+  },
+  {
+    "seed": 62,
+    "status": "completed",
+    "winner": 1,
+    "reason": "seven_gigs",
+    "action_count": 171
+  },
+  {
+    "seed": 63,
+    "status": "completed",
+    "winner": 0,
+    "reason": "overtime",
+    "action_count": 257
+  },
+  {
+    "seed": 64,
+    "status": "completed",
+    "winner": 0,
+    "reason": "seven_gigs",
+    "action_count": 220
+  },
+  {
+    "seed": 65,
+    "status": "completed",
+    "winner": 1,
+    "reason": "seven_gigs",
+    "action_count": 236
+  },
+  {
+    "seed": 66,
+    "status": "completed",
+    "winner": 1,
+    "reason": "overtime",
+    "action_count": 234
+  },
+  {
+    "seed": 67,
+    "status": "completed",
+    "winner": 1,
+    "reason": "seven_gigs",
+    "action_count": 183
+  },
+  {
+    "seed": 68,
+    "status": "completed",
+    "winner": 0,
+    "reason": "overtime",
+    "action_count": 260
+  },
+  {
+    "seed": 69,
+    "status": "completed",
+    "winner": 1,
+    "reason": "overtime",
+    "action_count": 288
+  },
+  {
+    "seed": 70,
+    "status": "completed",
+    "winner": 0,
+    "reason": "overtime",
+    "action_count": 268
+  },
+  {
+    "seed": 71,
+    "status": "completed",
+    "winner": 0,
+    "reason": "seven_gigs",
+    "action_count": 208
+  },
+  {
+    "seed": 72,
+    "status": "completed",
+    "winner": 0,
+    "reason": "overtime",
+    "action_count": 265
+  },
+  {
+    "seed": 73,
+    "status": "completed",
+    "winner": 1,
+    "reason": "seven_gigs",
+    "action_count": 213
+  }
+]

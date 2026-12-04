@@ -1,0 +1,3359 @@
+{
+  "id": "eb17d8cf04cc4ab38e749d558f5df266",
+  "decks": [
+    {
+      "name": "Supported Tempo",
+      "legends": [
+        {
+          "name": "Adam Smasher: Ender of Legends",
+          "count": 1
+        },
+        {
+          "name": "Goro Takemura: Hands Unclean",
+          "count": 1
+        },
+        {
+          "name": "Muamar Reyes: El Capitán",
+          "count": 1
+        }
+      ],
+      "units": [
+        {
+          "name": "Corpo Security",
+          "count": 3
+        },
+        {
+          "name": "Emergency Atlus",
+          "count": 3
+        },
+        {
+          "name": "Field Operator",
+          "count": 3
+        },
+        {
+          "name": "MaxTac AV",
+          "count": 3
+        },
+        {
+          "name": "Nadia: Fighting Through Grief",
+          "count": 3
+        },
+        {
+          "name": "Rockn' Rockerboy",
+          "count": 3
+        },
+        {
+          "name": "Secondhand Bombus",
+          "count": 3
+        },
+        {
+          "name": "Valentino Street Racer",
+          "count": 3
+        }
+      ],
+      "gears": [
+        {
+          "name": "Mandibular Upgrade",
+          "count": 3
+        },
+        {
+          "name": "Mantis Blades",
+          "count": 3
+        },
+        {
+          "name": "Riot Shield",
+          "count": 3
+        }
+      ],
+      "programs": [
+        {
+          "name": "Corporate Surveillance",
+          "count": 3
+        },
+        {
+          "name": "Industrial Assembly",
+          "count": 3
+        },
+        {
+          "name": "Peace Offering",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Supported Aggro",
+      "legends": [
+        {
+          "name": "Adam Smasher: Ender of Legends",
+          "count": 1
+        },
+        {
+          "name": "Goro Takemura: Hands Unclean",
+          "count": 1
+        },
+        {
+          "name": "Muamar Reyes: El Capitán",
+          "count": 1
+        }
+      ],
+      "units": [
+        {
+          "name": "Corpo Security",
+          "count": 3
+        },
+        {
+          "name": "Emergency Atlus",
+          "count": 3
+        },
+        {
+          "name": "Field Operator",
+          "count": 3
+        },
+        {
+          "name": "MaxTac AV",
+          "count": 3
+        },
+        {
+          "name": "Nadia: Fighting Through Grief",
+          "count": 3
+        },
+        {
+          "name": "Rockn' Rockerboy",
+          "count": 3
+        },
+        {
+          "name": "Ruthless Lowlife",
+          "count": 3
+        },
+        {
+          "name": "Secondhand Bombus",
+          "count": 3
+        },
+        {
+          "name": "Valentino Street Racer",
+          "count": 3
+        }
+      ],
+      "gears": [
+        {
+          "name": "Mandibular Upgrade",
+          "count": 3
+        },
+        {
+          "name": "Mantis Blades",
+          "count": 3
+        },
+        {
+          "name": "Riot Shield",
+          "count": 3
+        }
+      ],
+      "programs": [
+        {
+          "name": "Industrial Assembly",
+          "count": 3
+        },
+        {
+          "name": "Peace Offering",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "models": [
+    "heuristic",
+    "heuristic"
+  ],
+  "seed": 100000001,
+  "max_turns": 150,
+  "catalog_sha256": "c5160c97f3b70da7f4435b1ddb202c54733bb4a28c1d0aa5ff07dac1136c1dd9",
+  "engine": "1.0.0-supported-pool",
+  "rules": "2026-10-29",
+  "events": [
+    {
+      "sequence": 1,
+      "turn": 0,
+      "player": 1,
+      "action": {
+        "action": "go_first"
+      },
+      "before": "f23b32082edc2bb6f3c9d0ce7e0a158e2c55f8c3e5fb46e06f3d933304d2384b",
+      "after": "e395f41e13415d5df50e1141c7ebc7f45c58eb83e85cc657fe8b50524eab981b",
+      "seconds": 0.0019
+    },
+    {
+      "sequence": 2,
+      "turn": 0,
+      "player": 1,
+      "action": {
+        "action": "keep"
+      },
+      "before": "e395f41e13415d5df50e1141c7ebc7f45c58eb83e85cc657fe8b50524eab981b",
+      "after": "478e497236a416952ee9ee3bb0e8c8bb65a82965968b8de6c4b7f34846ad00b6",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 3,
+      "turn": 0,
+      "player": 0,
+      "action": {
+        "action": "keep"
+      },
+      "before": "478e497236a416952ee9ee3bb0e8c8bb65a82965968b8de6c4b7f34846ad00b6",
+      "after": "e199687d9bd000d15470e59f9737347a2bf7e3e67745239102e4c9103f57fa18",
+      "seconds": 0.0019
+    },
+    {
+      "sequence": 4,
+      "turn": 1,
+      "player": 1,
+      "action": {
+        "action": "roll",
+        "sides": 4
+      },
+      "before": "e199687d9bd000d15470e59f9737347a2bf7e3e67745239102e4c9103f57fa18",
+      "after": "1016c284bf3161e4b55121256f8875e175c7a767ba041867718779971cdd6539",
+      "seconds": 0.0019
+    },
+    {
+      "sequence": 5,
+      "turn": 1,
+      "player": 1,
+      "action": {
+        "action": "sell",
+        "card": "1:e7896a6779893466f63a1e84"
+      },
+      "before": "1016c284bf3161e4b55121256f8875e175c7a767ba041867718779971cdd6539",
+      "after": "678d797664af555c230fb05863d53762e44334db68acf4e1c90df6a559eb1584",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 6,
+      "turn": 1,
+      "player": 1,
+      "action": {
+        "action": "play",
+        "card": "1:7e38b8e65d339976e21343d7",
+        "target": null,
+        "cost": 2
+      },
+      "before": "678d797664af555c230fb05863d53762e44334db68acf4e1c90df6a559eb1584",
+      "after": "0b37158b46e96d37e9bc8007c71ad6f46fad9ea6d846199e2bcfbf63297e5964",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 7,
+      "turn": 1,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:e7896a6779893466f63a1e84"
+      },
+      "before": "0b37158b46e96d37e9bc8007c71ad6f46fad9ea6d846199e2bcfbf63297e5964",
+      "after": "ffb9df0540be75331ae6e11787a17927838c44a2e8fa501dd4dfde91e4a950ea",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 8,
+      "turn": 1,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:9b33c23c16ed119c989ecd13"
+      },
+      "before": "ffb9df0540be75331ae6e11787a17927838c44a2e8fa501dd4dfde91e4a950ea",
+      "after": "d1579a96c0bc5c7a20f3e2fd52b0f083234ca2de84f7a7f7d668e8ea98ec926d",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 9,
+      "turn": 1,
+      "player": 1,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "d1579a96c0bc5c7a20f3e2fd52b0f083234ca2de84f7a7f7d668e8ea98ec926d",
+      "after": "1af9fc31a0ddf5e2c46f367b71bc840ddc6dad942c3a2c86de29d7ff0b6fc725",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 10,
+      "turn": 2,
+      "player": 0,
+      "action": {
+        "action": "roll",
+        "sides": 4
+      },
+      "before": "1af9fc31a0ddf5e2c46f367b71bc840ddc6dad942c3a2c86de29d7ff0b6fc725",
+      "after": "8b43b9f18dc3883657fc4a36a624598b5d82ac578264c8983979cf293453025c",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 11,
+      "turn": 2,
+      "player": 0,
+      "action": {
+        "action": "sell",
+        "card": "0:baa2bfdebb17580406575196"
+      },
+      "before": "8b43b9f18dc3883657fc4a36a624598b5d82ac578264c8983979cf293453025c",
+      "after": "823b687999bc068521100e574795fd9e727877467bd7245d75e817642bb3ef5e",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 12,
+      "turn": 2,
+      "player": 0,
+      "action": {
+        "action": "play",
+        "card": "0:45c607f369f081db029dd06f",
+        "target": null,
+        "cost": 3
+      },
+      "before": "823b687999bc068521100e574795fd9e727877467bd7245d75e817642bb3ef5e",
+      "after": "867f56e47b90b0c3371d152a2122a486959035efe3baaccaec6c334f456e4fd0",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 13,
+      "turn": 2,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:baa2bfdebb17580406575196"
+      },
+      "before": "867f56e47b90b0c3371d152a2122a486959035efe3baaccaec6c334f456e4fd0",
+      "after": "37f1299aeba90ae4052fb2c4d3799fe981464d4dd4ba7c5c1c71305c384e7fb3",
+      "seconds": 0.0019
+    },
+    {
+      "sequence": 14,
+      "turn": 2,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:c70953da55d3d062332fe9f9"
+      },
+      "before": "37f1299aeba90ae4052fb2c4d3799fe981464d4dd4ba7c5c1c71305c384e7fb3",
+      "after": "c06b0e5c8e84ab7d9d9ad766a2c9c5c784054d6220b227b5e6795172bf70efd9",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 15,
+      "turn": 2,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:750d4bc244c61f1fd134e3e3"
+      },
+      "before": "c06b0e5c8e84ab7d9d9ad766a2c9c5c784054d6220b227b5e6795172bf70efd9",
+      "after": "72fae47460f7d882014907637b7fc5448888c41aac8bf77933eb55837e154bad",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 16,
+      "turn": 2,
+      "player": 0,
+      "action": {
+        "action": "resolve",
+        "effect": 1
+      },
+      "before": "6a03e6f3e26b82c1fac936ccaab8a28278d2fa8441a1e7676a4272df94be059c",
+      "after": "afcc2b0965797bd743702ca1e6e54c28824a6398f24c33bc11ef5801c32f170c",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 17,
+      "turn": 2,
+      "player": 0,
+      "action": {
+        "action": "play",
+        "card": "0:e4a3a1abe41fdec1ba222594",
+        "target": "0:45c607f369f081db029dd06f",
+        "cost": 1
+      },
+      "before": "afcc2b0965797bd743702ca1e6e54c28824a6398f24c33bc11ef5801c32f170c",
+      "after": "a97552804699c565dacb5c91bb0bde428a8e88f57af9387b2536741995e6cd16",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 18,
+      "turn": 2,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:940a62f18f97244445689255"
+      },
+      "before": "a97552804699c565dacb5c91bb0bde428a8e88f57af9387b2536741995e6cd16",
+      "after": "a7398dfdeb7845b1ac6c15a0db2501a420382979012391979963978fe341edb1",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 19,
+      "turn": 2,
+      "player": 0,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "a7398dfdeb7845b1ac6c15a0db2501a420382979012391979963978fe341edb1",
+      "after": "c8e47d7c069fd835c3e5d6a4c0bb0e1e47931d71830e8011bbe227f93acd5bf0",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 20,
+      "turn": 3,
+      "player": 1,
+      "action": {
+        "action": "roll",
+        "sides": 6
+      },
+      "before": "c8e47d7c069fd835c3e5d6a4c0bb0e1e47931d71830e8011bbe227f93acd5bf0",
+      "after": "d2fd52a3afff02fba1465492db3a4f5db0c2842fff4fdb775865f50ab28849b3",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 21,
+      "turn": 3,
+      "player": 1,
+      "action": {
+        "action": "sell",
+        "card": "1:ed65eabe1cc386aa8df007ba"
+      },
+      "before": "d2fd52a3afff02fba1465492db3a4f5db0c2842fff4fdb775865f50ab28849b3",
+      "after": "f04cd2186ca1464f4f60ab9aae9f88fa5c2fcc2f8ed3db4c093b8c82451e2c3a",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 22,
+      "turn": 3,
+      "player": 1,
+      "action": {
+        "action": "play",
+        "card": "1:7e6401cf2479e7a15b98c722",
+        "target": null,
+        "cost": 3
+      },
+      "before": "f04cd2186ca1464f4f60ab9aae9f88fa5c2fcc2f8ed3db4c093b8c82451e2c3a",
+      "after": "c75722c320bf99eeb20997ca87d05c48481564cc617522d36de3496db41a29ad",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 23,
+      "turn": 3,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:e7896a6779893466f63a1e84"
+      },
+      "before": "c75722c320bf99eeb20997ca87d05c48481564cc617522d36de3496db41a29ad",
+      "after": "535ee084f1c460c572b3505c5564016bf040977d81ad1a902fbd0860e4f1565c",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 24,
+      "turn": 3,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:ed65eabe1cc386aa8df007ba"
+      },
+      "before": "535ee084f1c460c572b3505c5564016bf040977d81ad1a902fbd0860e4f1565c",
+      "after": "72de45f2b55bda41cec03a31f3411f1227794d486ca96ce6808dc6a71137728c",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 25,
+      "turn": 3,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:307e22e872f6a182c938d97a"
+      },
+      "before": "72de45f2b55bda41cec03a31f3411f1227794d486ca96ce6808dc6a71137728c",
+      "after": "fe16e2694948d9f7abaf2c5d0f7674d70abc2835403ead28b479f363a1a764ec",
+      "seconds": 0.0024
+    },
+    {
+      "sequence": 26,
+      "turn": 3,
+      "player": 1,
+      "action": {
+        "action": "play",
+        "card": "1:cd01e5f7edefb2dc249fa41c",
+        "target": null,
+        "cost": 2
+      },
+      "before": "fe16e2694948d9f7abaf2c5d0f7674d70abc2835403ead28b479f363a1a764ec",
+      "after": "0182285c1aaf1772b75fb13a431eca380083915c7aa913d132933aa00275f042",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 27,
+      "turn": 3,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:9b33c23c16ed119c989ecd13"
+      },
+      "before": "0182285c1aaf1772b75fb13a431eca380083915c7aa913d132933aa00275f042",
+      "after": "5df3956a9d26bfee76207aa453e95ab390b6387942af8e02ab17d6274e1e7f9f",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 28,
+      "turn": 3,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:bb6d0cf5e626ab0eb5557970"
+      },
+      "before": "5df3956a9d26bfee76207aa453e95ab390b6387942af8e02ab17d6274e1e7f9f",
+      "after": "74de1aea40502a670812dffa2126434521934c4e5e6322b95f1e047ce510dc71",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 29,
+      "turn": 3,
+      "player": 1,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "74de1aea40502a670812dffa2126434521934c4e5e6322b95f1e047ce510dc71",
+      "after": "658140ddaea423de01a05e93b757db2c3680466a1024d377a0a2b9da24ce254b",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 30,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "roll",
+        "sides": 6
+      },
+      "before": "658140ddaea423de01a05e93b757db2c3680466a1024d377a0a2b9da24ce254b",
+      "after": "4960f24e0feaebb3a4d5e6598d9cca3e9d2d9280570e85058f38d307c3cf5b54",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 31,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "sell",
+        "card": "0:e1a813a1f39a83d6699c2abc"
+      },
+      "before": "4960f24e0feaebb3a4d5e6598d9cca3e9d2d9280570e85058f38d307c3cf5b54",
+      "after": "dda428ac0efb3263cdc949f523ad53d4bf4e07944bd7f99306bc00e8f8501463",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 32,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "play",
+        "card": "0:38f6d145ccc872c4f3f7864f",
+        "target": null,
+        "cost": 3
+      },
+      "before": "dda428ac0efb3263cdc949f523ad53d4bf4e07944bd7f99306bc00e8f8501463",
+      "after": "bc4c7dfd2d0783e3b60f1790510c0603334bd8241572f467781d8c1350ef3d43",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 33,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:e1a813a1f39a83d6699c2abc"
+      },
+      "before": "bc4c7dfd2d0783e3b60f1790510c0603334bd8241572f467781d8c1350ef3d43",
+      "after": "56f5d78cff3264bd508d4d88718f30add49ee722ef29f63e90579576d9dd0a46",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 34,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:baa2bfdebb17580406575196"
+      },
+      "before": "56f5d78cff3264bd508d4d88718f30add49ee722ef29f63e90579576d9dd0a46",
+      "after": "ae194a2c9b2e76c100f8152580a32bbb805a7d5c8ac8b60339d7a16807c7ad6d",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 35,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:c70953da55d3d062332fe9f9"
+      },
+      "before": "ae194a2c9b2e76c100f8152580a32bbb805a7d5c8ac8b60339d7a16807c7ad6d",
+      "after": "8d0419f33bc599188f778eaf0ecdaf73b39cbbfd16891dd1850ec03dfd99ccf6",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 36,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "resolve",
+        "effect": 2
+      },
+      "before": "c373d3fe6e4ceba1332965e04791ef8278a0b52750ed8d2b8676ad09ec0a510d",
+      "after": "5c5b189bb9f5ab60017164eb7276942f2c252eb4eb754b8762122ed64261c816",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 37,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "effect",
+        "choice": {
+          "target": "0:45c607f369f081db029dd06f"
+        }
+      },
+      "before": "5c5b189bb9f5ab60017164eb7276942f2c252eb4eb754b8762122ed64261c816",
+      "after": "421e2d23011ff3a162bdb5a7a7d63872d85acd88a398aa9546e3b29c36d3dd1a",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 38,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "play",
+        "card": "0:fe809b8fa96e11847cee804e",
+        "target": "0:38f6d145ccc872c4f3f7864f",
+        "cost": 1
+      },
+      "before": "421e2d23011ff3a162bdb5a7a7d63872d85acd88a398aa9546e3b29c36d3dd1a",
+      "after": "4012b49d033c112150f2cfe77be1a73d3e51b56340d66098c7c8858a36d11e0e",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 39,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:940a62f18f97244445689255"
+      },
+      "before": "4012b49d033c112150f2cfe77be1a73d3e51b56340d66098c7c8858a36d11e0e",
+      "after": "c27f316e96265aff3357504b9c3668ced325a623f13bf639f2e28a1b883a4348",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 40,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "call",
+        "card": "0:c70953da55d3d062332fe9f9",
+        "cost": 1
+      },
+      "before": "c27f316e96265aff3357504b9c3668ced325a623f13bf639f2e28a1b883a4348",
+      "after": "ca1c2217103cb04210498410af58b3cea25921fd102bd700b4d21b80884b5b26",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 41,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:750d4bc244c61f1fd134e3e3"
+      },
+      "before": "ca1c2217103cb04210498410af58b3cea25921fd102bd700b4d21b80884b5b26",
+      "after": "e7f52d74cde04df974dac8d1c083df4284436ed3cf97222a3d13ba98562e31eb",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 42,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:45c607f369f081db029dd06f",
+        "target": "gigs"
+      },
+      "before": "e7f52d74cde04df974dac8d1c083df4284436ed3cf97222a3d13ba98562e31eb",
+      "after": "9195e052007ea8fada83d870b46b69138931827597dacf117e795e924d9eab4c",
+      "seconds": 0.0025
+    },
+    {
+      "sequence": 43,
+      "turn": 4,
+      "player": 1,
+      "action": {
+        "action": "block",
+        "card": "1:cd01e5f7edefb2dc249fa41c"
+      },
+      "before": "9195e052007ea8fada83d870b46b69138931827597dacf117e795e924d9eab4c",
+      "after": "cdfd260b5ca0adac1dee7dc74838892aab3386ffe524cd5e66a8ab35ab37e0ff",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 44,
+      "turn": 4,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "cdfd260b5ca0adac1dee7dc74838892aab3386ffe524cd5e66a8ab35ab37e0ff",
+      "after": "f21c7a74b667168a3d24e78ae98eec2496ef821a3ef327d2eca26a925c127498",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 45,
+      "turn": 4,
+      "player": 0,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "f21c7a74b667168a3d24e78ae98eec2496ef821a3ef327d2eca26a925c127498",
+      "after": "d71f2dcf72a64ad4be3575aa1abf4ea74362bcffa873c43cd395b9cdacb23298",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 46,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "roll",
+        "sides": 8
+      },
+      "before": "d71f2dcf72a64ad4be3575aa1abf4ea74362bcffa873c43cd395b9cdacb23298",
+      "after": "803b7a15bcf6ddf6e78abd60ead03fe64b504c610f77df96a8303ac1f06d1dfd",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 47,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "play",
+        "card": "1:b6d4f1dd05408092586a1a43",
+        "target": null,
+        "cost": 3
+      },
+      "before": "803b7a15bcf6ddf6e78abd60ead03fe64b504c610f77df96a8303ac1f06d1dfd",
+      "after": "bfafdaf6bf94c2b5498583b54ad8f514750f55d7570366daf4552b31afeead44",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 48,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:ed65eabe1cc386aa8df007ba"
+      },
+      "before": "bfafdaf6bf94c2b5498583b54ad8f514750f55d7570366daf4552b31afeead44",
+      "after": "51feac8563824d18b6c5f4830dfe335753aa66aae8ec6a4464f61853a2aa0816",
+      "seconds": 0.0026
+    },
+    {
+      "sequence": 49,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:e7896a6779893466f63a1e84"
+      },
+      "before": "51feac8563824d18b6c5f4830dfe335753aa66aae8ec6a4464f61853a2aa0816",
+      "after": "f11e89db888da16453985ca09c026e02079ee06f9dad5945a130e92708d87db7",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 50,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:9b33c23c16ed119c989ecd13"
+      },
+      "before": "f11e89db888da16453985ca09c026e02079ee06f9dad5945a130e92708d87db7",
+      "after": "2e33ed358a07e12002bf78ea38b7abac428a5adb4dbbce5c103f0d00da178ca2",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 51,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "resolve",
+        "effect": 3
+      },
+      "before": "5198e8066668314b0e101b87d91a14f733c7395ca43a1296238e6c15db8b5cb0",
+      "after": "0671e7b1b65dbaf04880de7cfca8c18f147908f13908baac5600644b034024e0",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 52,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "play",
+        "card": "1:2f6ce078f071ce5bb1f4ec19",
+        "target": null,
+        "cost": 2
+      },
+      "before": "0671e7b1b65dbaf04880de7cfca8c18f147908f13908baac5600644b034024e0",
+      "after": "d3474064c47c8da9d6ac30e20b13268cd2f8bdc22983eb3511d527ce38123121",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 53,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:307e22e872f6a182c938d97a"
+      },
+      "before": "d3474064c47c8da9d6ac30e20b13268cd2f8bdc22983eb3511d527ce38123121",
+      "after": "08ce9f806d711577d32348bcf5267d82a7d12584e91b5862e4cdcdf60dc30a15",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 54,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:bb6d0cf5e626ab0eb5557970"
+      },
+      "before": "08ce9f806d711577d32348bcf5267d82a7d12584e91b5862e4cdcdf60dc30a15",
+      "after": "f75416351c3d267f34c3a2b41339f4161aa52dd8e20f0a2eada749e2e20e72aa",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 55,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:7e6401cf2479e7a15b98c722",
+        "target": "gigs"
+      },
+      "before": "f75416351c3d267f34c3a2b41339f4161aa52dd8e20f0a2eada749e2e20e72aa",
+      "after": "4acee51a9819c34a298dc637fe4d4bd327feb863b873235271466c5c2b344113",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 56,
+      "turn": 5,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "4acee51a9819c34a298dc637fe4d4bd327feb863b873235271466c5c2b344113",
+      "after": "32ad2c734130540f4c12478af50a684299ef00c259584f41d905f454b9c8893b",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 57,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:6"
+        ]
+      },
+      "before": "32ad2c734130540f4c12478af50a684299ef00c259584f41d905f454b9c8893b",
+      "after": "145ba4e3b63c9ccda44ac4ec418e7c0d728b4b68e31fe764d83f30c98414f396",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 58,
+      "turn": 5,
+      "player": 1,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "145ba4e3b63c9ccda44ac4ec418e7c0d728b4b68e31fe764d83f30c98414f396",
+      "after": "8fd97f2047e7f8ed582c649a6d57ece2f736e9e40e9d8418b8fdfb6e4d4d1f90",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 59,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "roll",
+        "sides": 8
+      },
+      "before": "8fd97f2047e7f8ed582c649a6d57ece2f736e9e40e9d8418b8fdfb6e4d4d1f90",
+      "after": "038165e4c93a4b97cbdc74035a01eb737233a49e8ef63e71d321edeb7340fcc8",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 60,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "go_solo",
+        "card": "0:c70953da55d3d062332fe9f9",
+        "cost": 5
+      },
+      "before": "038165e4c93a4b97cbdc74035a01eb737233a49e8ef63e71d321edeb7340fcc8",
+      "after": "ca134c053e04189af703db219469f23b5d90d4aebea5ec57f2d853876f30cab9",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 61,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:e1a813a1f39a83d6699c2abc"
+      },
+      "before": "ca134c053e04189af703db219469f23b5d90d4aebea5ec57f2d853876f30cab9",
+      "after": "287eda2f8bfdb913d0efeaaf570be239eb2f67ebccb86575a44a3ad404202d81",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 62,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:baa2bfdebb17580406575196"
+      },
+      "before": "287eda2f8bfdb913d0efeaaf570be239eb2f67ebccb86575a44a3ad404202d81",
+      "after": "831b4c51d10ebbce6a43552b8ef7a400494362e3963a00c07d1b981aa384e3ba",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 63,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:c70953da55d3d062332fe9f9"
+      },
+      "before": "831b4c51d10ebbce6a43552b8ef7a400494362e3963a00c07d1b981aa384e3ba",
+      "after": "51cd160ed588c85b9ec20379435f9bb2403b0962f2b090c162fb677de7145d38",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 64,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:750d4bc244c61f1fd134e3e3"
+      },
+      "before": "51cd160ed588c85b9ec20379435f9bb2403b0962f2b090c162fb677de7145d38",
+      "after": "d9a3d7b0a62e7f16621322df008cfecc4283121e952705b02a8560fed09b9cae",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 65,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:940a62f18f97244445689255"
+      },
+      "before": "d9a3d7b0a62e7f16621322df008cfecc4283121e952705b02a8560fed09b9cae",
+      "after": "462e03b170c04f74c0083cc8512fa5ee310e5874bf9dc96dcae20e476582496b",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 66,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:c70953da55d3d062332fe9f9",
+        "target": "gigs"
+      },
+      "before": "462e03b170c04f74c0083cc8512fa5ee310e5874bf9dc96dcae20e476582496b",
+      "after": "ebcd5156dc68a9e69e7f6c6ea30fa691035384253861cd7f65f2d49ff0d28c30",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 67,
+      "turn": 6,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "ebcd5156dc68a9e69e7f6c6ea30fa691035384253861cd7f65f2d49ff0d28c30",
+      "after": "52f3b9ab8e19a28d8ded5fe326931d66386845e321f400ac158fdf67d4fad554",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 68,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:4"
+        ]
+      },
+      "before": "52f3b9ab8e19a28d8ded5fe326931d66386845e321f400ac158fdf67d4fad554",
+      "after": "5579895bcf28970f4042201df8e15cab0cdcdfb94503ef0b5b791227a3c3e4e7",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 69,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:38f6d145ccc872c4f3f7864f",
+        "target": "gigs"
+      },
+      "before": "5579895bcf28970f4042201df8e15cab0cdcdfb94503ef0b5b791227a3c3e4e7",
+      "after": "fa1c0e89be8e42229d18c6d5f3e1ced41cbe07e969c742166aa09d24ac72fedb",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 70,
+      "turn": 6,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "fa1c0e89be8e42229d18c6d5f3e1ced41cbe07e969c742166aa09d24ac72fedb",
+      "after": "dc0d1e3dc767b55dd4305871cd2b36e6b0fb163aac5d8e9078d8eee68aa8069f",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 71,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:8"
+        ]
+      },
+      "before": "dc0d1e3dc767b55dd4305871cd2b36e6b0fb163aac5d8e9078d8eee68aa8069f",
+      "after": "bc6ad8de67719111e0686a89331ccff51121400f76bd7651eaac4155dc58beac",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 72,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:45c607f369f081db029dd06f",
+        "target": "gigs"
+      },
+      "before": "bc6ad8de67719111e0686a89331ccff51121400f76bd7651eaac4155dc58beac",
+      "after": "6586463c4c889f35784ac14b5de32fbbc3a8fb9bc5c4b1735a9f61fd3538b1ae",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 73,
+      "turn": 6,
+      "player": 1,
+      "action": {
+        "action": "block",
+        "card": "1:2f6ce078f071ce5bb1f4ec19"
+      },
+      "before": "6586463c4c889f35784ac14b5de32fbbc3a8fb9bc5c4b1735a9f61fd3538b1ae",
+      "after": "d7a13f97878f141a8d967275891ba0e94b7fa6c4b9d2a6af5e0d3240de0e7531",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 74,
+      "turn": 6,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "d7a13f97878f141a8d967275891ba0e94b7fa6c4b9d2a6af5e0d3240de0e7531",
+      "after": "4aa96852ebb6e60b9e2180f0a1ee3f1295ba5bd8bd913179562406ba004b09ba",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 75,
+      "turn": 6,
+      "player": 0,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "4aa96852ebb6e60b9e2180f0a1ee3f1295ba5bd8bd913179562406ba004b09ba",
+      "after": "4b03ff6521ca5e013b55a73546eab36b1fd3d8d0b3ae5cadfae6eacdba0b4d82",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 76,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "roll",
+        "sides": 10
+      },
+      "before": "4b03ff6521ca5e013b55a73546eab36b1fd3d8d0b3ae5cadfae6eacdba0b4d82",
+      "after": "eb889e37a0ee67f1f9caa907b928071a9370589ed319e81b1bcc847c9be0c5cc",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 77,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "sell",
+        "card": "1:a08b5226daaa319a5a8ab19b"
+      },
+      "before": "eb889e37a0ee67f1f9caa907b928071a9370589ed319e81b1bcc847c9be0c5cc",
+      "after": "7fd04ffa8868734c6dbb9de116163597fecee21d0b0e78fd2474306fd95e4287",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 78,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "play",
+        "card": "1:bd9d150401fbe3a8be955816",
+        "target": null,
+        "cost": 6
+      },
+      "before": "7fd04ffa8868734c6dbb9de116163597fecee21d0b0e78fd2474306fd95e4287",
+      "after": "30e8ef26e518eddaf68dac6a15ad25c5b5bb9ef7296d2471a20dda4fbb00c9f0",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 79,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:e7896a6779893466f63a1e84"
+      },
+      "before": "30e8ef26e518eddaf68dac6a15ad25c5b5bb9ef7296d2471a20dda4fbb00c9f0",
+      "after": "90e947a5fab97990cf0c99752e9f8962ca20b020e9ffb67fe9b6238cac7da3b1",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 80,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:ed65eabe1cc386aa8df007ba"
+      },
+      "before": "90e947a5fab97990cf0c99752e9f8962ca20b020e9ffb67fe9b6238cac7da3b1",
+      "after": "f6dd5331bd00ee2708fa06da9b9b833409f410c08d402ed397c024084b76bd2a",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 81,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:a08b5226daaa319a5a8ab19b"
+      },
+      "before": "f6dd5331bd00ee2708fa06da9b9b833409f410c08d402ed397c024084b76bd2a",
+      "after": "b81008fec18758dd56d67aa2a8fc9b3de1590209480c6362facfa866a93c9e4a",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 82,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:bb6d0cf5e626ab0eb5557970"
+      },
+      "before": "b81008fec18758dd56d67aa2a8fc9b3de1590209480c6362facfa866a93c9e4a",
+      "after": "f1647352f55c1e25be0e5056f69cb945c38887f30187c7611f07de40b10b6565",
+      "seconds": 0.0019
+    },
+    {
+      "sequence": 83,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:307e22e872f6a182c938d97a"
+      },
+      "before": "f1647352f55c1e25be0e5056f69cb945c38887f30187c7611f07de40b10b6565",
+      "after": "803a6d404cc048d49ccdfa29a78868c453a950c487c90673a71247cf85da6288",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 84,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:9b33c23c16ed119c989ecd13"
+      },
+      "before": "803a6d404cc048d49ccdfa29a78868c453a950c487c90673a71247cf85da6288",
+      "after": "8387cf094c91e8849caae87c13c89d37193ec54f002effd9709dca168569c0d4",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 85,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:bd9d150401fbe3a8be955816",
+        "target": "gigs"
+      },
+      "before": "8387cf094c91e8849caae87c13c89d37193ec54f002effd9709dca168569c0d4",
+      "after": "06de024f72dcb28406dbd44be234b55ca6cb36f8a6a65895fcd007396c0a3888",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 86,
+      "turn": 7,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "06de024f72dcb28406dbd44be234b55ca6cb36f8a6a65895fcd007396c0a3888",
+      "after": "d3a71c3640a502d5c3417c8c5de1f7c550eee59ef85590b316bda774f290be9c",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 87,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:4"
+        ]
+      },
+      "before": "d3a71c3640a502d5c3417c8c5de1f7c550eee59ef85590b316bda774f290be9c",
+      "after": "365537875726569e63132c99b9fce81142203f36c2cb6d429fff8828f5ec0704",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 88,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:7e6401cf2479e7a15b98c722",
+        "target": "gigs"
+      },
+      "before": "365537875726569e63132c99b9fce81142203f36c2cb6d429fff8828f5ec0704",
+      "after": "6aa7e82a24bccccd4f61092aeb0b8e66326cf4dc4a757ec3b618b28adaf2eeee",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 89,
+      "turn": 7,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "6aa7e82a24bccccd4f61092aeb0b8e66326cf4dc4a757ec3b618b28adaf2eeee",
+      "after": "c1c3921df7ca80facf9a579862ba4a0dd33821574ee5447b9e2b96762d71cb50",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 90,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:8"
+        ]
+      },
+      "before": "c1c3921df7ca80facf9a579862ba4a0dd33821574ee5447b9e2b96762d71cb50",
+      "after": "6ff2069811ff4a3d2481fa6c6866593e9b3d39176804a26dcee11ee7ba2e34c2",
+      "seconds": 0.0024
+    },
+    {
+      "sequence": 91,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:b6d4f1dd05408092586a1a43",
+        "target": "gigs"
+      },
+      "before": "6ff2069811ff4a3d2481fa6c6866593e9b3d39176804a26dcee11ee7ba2e34c2",
+      "after": "a2ff99654281f11491da0bd83038599af4b66fcead6eba24e02849160e005573",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 92,
+      "turn": 7,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "a2ff99654281f11491da0bd83038599af4b66fcead6eba24e02849160e005573",
+      "after": "906a540d99c2ec960471bd5a171a870525b8300efe94ebf0f63499bd90083bcd",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 93,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:8"
+        ]
+      },
+      "before": "906a540d99c2ec960471bd5a171a870525b8300efe94ebf0f63499bd90083bcd",
+      "after": "71554bab096950426e671f3a9a82fc8958db9b16e125123a521bce5e99b57e06",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 94,
+      "turn": 7,
+      "player": 1,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "71554bab096950426e671f3a9a82fc8958db9b16e125123a521bce5e99b57e06",
+      "after": "ad692a023fc3ebc4558c06d9da5edbffa3539c2680b6936b933c5ea94d7189ce",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 95,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "roll",
+        "sides": 10
+      },
+      "before": "ad692a023fc3ebc4558c06d9da5edbffa3539c2680b6936b933c5ea94d7189ce",
+      "after": "2861b347de1e65023310004654426a346542b8cf72e7a96f8850ab830126e669",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 96,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "play",
+        "card": "0:7bca9dec2557b53e459f7860",
+        "target": null,
+        "cost": 3
+      },
+      "before": "2861b347de1e65023310004654426a346542b8cf72e7a96f8850ab830126e669",
+      "after": "2035b5769ce5aacf1c0cbdd1ee3ee5b7388d5384eb83ff16cb2cbfc9938eaa72",
+      "seconds": 0.0024
+    },
+    {
+      "sequence": 97,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:baa2bfdebb17580406575196"
+      },
+      "before": "2035b5769ce5aacf1c0cbdd1ee3ee5b7388d5384eb83ff16cb2cbfc9938eaa72",
+      "after": "3211fb29f5b5ee307e49ac843e80b8daa677bfa6f8c17aa60fb18304b6ce07db",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 98,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:e1a813a1f39a83d6699c2abc"
+      },
+      "before": "3211fb29f5b5ee307e49ac843e80b8daa677bfa6f8c17aa60fb18304b6ce07db",
+      "after": "d18c4c366dbc715c096dd2fef9fc510a3c100deacae56494d463b9eb8c89a76b",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 99,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:750d4bc244c61f1fd134e3e3"
+      },
+      "before": "d18c4c366dbc715c096dd2fef9fc510a3c100deacae56494d463b9eb8c89a76b",
+      "after": "42f004e5be0b52471d772366e3e30c05fb4e38dc8ffa50bba32b850d403671e5",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 100,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:c70953da55d3d062332fe9f9",
+        "target": "gigs"
+      },
+      "before": "42f004e5be0b52471d772366e3e30c05fb4e38dc8ffa50bba32b850d403671e5",
+      "after": "efd52d1acb9d32979ae13b79ed19ea537ee9d01180668c1c0cb8515798cd8ae6",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 101,
+      "turn": 8,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "efd52d1acb9d32979ae13b79ed19ea537ee9d01180668c1c0cb8515798cd8ae6",
+      "after": "fa2ce63054c8394aef0bc544b69072566da60bfc8919ad7e68f60e93a95d3508",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 102,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:8"
+        ]
+      },
+      "before": "fa2ce63054c8394aef0bc544b69072566da60bfc8919ad7e68f60e93a95d3508",
+      "after": "f54f49e3e74fac14b04a218987b52576f955630597815dca53d644796b752274",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 103,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:38f6d145ccc872c4f3f7864f",
+        "target": "gigs"
+      },
+      "before": "f54f49e3e74fac14b04a218987b52576f955630597815dca53d644796b752274",
+      "after": "e92c5a0316106d8ee51cc3caab8e570869ffa77cdc6644c7aff67581328f41d8",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 104,
+      "turn": 8,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "e92c5a0316106d8ee51cc3caab8e570869ffa77cdc6644c7aff67581328f41d8",
+      "after": "5dbe6d63cb79067a96b9dd729d0be9ebd6ea1c07888aff696dff9d997b3a50f4",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 105,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:10"
+        ]
+      },
+      "before": "5dbe6d63cb79067a96b9dd729d0be9ebd6ea1c07888aff696dff9d997b3a50f4",
+      "after": "7c636dd459a6e1694ffd5f47d7517afb903e07c731a1403f67fc92b1a47c1898",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 106,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "call",
+        "card": "0:940a62f18f97244445689255",
+        "cost": 1
+      },
+      "before": "7c636dd459a6e1694ffd5f47d7517afb903e07c731a1403f67fc92b1a47c1898",
+      "after": "71258f61ef331cacf6482b36641cfde6b92abcf07e4fd1490b39ff219ed23925",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 107,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:940a62f18f97244445689255"
+      },
+      "before": "71258f61ef331cacf6482b36641cfde6b92abcf07e4fd1490b39ff219ed23925",
+      "after": "0b24ac5b76df78fc2e59b3e062d5c810e45b6d113932632afa466a3f7b30a68b",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 108,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:45c607f369f081db029dd06f",
+        "target": "gigs"
+      },
+      "before": "0b24ac5b76df78fc2e59b3e062d5c810e45b6d113932632afa466a3f7b30a68b",
+      "after": "5b6b9d2cda7c594b0d75301517de3ea0f0654a2891428d37e0cf671b1bd6ab50",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 109,
+      "turn": 8,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "5b6b9d2cda7c594b0d75301517de3ea0f0654a2891428d37e0cf671b1bd6ab50",
+      "after": "f7c65b997cf5dfb8759af60e20e010531d776d80b4465039861d9619d5bf5595",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 110,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:6"
+        ]
+      },
+      "before": "f7c65b997cf5dfb8759af60e20e010531d776d80b4465039861d9619d5bf5595",
+      "after": "306a72e9a437ea538ca9d7e446748d2b67d68bce8b15e64ae6bee2af720129c7",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 111,
+      "turn": 8,
+      "player": 0,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "306a72e9a437ea538ca9d7e446748d2b67d68bce8b15e64ae6bee2af720129c7",
+      "after": "c0d56e9da311b8a6aae3d9dc0e0db182eb0c3a346b0b61ba8873093743553453",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 112,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "roll",
+        "sides": 12
+      },
+      "before": "c0d56e9da311b8a6aae3d9dc0e0db182eb0c3a346b0b61ba8873093743553453",
+      "after": "d8e84761ae08af11b5481010a12adf66fe4e3818289ebfadef855b5a9368704f",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 113,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "sell",
+        "card": "1:56306933b90a6f8a889ef955"
+      },
+      "before": "d8e84761ae08af11b5481010a12adf66fe4e3818289ebfadef855b5a9368704f",
+      "after": "f801523a98831c0244163abe61d12c93569d810eeefa50771f81b54e335f77e2",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 114,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "play",
+        "card": "1:5d2bf65c3f0ce858588f8f31",
+        "target": null,
+        "cost": 3
+      },
+      "before": "f801523a98831c0244163abe61d12c93569d810eeefa50771f81b54e335f77e2",
+      "after": "038c0da7810dee52459076aa1af6cda57ab8b466da2c9eacd9b9e3863d598ca6",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 115,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:e7896a6779893466f63a1e84"
+      },
+      "before": "038c0da7810dee52459076aa1af6cda57ab8b466da2c9eacd9b9e3863d598ca6",
+      "after": "890725add215fd570383a1df2435aa4c5a9cdbbdbefff338f7736aa4c5c8555a",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 116,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:a08b5226daaa319a5a8ab19b"
+      },
+      "before": "890725add215fd570383a1df2435aa4c5a9cdbbdbefff338f7736aa4c5c8555a",
+      "after": "e9a18daf90005df00434e40b2e0c9ee91d7b468601ef2ef9101b3c4126fb81d4",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 117,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:ed65eabe1cc386aa8df007ba"
+      },
+      "before": "e9a18daf90005df00434e40b2e0c9ee91d7b468601ef2ef9101b3c4126fb81d4",
+      "after": "0974ee1a2185fdfa24502b02caa6196fd7e9f07d92e16f002d362a950f27b47a",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 118,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "resolve",
+        "effect": 4
+      },
+      "before": "3d9b4998ffdc1e468d40225cb045053beb5edc6930c32fb97d294f87d9e0d223",
+      "after": "9507ee60f12d48591f90dd1324ed62fdf7696b61f604885bb34c5f3d907a561b",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 119,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "effect",
+        "choice": {
+          "target": "1:7e38b8e65d339976e21343d7"
+        }
+      },
+      "before": "9507ee60f12d48591f90dd1324ed62fdf7696b61f604885bb34c5f3d907a561b",
+      "after": "92e18ba17810924c6327b3334c8c73111c2adac3ae6b4fff01e3792f8144249c",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 120,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "play",
+        "card": "1:3140542a4245cec74fee1f49",
+        "target": null,
+        "cost": 2
+      },
+      "before": "92e18ba17810924c6327b3334c8c73111c2adac3ae6b4fff01e3792f8144249c",
+      "after": "d1dc8ab428743af6bc19f49fa2f7fbda731c75c6d56002855f1b22de125b0bee",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 121,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:56306933b90a6f8a889ef955"
+      },
+      "before": "d1dc8ab428743af6bc19f49fa2f7fbda731c75c6d56002855f1b22de125b0bee",
+      "after": "1a7d6e9b03489e19dc534b8b9552dd5da3baba1c00b7ee1dc085f0c0f80a9546",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 122,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:bb6d0cf5e626ab0eb5557970"
+      },
+      "before": "1a7d6e9b03489e19dc534b8b9552dd5da3baba1c00b7ee1dc085f0c0f80a9546",
+      "after": "17eef16a47c378bffcb5ee8040f7658032ed936f159816af74cb036d875893e3",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 123,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:bd9d150401fbe3a8be955816",
+        "target": "gigs"
+      },
+      "before": "17eef16a47c378bffcb5ee8040f7658032ed936f159816af74cb036d875893e3",
+      "after": "cd958810ab1d0540d8748e8b0a78e438d4cbd40d0b2043573e7e197d29414ec0",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 124,
+      "turn": 9,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "cd958810ab1d0540d8748e8b0a78e438d4cbd40d0b2043573e7e197d29414ec0",
+      "after": "7216776acc9f1cd633ee0b58ff0eb11bcfec3d3edcad4894f452230da3866459",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 125,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:10"
+        ]
+      },
+      "before": "7216776acc9f1cd633ee0b58ff0eb11bcfec3d3edcad4894f452230da3866459",
+      "after": "1470617c595d82b82da6e4282b703e060efaeb833340881defda244f5c4721cf",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 126,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "call",
+        "card": "1:9b33c23c16ed119c989ecd13",
+        "cost": 1
+      },
+      "before": "1470617c595d82b82da6e4282b703e060efaeb833340881defda244f5c4721cf",
+      "after": "402bbf09ff7568413de65c4fce66b71aa48af39bb71acaa87a39a2142870a14f",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 127,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:9b33c23c16ed119c989ecd13"
+      },
+      "before": "402bbf09ff7568413de65c4fce66b71aa48af39bb71acaa87a39a2142870a14f",
+      "after": "ec8b556a541f4293c83d6031215fbf8191b03d0042b5f1761bb2aa0f8e90a86c",
+      "seconds": 0.0027
+    },
+    {
+      "sequence": 128,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:7e6401cf2479e7a15b98c722",
+        "target": "gigs"
+      },
+      "before": "ec8b556a541f4293c83d6031215fbf8191b03d0042b5f1761bb2aa0f8e90a86c",
+      "after": "e9a03744be6243e6b0017b792cc92078ece6dc67a5ba5a8c96aa5138bb26a136",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 129,
+      "turn": 9,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "e9a03744be6243e6b0017b792cc92078ece6dc67a5ba5a8c96aa5138bb26a136",
+      "after": "69216749b05b9a4ef660200fd4fe6a88e9c1e836a23f652f34aa108f90c0f57e",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 130,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:6"
+        ]
+      },
+      "before": "69216749b05b9a4ef660200fd4fe6a88e9c1e836a23f652f34aa108f90c0f57e",
+      "after": "b2bdb1b796794bdbf0ff09409f2e1729a2ae9cbb33c1029918a58afd099cc430",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 131,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:b6d4f1dd05408092586a1a43",
+        "target": "gigs"
+      },
+      "before": "b2bdb1b796794bdbf0ff09409f2e1729a2ae9cbb33c1029918a58afd099cc430",
+      "after": "00240264dc5fece1458513ebdef13675ba34466a5362a9f6e2aab69d5423735a",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 132,
+      "turn": 9,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "00240264dc5fece1458513ebdef13675ba34466a5362a9f6e2aab69d5423735a",
+      "after": "07c5bbea4b5674e1cde50ac0ca2878f4a8a4e8f1a700d7a5948ed0792402dde9",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 133,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:8"
+        ]
+      },
+      "before": "07c5bbea4b5674e1cde50ac0ca2878f4a8a4e8f1a700d7a5948ed0792402dde9",
+      "after": "ec1bdc87a082b58aae95c4ad66467339445e6918dc516674976bd053b58a47c6",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 134,
+      "turn": 9,
+      "player": 1,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "ec1bdc87a082b58aae95c4ad66467339445e6918dc516674976bd053b58a47c6",
+      "after": "79d78284b7b27d0bb9085478f5630515b62b2edef27d832c3b72308bc0ae85d0",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 135,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "roll",
+        "sides": 12
+      },
+      "before": "79d78284b7b27d0bb9085478f5630515b62b2edef27d832c3b72308bc0ae85d0",
+      "after": "a4a77c727401ea9552a93a61764d577406e058400d0b9208d510d4f044011ca9",
+      "seconds": 0.0024
+    },
+    {
+      "sequence": 136,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "play",
+        "card": "0:41dde5ce2941ddbd0d1dd6c4",
+        "target": null,
+        "cost": 3
+      },
+      "before": "a4a77c727401ea9552a93a61764d577406e058400d0b9208d510d4f044011ca9",
+      "after": "a200a2a8be45d07d2ddcd4cc73748efccf73dd64a01ae2b04c693be9fc8bf734",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 137,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:e1a813a1f39a83d6699c2abc"
+      },
+      "before": "a200a2a8be45d07d2ddcd4cc73748efccf73dd64a01ae2b04c693be9fc8bf734",
+      "after": "746b569f34a6320d1e24de6a7506aee5431d963d6797229f29dc204b84e23ddb",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 138,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:baa2bfdebb17580406575196"
+      },
+      "before": "746b569f34a6320d1e24de6a7506aee5431d963d6797229f29dc204b84e23ddb",
+      "after": "10f8dd00f2428e91545eba839f9dde1886e8663a30a8895a53ed7df54d3c358a",
+      "seconds": 0.0025
+    },
+    {
+      "sequence": 139,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:750d4bc244c61f1fd134e3e3"
+      },
+      "before": "10f8dd00f2428e91545eba839f9dde1886e8663a30a8895a53ed7df54d3c358a",
+      "after": "88c0dc7ebfa759e88ef44618f164df226f51126f7296669d8bb23d8336e3290a",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 140,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "resolve",
+        "effect": 5
+      },
+      "before": "e45dca1a8260863b4e78fba129ac28efdf242524defb231a45d466a80ceceb6b",
+      "after": "e51e9d266bb754eae3ffaca9baa92c21e487c0f2833703eacd3b1e3255bbff4a",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 141,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:c70953da55d3d062332fe9f9",
+        "target": "gigs"
+      },
+      "before": "e51e9d266bb754eae3ffaca9baa92c21e487c0f2833703eacd3b1e3255bbff4a",
+      "after": "395ca4fffc1158ebc3fafca7ab31a2c01ccd0244e39c327876a1d57338f2dbd2",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 142,
+      "turn": 10,
+      "player": 1,
+      "action": {
+        "action": "call",
+        "card": "1:307e22e872f6a182c938d97a",
+        "cost": 1
+      },
+      "before": "395ca4fffc1158ebc3fafca7ab31a2c01ccd0244e39c327876a1d57338f2dbd2",
+      "after": "0517851e0649a30276bc79bd5347428fd151d9cc1dab1d8610f4e4bd707ab1fd",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 143,
+      "turn": 10,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:307e22e872f6a182c938d97a"
+      },
+      "before": "0517851e0649a30276bc79bd5347428fd151d9cc1dab1d8610f4e4bd707ab1fd",
+      "after": "d0bdde5bdf6bca52ea3b6b5ae7ec54e6fbf0bdf23d0def7f3c7f02a67786b930",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 144,
+      "turn": 10,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "d0bdde5bdf6bca52ea3b6b5ae7ec54e6fbf0bdf23d0def7f3c7f02a67786b930",
+      "after": "1ee1e0710a19a550648f583fdf9e9206bfb7a897d11ca203258fc8be36363897",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 145,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:12"
+        ]
+      },
+      "before": "1ee1e0710a19a550648f583fdf9e9206bfb7a897d11ca203258fc8be36363897",
+      "after": "d9f3b18e52a2a9911bedbae8510b70d8f2533ec7a94d2e6af8f5bc1631dc4ca2",
+      "seconds": 0.0024
+    },
+    {
+      "sequence": 146,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:38f6d145ccc872c4f3f7864f",
+        "target": "gigs"
+      },
+      "before": "d9f3b18e52a2a9911bedbae8510b70d8f2533ec7a94d2e6af8f5bc1631dc4ca2",
+      "after": "9f10d3f55161f9cd16101a0d47b0afb0f6193e969ac2ba839d2976e4f51a839a",
+      "seconds": 0.0024
+    },
+    {
+      "sequence": 147,
+      "turn": 10,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "9f10d3f55161f9cd16101a0d47b0afb0f6193e969ac2ba839d2976e4f51a839a",
+      "after": "dcee8bf70bf4286ebd713f5849d2d847ceef416b5ac9eacf01c09fb111dfd7e0",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 148,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:6"
+        ]
+      },
+      "before": "dcee8bf70bf4286ebd713f5849d2d847ceef416b5ac9eacf01c09fb111dfd7e0",
+      "after": "64557d70fa87dd29860a17d3d72917c61c5c9ea6f87972ef39a3f9067c3e4b46",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 149,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "call",
+        "card": "0:750d4bc244c61f1fd134e3e3",
+        "cost": 1
+      },
+      "before": "64557d70fa87dd29860a17d3d72917c61c5c9ea6f87972ef39a3f9067c3e4b46",
+      "after": "fc2cdc2c5d9de5301a140d0221e97218dea4278400bbd93ac47d25ecd7459d82",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 150,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:940a62f18f97244445689255"
+      },
+      "before": "fc2cdc2c5d9de5301a140d0221e97218dea4278400bbd93ac47d25ecd7459d82",
+      "after": "5d3c4530192800d2643f53e686e570e1be6abd0051bd69f1042e50f94f5afa15",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 151,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "resolve",
+        "effect": 6
+      },
+      "before": "951a2cddf6d9da8dd7d93fe0a96f5ef66cf656e0cca7de4b9d9985b45fa69368",
+      "after": "57d39b21e98a86306dd7a998a2a79b02604b661b3b0bbfa2e58f9a86b15d012f",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 152,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "effect",
+        "choice": {
+          "mode": "draw"
+        }
+      },
+      "before": "57d39b21e98a86306dd7a998a2a79b02604b661b3b0bbfa2e58f9a86b15d012f",
+      "after": "18c5a8304199017ae4c6f8845048682ebbc1ea1801df437a605a8c8633f307b2",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 153,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:45c607f369f081db029dd06f",
+        "target": "gigs"
+      },
+      "before": "18c5a8304199017ae4c6f8845048682ebbc1ea1801df437a605a8c8633f307b2",
+      "after": "874567e38d091679413550e94f73f351f97a875b788da3068a17100cd28faf04",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 154,
+      "turn": 10,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "874567e38d091679413550e94f73f351f97a875b788da3068a17100cd28faf04",
+      "after": "54fef69649db86f83b942b3907177a6623476b9faaed23ac909948839df23ccc",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 155,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:8"
+        ]
+      },
+      "before": "54fef69649db86f83b942b3907177a6623476b9faaed23ac909948839df23ccc",
+      "after": "82d96ad0630aca6a727b5259e02de2f8f2175e1c7cf61e8160bbc82088069fde",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 156,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:7bca9dec2557b53e459f7860",
+        "target": "gigs"
+      },
+      "before": "82d96ad0630aca6a727b5259e02de2f8f2175e1c7cf61e8160bbc82088069fde",
+      "after": "d36b0f28251309de51a2eda2cac3eb96ab0c6742c65b12fa0ea627eedc2506b8",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 157,
+      "turn": 10,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "d36b0f28251309de51a2eda2cac3eb96ab0c6742c65b12fa0ea627eedc2506b8",
+      "after": "c82455e84ee2f1a126f8811d484b3f84a3fef28d757ed2ff582506fd5faef096",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 158,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:10"
+        ]
+      },
+      "before": "c82455e84ee2f1a126f8811d484b3f84a3fef28d757ed2ff582506fd5faef096",
+      "after": "1e6777346021b050cc50093ef4d35733d9969cc2be79084db1d5123dde649728",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 159,
+      "turn": 10,
+      "player": 0,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "1e6777346021b050cc50093ef4d35733d9969cc2be79084db1d5123dde649728",
+      "after": "632e05e9e8925d42764959e75ed32c4d709183c34872a16ec5df42c3bf64641e",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 160,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "roll",
+        "sides": 20
+      },
+      "before": "632e05e9e8925d42764959e75ed32c4d709183c34872a16ec5df42c3bf64641e",
+      "after": "78013350e15553ffebbd41032258f6ed4bab3c61a061fc3fd11b5de2630475cc",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 161,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "go_solo",
+        "card": "1:9b33c23c16ed119c989ecd13",
+        "cost": 5
+      },
+      "before": "78013350e15553ffebbd41032258f6ed4bab3c61a061fc3fd11b5de2630475cc",
+      "after": "f05da2c25a44832a9e2c457aef41290dcf42d1fdd6735d7511fad8a7f736a35c",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 162,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:56306933b90a6f8a889ef955"
+      },
+      "before": "f05da2c25a44832a9e2c457aef41290dcf42d1fdd6735d7511fad8a7f736a35c",
+      "after": "b646fb7bef652897fdf2af143be7efe994c13563062b53ead84e303a1582e600",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 163,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:a08b5226daaa319a5a8ab19b"
+      },
+      "before": "b646fb7bef652897fdf2af143be7efe994c13563062b53ead84e303a1582e600",
+      "after": "c88d28c21541881625ecc65a27839e2c98642fd315a61b3460f7c166dc374017",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 164,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:e7896a6779893466f63a1e84"
+      },
+      "before": "c88d28c21541881625ecc65a27839e2c98642fd315a61b3460f7c166dc374017",
+      "after": "4931266abf804d77bf0b50bb51dcaa561bc0b0c037b9a8b2b4fb27622405d5db",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 165,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:ed65eabe1cc386aa8df007ba"
+      },
+      "before": "4931266abf804d77bf0b50bb51dcaa561bc0b0c037b9a8b2b4fb27622405d5db",
+      "after": "d1e03c0b1aac22d98f9da0c2100fa5ff43a44646934619d6b4a594529c459bb8",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 166,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:9b33c23c16ed119c989ecd13"
+      },
+      "before": "d1e03c0b1aac22d98f9da0c2100fa5ff43a44646934619d6b4a594529c459bb8",
+      "after": "85b422da1996baa902acb011941955a7513c14b13bbb34c935ed959ebbc2f228",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 167,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "play",
+        "card": "1:a846d624d7b2f433e610eaa4",
+        "target": null,
+        "cost": 2
+      },
+      "before": "85b422da1996baa902acb011941955a7513c14b13bbb34c935ed959ebbc2f228",
+      "after": "db3f5e841a3a4a5e919e22645c3e5e2cb9c051041e4f0d382d9af7ff309a109e",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 168,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:bb6d0cf5e626ab0eb5557970"
+      },
+      "before": "db3f5e841a3a4a5e919e22645c3e5e2cb9c051041e4f0d382d9af7ff309a109e",
+      "after": "75a415a16f0749e551f502cca56df649637e40669b65a99dcba88bb0bd733017",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 169,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:307e22e872f6a182c938d97a"
+      },
+      "before": "75a415a16f0749e551f502cca56df649637e40669b65a99dcba88bb0bd733017",
+      "after": "c5b5e582144d1792505ef7be07826f599dce1ff4ea2eeb36a40eefabdafa1ebb",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 170,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:bd9d150401fbe3a8be955816",
+        "target": "gigs"
+      },
+      "before": "c5b5e582144d1792505ef7be07826f599dce1ff4ea2eeb36a40eefabdafa1ebb",
+      "after": "62e07ae1da28d206f77d56b67ebfcde73c845edcbbc0e3fa420aadafa44daa12",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 171,
+      "turn": 11,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "62e07ae1da28d206f77d56b67ebfcde73c845edcbbc0e3fa420aadafa44daa12",
+      "after": "bba453bc178405f18c37f825bdbe66117ff8a9c1d4954976bdc8c7e864fe4bb2",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 172,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:12"
+        ]
+      },
+      "before": "bba453bc178405f18c37f825bdbe66117ff8a9c1d4954976bdc8c7e864fe4bb2",
+      "after": "790933aa4a384a2070cfda79f3b03bf06ec5241edc55f1fa14bf44a83fe6e410",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 173,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:9b33c23c16ed119c989ecd13",
+        "target": "gigs"
+      },
+      "before": "790933aa4a384a2070cfda79f3b03bf06ec5241edc55f1fa14bf44a83fe6e410",
+      "after": "b070c6f44f607a0d63f26de3c763ca29b3a95e3cb6bbed33ba0687b6f05d9704",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 174,
+      "turn": 11,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "b070c6f44f607a0d63f26de3c763ca29b3a95e3cb6bbed33ba0687b6f05d9704",
+      "after": "513ed8d91a966adaa76c5fff7457ac009366234ca617142ab3bfdcad61163b2d",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 175,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:12"
+        ]
+      },
+      "before": "513ed8d91a966adaa76c5fff7457ac009366234ca617142ab3bfdcad61163b2d",
+      "after": "2e9d49a6106b0dce32b1d8aa25b154450c05dc6d17d43f65d676e09c3091d330",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 176,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:7e6401cf2479e7a15b98c722",
+        "target": "gigs"
+      },
+      "before": "2e9d49a6106b0dce32b1d8aa25b154450c05dc6d17d43f65d676e09c3091d330",
+      "after": "5b897fafb35de4aa5bf2e385dfad362199092ef541ce3761e7bce3394fff3b1e",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 177,
+      "turn": 11,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "5b897fafb35de4aa5bf2e385dfad362199092ef541ce3761e7bce3394fff3b1e",
+      "after": "53143240012b93d88b0ddd796e3dafbc03351319d1dfb37c81eae5ee16fce327",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 178,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:10"
+        ]
+      },
+      "before": "53143240012b93d88b0ddd796e3dafbc03351319d1dfb37c81eae5ee16fce327",
+      "after": "682278348e2e828e41bcc91a793febb24879067b7f94727aa6936bcd5a4ecbba",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 179,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:5d2bf65c3f0ce858588f8f31",
+        "target": "gigs"
+      },
+      "before": "682278348e2e828e41bcc91a793febb24879067b7f94727aa6936bcd5a4ecbba",
+      "after": "a82b217acc03c6a16a2defc644c065ef71ff9d2eb69a51bbc5ca8713e8184aa5",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 180,
+      "turn": 11,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "a82b217acc03c6a16a2defc644c065ef71ff9d2eb69a51bbc5ca8713e8184aa5",
+      "after": "aef7d800ad625ee8d66723bbace54d8d78d528ae58465d3feca500f479f88752",
+      "seconds": 0.0024
+    },
+    {
+      "sequence": 181,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:6"
+        ]
+      },
+      "before": "aef7d800ad625ee8d66723bbace54d8d78d528ae58465d3feca500f479f88752",
+      "after": "d735d819ced36e4e8ff0f014e9b80005886398a1bf8398ff3d2ed3e6a97e80fd",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 182,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:b6d4f1dd05408092586a1a43",
+        "target": "gigs"
+      },
+      "before": "d735d819ced36e4e8ff0f014e9b80005886398a1bf8398ff3d2ed3e6a97e80fd",
+      "after": "94a000c6512135882016e04c219006bf4e233116324ab30c3ab1fc8c914496f2",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 183,
+      "turn": 11,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "94a000c6512135882016e04c219006bf4e233116324ab30c3ab1fc8c914496f2",
+      "after": "315d351269bae71017dc134998f5f57bb6dbb1ca58d469ed8a85da9f6b4c59cd",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 184,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:10"
+        ]
+      },
+      "before": "315d351269bae71017dc134998f5f57bb6dbb1ca58d469ed8a85da9f6b4c59cd",
+      "after": "5ba560ecb3c2d506459cd17cf9f0d37df53ff2674504e0e78bc9cb8f3e47805f",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 185,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:7e38b8e65d339976e21343d7",
+        "target": "0:7bca9dec2557b53e459f7860"
+      },
+      "before": "5ba560ecb3c2d506459cd17cf9f0d37df53ff2674504e0e78bc9cb8f3e47805f",
+      "after": "43be2276f73dc34c497cd2ffdab04a9ad15518ea5e934e8862a22b40ad4622c0",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 186,
+      "turn": 11,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "43be2276f73dc34c497cd2ffdab04a9ad15518ea5e934e8862a22b40ad4622c0",
+      "after": "9d574b354b42b408c279a2d386144242fc217920a4417b7b1bbd214ad300e2cf",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 187,
+      "turn": 11,
+      "player": 1,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "9d574b354b42b408c279a2d386144242fc217920a4417b7b1bbd214ad300e2cf",
+      "after": "22a658b0c15d4c3f74aa1e598b3f3f63bb3dcb284df5ca28e6a59374452bf396",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 188,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "roll",
+        "sides": 20
+      },
+      "before": "22a658b0c15d4c3f74aa1e598b3f3f63bb3dcb284df5ca28e6a59374452bf396",
+      "after": "9a8a99616f715ac7ce10b946f85d44166c5b0b10d18609362799d58a65c0c60d",
+      "seconds": 0.0025
+    },
+    {
+      "sequence": 189,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "sell",
+        "card": "0:e24a9b152e41ae8e3b81fc1d"
+      },
+      "before": "9a8a99616f715ac7ce10b946f85d44166c5b0b10d18609362799d58a65c0c60d",
+      "after": "87f7ba98d24442e2c926cde06db0544018ebbf6d3751f53ab432c135221fb319",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 190,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "play",
+        "card": "0:7763e4e2ce9a9131ed731be5",
+        "target": null,
+        "cost": 5
+      },
+      "before": "87f7ba98d24442e2c926cde06db0544018ebbf6d3751f53ab432c135221fb319",
+      "after": "d522161c22dc9b0f222b4e0f28e44800de38aafc039c1586e00cf182f1ba9a11",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 191,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:e1a813a1f39a83d6699c2abc"
+      },
+      "before": "d522161c22dc9b0f222b4e0f28e44800de38aafc039c1586e00cf182f1ba9a11",
+      "after": "58aefb9388cf3d62b5b8eedddbf1c0d065b52dafffdf4218fa1bf22038d1b87e",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 192,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:e24a9b152e41ae8e3b81fc1d"
+      },
+      "before": "58aefb9388cf3d62b5b8eedddbf1c0d065b52dafffdf4218fa1bf22038d1b87e",
+      "after": "e73fd951c8eff25b64ccc547509890cc60dcb3f6d4808a5f2f8badc53588846d",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 193,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:baa2bfdebb17580406575196"
+      },
+      "before": "e73fd951c8eff25b64ccc547509890cc60dcb3f6d4808a5f2f8badc53588846d",
+      "after": "755094ab2e04c35f2b180b8d69003c05d1bbec7ab1527f1c68a6af8f9244861c",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 194,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:940a62f18f97244445689255"
+      },
+      "before": "755094ab2e04c35f2b180b8d69003c05d1bbec7ab1527f1c68a6af8f9244861c",
+      "after": "dd433ac3da93424717f574a1a61e49d48c0f649f22b2310d37d7122eda1ff565",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 195,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:750d4bc244c61f1fd134e3e3"
+      },
+      "before": "dd433ac3da93424717f574a1a61e49d48c0f649f22b2310d37d7122eda1ff565",
+      "after": "4e2b82c395461b73239bfcabec20b688304c265e64b7dcf8969257184eced7af",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 196,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:c70953da55d3d062332fe9f9",
+        "target": "gigs"
+      },
+      "before": "4e2b82c395461b73239bfcabec20b688304c265e64b7dcf8969257184eced7af",
+      "after": "697ef05f6174af812204c6bb6c0792faf89c1cdea39c15101b25936799d3c478",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 197,
+      "turn": 12,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "697ef05f6174af812204c6bb6c0792faf89c1cdea39c15101b25936799d3c478",
+      "after": "7f1a9d96030fb65f359f61a9d7fb79ee417318eaf7a3d47310b8dcdef575abf9",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 198,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:12"
+        ]
+      },
+      "before": "7f1a9d96030fb65f359f61a9d7fb79ee417318eaf7a3d47310b8dcdef575abf9",
+      "after": "a4f86077212ae83af1ffbcb064dde55a45dfb6886745a1c3641e52bd7897d7ef",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 199,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:45c607f369f081db029dd06f",
+        "target": "gigs"
+      },
+      "before": "a4f86077212ae83af1ffbcb064dde55a45dfb6886745a1c3641e52bd7897d7ef",
+      "after": "3dbef7f8178effbb612f62e005f414fdf315d1cf3952317917ff648b9ed99ffd",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 200,
+      "turn": 12,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "3dbef7f8178effbb612f62e005f414fdf315d1cf3952317917ff648b9ed99ffd",
+      "after": "7ffe952b35b8fc42f59d1f645522ab9db8bde930be66723ec1e186067580b506",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 201,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:20"
+        ]
+      },
+      "before": "7ffe952b35b8fc42f59d1f645522ab9db8bde930be66723ec1e186067580b506",
+      "after": "12884c8d1a5d5ba4eed92ecd36623bbce17a6bdc459aebf1d1c1aab059c69c2b",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 202,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:38f6d145ccc872c4f3f7864f",
+        "target": "gigs"
+      },
+      "before": "12884c8d1a5d5ba4eed92ecd36623bbce17a6bdc459aebf1d1c1aab059c69c2b",
+      "after": "131a038554b4c9f3f706c507fa77d706962206cc429e40130a4d41972d4ff39c",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 203,
+      "turn": 12,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "131a038554b4c9f3f706c507fa77d706962206cc429e40130a4d41972d4ff39c",
+      "after": "15dd7fbf4115b6b15c5e82bb018bb44913fcc2c56bfa1b38a62d55686bf1a8f6",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 204,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:4"
+        ]
+      },
+      "before": "15dd7fbf4115b6b15c5e82bb018bb44913fcc2c56bfa1b38a62d55686bf1a8f6",
+      "after": "eb8fa4f878cafdca0d279e6502493da607bc8e9d8c8fcb6a916ae6cf572aee84",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 205,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:41dde5ce2941ddbd0d1dd6c4",
+        "target": "gigs"
+      },
+      "before": "eb8fa4f878cafdca0d279e6502493da607bc8e9d8c8fcb6a916ae6cf572aee84",
+      "after": "624d07833ffee71a5dc83b489648286ecc89f5094f8dfc6694ce1425d7030636",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 206,
+      "turn": 12,
+      "player": 1,
+      "action": {
+        "action": "block",
+        "card": "1:a846d624d7b2f433e610eaa4"
+      },
+      "before": "624d07833ffee71a5dc83b489648286ecc89f5094f8dfc6694ce1425d7030636",
+      "after": "0a797d06125d469e01aa55dd6a1e7e0151d02182d2adecd6eee842d6f0394e57",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 207,
+      "turn": 12,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "0a797d06125d469e01aa55dd6a1e7e0151d02182d2adecd6eee842d6f0394e57",
+      "after": "b0dcabb095aca6afde5595b4bd4dea08c0fb8808f104227e18d60a12a04b7d80",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 208,
+      "turn": 12,
+      "player": 0,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "b0dcabb095aca6afde5595b4bd4dea08c0fb8808f104227e18d60a12a04b7d80",
+      "after": "524b77f97c586ea8a9aa0ce18540d24f1b0c65961c7db3295531f0427ba69a55",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 209,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "play",
+        "card": "1:ec4c5832d10c80c825760e90",
+        "target": null,
+        "cost": 5
+      },
+      "before": "524b77f97c586ea8a9aa0ce18540d24f1b0c65961c7db3295531f0427ba69a55",
+      "after": "529730673c1f55d84155abf33b626cade078d825c58b11ec19f13cc0dbd0d2ea",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 210,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:ed65eabe1cc386aa8df007ba"
+      },
+      "before": "529730673c1f55d84155abf33b626cade078d825c58b11ec19f13cc0dbd0d2ea",
+      "after": "d62295f06bbd6d32736bd036cdfa5b28d7712b34bfb28144aef0c5fec06998aa",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 211,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:56306933b90a6f8a889ef955"
+      },
+      "before": "d62295f06bbd6d32736bd036cdfa5b28d7712b34bfb28144aef0c5fec06998aa",
+      "after": "ed20935ff04a6d3facf41aa6893d5d18a1ca5c4aeb519be82af35309411b7ce2",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 212,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:e7896a6779893466f63a1e84"
+      },
+      "before": "ed20935ff04a6d3facf41aa6893d5d18a1ca5c4aeb519be82af35309411b7ce2",
+      "after": "bd86a183db2c032be875f8ec7ac56f52e9c374a71330d50c16f40dadcb9a864c",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 213,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:a08b5226daaa319a5a8ab19b"
+      },
+      "before": "bd86a183db2c032be875f8ec7ac56f52e9c374a71330d50c16f40dadcb9a864c",
+      "after": "5127e9220323e2203f8b386a1941587e29a2b2a01a4333eb489aecfda7a0df67",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 214,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:bb6d0cf5e626ab0eb5557970"
+      },
+      "before": "5127e9220323e2203f8b386a1941587e29a2b2a01a4333eb489aecfda7a0df67",
+      "after": "50fd2fdfeafd2056f0731d614dc6c619bc2efa5190ebefa68d4ab38870848e90",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 215,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:bd9d150401fbe3a8be955816",
+        "target": "gigs"
+      },
+      "before": "50fd2fdfeafd2056f0731d614dc6c619bc2efa5190ebefa68d4ab38870848e90",
+      "after": "b1694f490ad4ecaf42290b3021787234577e5dabbe40f9ceb9582624fc961e6c",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 216,
+      "turn": 13,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "b1694f490ad4ecaf42290b3021787234577e5dabbe40f9ceb9582624fc961e6c",
+      "after": "4ad2749954352e037d7b65453e31721417a11bcf23818bb04ec276566fc655cb",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 217,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:20"
+        ]
+      },
+      "before": "4ad2749954352e037d7b65453e31721417a11bcf23818bb04ec276566fc655cb",
+      "after": "7f708c72a264a3a69d1b957d6ea326cde5db60cb33b00d93446bac0a7172f1ea",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 218,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:9b33c23c16ed119c989ecd13",
+        "target": "gigs"
+      },
+      "before": "7f708c72a264a3a69d1b957d6ea326cde5db60cb33b00d93446bac0a7172f1ea",
+      "after": "8905ec3abbd09c19126a122b9e51e53dd1a724ed505d22a960cf38f5b9c34367",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 219,
+      "turn": 13,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "8905ec3abbd09c19126a122b9e51e53dd1a724ed505d22a960cf38f5b9c34367",
+      "after": "8c6667bc1947d109d72549670375d709fda1038909c331ff08f0b306d6ffffec",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 220,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:4"
+        ]
+      },
+      "before": "8c6667bc1947d109d72549670375d709fda1038909c331ff08f0b306d6ffffec",
+      "after": "da412c80c117e9b03076cdb2f0e39b2707deb84bf21e43bc10dc1100ceb999d8",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 221,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "call",
+        "card": "1:bb6d0cf5e626ab0eb5557970",
+        "cost": 1
+      },
+      "before": "da412c80c117e9b03076cdb2f0e39b2707deb84bf21e43bc10dc1100ceb999d8",
+      "after": "480dc12fcd4379b34eea38deba108b0f26a784716fee20fbcb01d6b66fefb6cb",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 222,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "pay",
+        "resource": "1:307e22e872f6a182c938d97a"
+      },
+      "before": "480dc12fcd4379b34eea38deba108b0f26a784716fee20fbcb01d6b66fefb6cb",
+      "after": "8b3fd8ee72ae64b7caccf4700b6e80b63eb9cec690420d66f017c31f1dbbe8ea",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 223,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "resolve",
+        "effect": 7
+      },
+      "before": "67247004f97b4226e200b3b571fdc0c139454bcf9ef5f9a9b044ea3fa7654cab",
+      "after": "dc1528c0f7a8711726a7619bc1bee93a269b9a0a0402f8b690f4e95d9852e3a1",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 224,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "effect",
+        "choice": {
+          "mode": "draw"
+        }
+      },
+      "before": "dc1528c0f7a8711726a7619bc1bee93a269b9a0a0402f8b690f4e95d9852e3a1",
+      "after": "16601c97b57d97c300231c2fd2f9f30e9d5f53412990fa45b284cda633ea9549",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 225,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "sell",
+        "card": "1:feee6ab68665be345ed753a7"
+      },
+      "before": "16601c97b57d97c300231c2fd2f9f30e9d5f53412990fa45b284cda633ea9549",
+      "after": "fdea631906fb6b0491d4fbd7d4faf19dce78a3cb38281c2d53ff4cb29efc95e5",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 226,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:7e6401cf2479e7a15b98c722",
+        "target": "gigs"
+      },
+      "before": "fdea631906fb6b0491d4fbd7d4faf19dce78a3cb38281c2d53ff4cb29efc95e5",
+      "after": "5425caec7e7bd904b331e05b21b7ef8382235ca7d958e22af354bd0c97eb82a7",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 227,
+      "turn": 13,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "5425caec7e7bd904b331e05b21b7ef8382235ca7d958e22af354bd0c97eb82a7",
+      "after": "e186028e0efeb5543f7e537231c62e48ac6181a204983f89ed47cb3a6d2528e1",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 228,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:20"
+        ]
+      },
+      "before": "e186028e0efeb5543f7e537231c62e48ac6181a204983f89ed47cb3a6d2528e1",
+      "after": "fa541a796a39276acef8c5df0ae8a4956291964e839775be20eacd2b27ee0ff6",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 229,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:5d2bf65c3f0ce858588f8f31",
+        "target": "gigs"
+      },
+      "before": "fa541a796a39276acef8c5df0ae8a4956291964e839775be20eacd2b27ee0ff6",
+      "after": "de272186e9d2f07f1f5da18bc2eed12c6d2b64cc59a335fc909c1b2911c47df3",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 230,
+      "turn": 13,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "de272186e9d2f07f1f5da18bc2eed12c6d2b64cc59a335fc909c1b2911c47df3",
+      "after": "7de0273f7eb91ad0d7fdc2a74fcd4cde5a28c07ff1eee7ed227e4e1533a459c4",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 231,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:12"
+        ]
+      },
+      "before": "7de0273f7eb91ad0d7fdc2a74fcd4cde5a28c07ff1eee7ed227e4e1533a459c4",
+      "after": "937a2926e2838b4849cd256864a9108a98cdf58de624d0dcf6608c45859857e7",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 232,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "attack",
+        "card": "1:b6d4f1dd05408092586a1a43",
+        "target": "gigs"
+      },
+      "before": "937a2926e2838b4849cd256864a9108a98cdf58de624d0dcf6608c45859857e7",
+      "after": "bff10a3c2b697d71b1cc262236c7ec9eeb2560441a6741ecfe18ccc652fafa27",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 233,
+      "turn": 13,
+      "player": 0,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "bff10a3c2b697d71b1cc262236c7ec9eeb2560441a6741ecfe18ccc652fafa27",
+      "after": "a0373445f7a0ab634ec4bd2e6c5fb65876ce96fe4ccaaab1cc1c5a4fadcd4575",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 234,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:4"
+        ]
+      },
+      "before": "a0373445f7a0ab634ec4bd2e6c5fb65876ce96fe4ccaaab1cc1c5a4fadcd4575",
+      "after": "c4b3ad886362e421e593b96f9b4ebdcae34fd1d8200a5113b6e0605258f0eaef",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 235,
+      "turn": 13,
+      "player": 1,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "c4b3ad886362e421e593b96f9b4ebdcae34fd1d8200a5113b6e0605258f0eaef",
+      "after": "f25f649398f6e91f853bc4d5364fa9920d0ceb7aee526a3570815d91acd2d59b",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 236,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "play",
+        "card": "0:5fdeabe319c7300ee369dad6",
+        "target": null,
+        "cost": 3
+      },
+      "before": "f25f649398f6e91f853bc4d5364fa9920d0ceb7aee526a3570815d91acd2d59b",
+      "after": "7f389e555c4ab9d3682566387bf72c994dd6164400b98e254c3a31b716d451a3",
+      "seconds": 0.0024
+    },
+    {
+      "sequence": 237,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:baa2bfdebb17580406575196"
+      },
+      "before": "7f389e555c4ab9d3682566387bf72c994dd6164400b98e254c3a31b716d451a3",
+      "after": "8e12f944602b9d8bac152ae2aa39dd24bb355ceeac96f8746bccde8371f2a9bc",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 238,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:e1a813a1f39a83d6699c2abc"
+      },
+      "before": "8e12f944602b9d8bac152ae2aa39dd24bb355ceeac96f8746bccde8371f2a9bc",
+      "after": "2c5e9b40df0ba47211e5e1d3cefe7cfab70cc439953f7469c6e8108df262c5af",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 239,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "pay",
+        "resource": "0:e24a9b152e41ae8e3b81fc1d"
+      },
+      "before": "2c5e9b40df0ba47211e5e1d3cefe7cfab70cc439953f7469c6e8108df262c5af",
+      "after": "fa87795d6d8022e0f6fda2ee3f4e6d81d734d730fe5dc9830ffc01c4bf957254",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 240,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "resolve",
+        "effect": 8
+      },
+      "before": "19b036c5f4eafae6e55c3d66c6cfd2dca3b0e1d4e363cbe9735f82bd304c0a2c",
+      "after": "70999b85e90b44f22d8415ea3409f92c5b08556e65461dc51ebdde52c5c1ec31",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 241,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "effect",
+        "choice": {
+          "target": "0:7763e4e2ce9a9131ed731be5"
+        }
+      },
+      "before": "70999b85e90b44f22d8415ea3409f92c5b08556e65461dc51ebdde52c5c1ec31",
+      "after": "67b09bd4f129dc5ddd1a68a23dac57587718a9f8160b7ec48970a8fe3e714af2",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 242,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:7763e4e2ce9a9131ed731be5",
+        "target": "gigs"
+      },
+      "before": "67b09bd4f129dc5ddd1a68a23dac57587718a9f8160b7ec48970a8fe3e714af2",
+      "after": "4d8cdf7ae9281054ff669b50476686ea670775b37f40b3249169bdc2db4de324",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 243,
+      "turn": 14,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "4d8cdf7ae9281054ff669b50476686ea670775b37f40b3249169bdc2db4de324",
+      "after": "ffbe566e761bb63fe18ac1b7f953a716a181e965bff33a116147a9bc6574833f",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 244,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:10"
+        ]
+      },
+      "before": "ffbe566e761bb63fe18ac1b7f953a716a181e965bff33a116147a9bc6574833f",
+      "after": "65849ff6db3579cca6cb73214319f33594a273ed4a600c5ba5ec9ffeba292f4c",
+      "seconds": 0.002
+    },
+    {
+      "sequence": 245,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:c70953da55d3d062332fe9f9",
+        "target": "gigs"
+      },
+      "before": "65849ff6db3579cca6cb73214319f33594a273ed4a600c5ba5ec9ffeba292f4c",
+      "after": "9154eb5c7012b04060a23c01f3039bf0448e1a0238cd6d029ee8a745468dfd9f",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 246,
+      "turn": 14,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "9154eb5c7012b04060a23c01f3039bf0448e1a0238cd6d029ee8a745468dfd9f",
+      "after": "21eb834f8c01f1e4211f20851aefd666e8d252aabdf9164959e49c585ce3ba7a",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 247,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:6"
+        ]
+      },
+      "before": "21eb834f8c01f1e4211f20851aefd666e8d252aabdf9164959e49c585ce3ba7a",
+      "after": "bb595f857979406f260525a49290b5f33a87a605012fca3dcd28f9bee986810d",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 248,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:38f6d145ccc872c4f3f7864f",
+        "target": "gigs"
+      },
+      "before": "bb595f857979406f260525a49290b5f33a87a605012fca3dcd28f9bee986810d",
+      "after": "80e5ea52f500eb9195501335dc272aaeadcd8105834213cc1108281644474abe",
+      "seconds": 0.0024
+    },
+    {
+      "sequence": 249,
+      "turn": 14,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "80e5ea52f500eb9195501335dc272aaeadcd8105834213cc1108281644474abe",
+      "after": "f81f399509ae2fde94dee199e5529896328b9f00dd43f8228d0373e9172fa207",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 250,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g0:4"
+        ]
+      },
+      "before": "f81f399509ae2fde94dee199e5529896328b9f00dd43f8228d0373e9172fa207",
+      "after": "442550766d656a0f625ccb905e461ad998f0741593af0363702a529b68453a70",
+      "seconds": 0.0025
+    },
+    {
+      "sequence": 251,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "attack",
+        "card": "0:45c607f369f081db029dd06f",
+        "target": "gigs"
+      },
+      "before": "442550766d656a0f625ccb905e461ad998f0741593af0363702a529b68453a70",
+      "after": "86138538d80b7acb1ff7e0ed43807add9497739050457421687997f8e543b424",
+      "seconds": 0.0023
+    },
+    {
+      "sequence": 252,
+      "turn": 14,
+      "player": 1,
+      "action": {
+        "action": "end_reactions"
+      },
+      "before": "86138538d80b7acb1ff7e0ed43807add9497739050457421687997f8e543b424",
+      "after": "035af0f05b8aaca9b130240149dec8ef44189872cfdaa2a2d39c76e1e4fd2535",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 253,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "steal",
+        "gigs": [
+          "g1:6"
+        ]
+      },
+      "before": "035af0f05b8aaca9b130240149dec8ef44189872cfdaa2a2d39c76e1e4fd2535",
+      "after": "13a75ba0d588ee0c001b3373e4a871252f7a9806fb59e5d4072f7db21d063da0",
+      "seconds": 0.0021
+    },
+    {
+      "sequence": 254,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "activate",
+        "card": "0:750d4bc244c61f1fd134e3e3"
+      },
+      "before": "13a75ba0d588ee0c001b3373e4a871252f7a9806fb59e5d4072f7db21d063da0",
+      "after": "4233070e5dbffdfa409332e05161af08a599545b5036328d5c620beb6c4c5622",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 255,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "effect",
+        "choice": {
+          "gig": "g0:6",
+          "value": 4
+        }
+      },
+      "before": "4233070e5dbffdfa409332e05161af08a599545b5036328d5c620beb6c4c5622",
+      "after": "b11f6356bb6d54a259d2affeb70aea11645f363f4b490b575be09a139ad1f1d6",
+      "seconds": 0.0022
+    },
+    {
+      "sequence": 256,
+      "turn": 14,
+      "player": 0,
+      "action": {
+        "action": "end_turn"
+      },
+      "before": "b11f6356bb6d54a259d2affeb70aea11645f363f4b490b575be09a139ad1f1d6",
+      "after": "edd9ac16fb1f80ce456612b05816f9d6d55904795e3d335918dc3cfae2649e62",
+      "seconds": 0.0022
+    }
+  ],
+  "status": "completed",
+  "started_at": "2026-11-10T05:06:19.293563+00:00",
+  "winner": 1,
+  "reason": "overtime",
+  "turns": 14,
+  "seconds": 0.71,
+  "action_count": 256
+}

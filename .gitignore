@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+runs/
+*.tmp
+*.log
+.env
+.env.*
+*.key
+*.pem
+node_modules/
+build/
+dist/
