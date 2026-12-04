@@ -188,7 +188,7 @@ class DashboardSecurity(unittest.TestCase):
     def setUp(self):
         import app as m;self.m=m;m.app.config.update(AUTH_TOKEN=None,LOCAL_ONLY=True)
     def tearDown(self):self.m.app.config.update(AUTH_TOKEN=None,LOCAL_ONLY=True)
-    def test_default_localhost_only(self):
+    def test_localhost_only_mode_rejects_foreign_host(self):
         with self.m.app.test_client() as c:
             self.assertEqual(c.get('/api/catalog',base_url='http://127.0.0.1:5000').status_code,200)
             self.assertEqual(c.get('/api/catalog',base_url='http://localhost:5000').status_code,200)
@@ -205,11 +205,19 @@ class DashboardSecurity(unittest.TestCase):
             self.assertEqual(c.get('/api/catalog',headers={'Authorization':'Bearer s3cret-token-123'}).status_code,200)
             basic='Basic '+base64.b64encode(b'user:s3cret-token-123').decode()
             self.assertEqual(c.get('/',headers={'Authorization':basic}).status_code,200)
-    def test_refuses_exposed_start_without_token(self):
-        with mock.patch.dict(os.environ,{'REDLINE_TOKEN':''}):
-            with self.assertRaises(SystemExit):self.m.main(['--host','0.0.0.0'])
-            with mock.patch.object(self.m.app,'run') as run:
-                self.m.main(['--port','5001']);run.assert_called_once();self.assertEqual(run.call_args.kwargs['host'],'127.0.0.1')
+    def test_default_binds_all_interfaces_open_with_warning(self):
+        with mock.patch.dict(os.environ,{'REDLINE_TOKEN':''}),mock.patch.object(self.m.app,'run') as run,mock.patch('builtins.print') as pr:
+            self.m.main([]);self.assertEqual(run.call_args.kwargs['host'],'0.0.0.0');self.assertIsNone(self.m.app.config['AUTH_TOKEN']);self.assertFalse(self.m.app.config['LOCAL_ONLY'])
+            self.assertIn('NO login',' '.join(str(c.args[0]) for c in pr.call_args_list))
+        with self.m.app.test_client() as c:self.assertEqual(c.get('/api/catalog',base_url='http://192.168.1.50:5000').status_code,200)
+    def test_token_enables_login_and_short_token_rejected(self):
+        with mock.patch.dict(os.environ,{'REDLINE_TOKEN':'abcdefghijkl'}),mock.patch.object(self.m.app,'run'):
+            self.m.main([]);self.assertEqual(self.m.app.config['AUTH_TOKEN'],'abcdefghijkl')
+        with mock.patch.dict(os.environ,{'REDLINE_TOKEN':'short'}):
+            with self.assertRaises(SystemExit):self.m.main([])
+    def test_localhost_flag(self):
+        with mock.patch.dict(os.environ,{'REDLINE_TOKEN':''}),mock.patch.object(self.m.app,'run') as run:
+            self.m.main(['--host','127.0.0.1']);self.assertEqual(run.call_args.kwargs['host'],'127.0.0.1');self.assertTrue(self.m.app.config['LOCAL_ONLY'])
     def test_api_keys_not_exposed(self):
         with mock.patch.dict(os.environ,{'ANTHROPIC_API_KEY':'sk-secret-xyz','OPENAI_API_KEY':'sk-secret-abc'}):
             with self.m.app.test_client() as c:

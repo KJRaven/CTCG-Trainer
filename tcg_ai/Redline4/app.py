@@ -122,17 +122,17 @@ def transcript(run_id,match_id):
     return send_from_directory(run_path(run_id)/'matches',match_id+'.json',as_attachment=True)
 
 def main(argv=None):
-    ap=argparse.ArgumentParser(description='Redline4 dashboard (localhost-only by default)')
-    ap.add_argument('--host',default=os.environ.get('REDLINE_HOST','127.0.0.1'),help='Interface to bind (default 127.0.0.1). A non-loopback value, e.g. 0.0.0.0, exposes the dashboard to the network and requires REDLINE_TOKEN.')
+    ap=argparse.ArgumentParser(description='Redline4 dashboard (listens on all interfaces by default)')
+    ap.add_argument('--host',default=os.environ.get('REDLINE_HOST','0.0.0.0'),help='Interface to bind (default 0.0.0.0, reachable from your network). Use 127.0.0.1 for localhost-only.')
     ap.add_argument('--port',type=int,default=int(os.environ.get('REDLINE_PORT','5000')))
     a=ap.parse_args(argv)
     token=os.environ.get('REDLINE_TOKEN','').strip()
+    if token and len(token)<12:raise SystemExit('REDLINE_TOKEN must be at least 12 characters (or unset it to disable login).')
     exposed=not is_loopback(a.host)
-    if exposed and len(token)<12:
-        raise SystemExit('Refusing to expose the dashboard without authentication: set REDLINE_TOKEN (at least 12 characters) in the environment, or bind to 127.0.0.1.')
     app.config['LOCAL_ONLY']=not exposed
-    app.config['AUTH_TOKEN']=token if exposed else None
-    if exposed:print(f'Network access ENABLED on {a.host}:{a.port}. Sign in with any username and the REDLINE_TOKEN value as password. Traffic is plain HTTP; use a trusted network or a TLS tunnel.')
+    app.config['AUTH_TOKEN']=token or None
+    if token:print('Login required: use any username and the REDLINE_TOKEN value as the password. Traffic is plain HTTP.')
+    elif exposed:print(f'WARNING: dashboard is open to the network on {a.host}:{a.port} with NO login. Anyone who can reach this port can start runs and download results. Set REDLINE_TOKEN to require a password, or use --host 127.0.0.1.')
     print(f'Open http://127.0.0.1:{a.port} — keep this terminal open')
     app.run(host=a.host,port=a.port,debug=False,threaded=True)
 
