@@ -1,7 +1,9 @@
 """Choice-only agents. A model error never becomes a pass or an invented win."""
-import json,os,random
+import json,os,random,time
+from http.client import HTTPException
 from card_catalog import CardCatalog
 from urllib.request import Request,build_opener,ProxyHandler
+from urllib.error import HTTPError,URLError
 
 GUIDE='''You play Cyberpunk TCG. Choose only one action_id from the provided legal menu.
 The engine resolves all rules. You will be asked again after each choice; playing a card does NOT end the turn.
@@ -31,14 +33,18 @@ class LLMAgent:
         cat=CardCatalog()
         def info(name):
             c=cat.lookup(name);return {k:c[k] for k in ('name','type','color','ram','cost','power','sellable','rules_text')}
+        # Match IDs say nothing to a model and push the prompt past an 8K context.
+        if 'evaluation' in report:report={**report,'evaluation':{k:v for k,v in report['evaluation'].items() if k not in ('match_ids','interval_note')}}
         menu={str(i):{'remove':info(m['remove']),'add':info(m['add'])} for i,m in enumerate(mutations)}
         prompt=json.dumps({'task':'Choose one legal deck swap to improve the losing deck. Return {"action_id":"..."}. No claim of guaranteed improvement.', 'evaluation':report,'legal_actions':menu})
+        errors=[]
         for _ in range(self.retries):
             try:
                 x=parse_json(self.complete(prompt))
                 if isinstance(x,dict) and set(x)=={'action_id'} and isinstance(x['action_id'],str) and x['action_id'] in menu:return int(x['action_id'])
-            except Exception:pass
-        raise AgentError('Optimizer did not choose a valid mutation')
+                errors.append('invalid action_id')
+            except Exception as e:errors.append(type(e).__name__+': '+str(e))
+        raise AgentError('Optimizer did not choose a valid mutation: '+'; '.join(errors))
 
 def parse_json(text):
     """Parse model output as JSON, tolerating a ```json fence."""
@@ -49,7 +55,9 @@ def parse_json(text):
 class OllamaAgent(LLMAgent):
     def __init__(self,model,url='http://localhost:11434',timeout=120,retries=3):
         self.model=model;self.url=url.rstrip('/');self.timeout=timeout;self.retries=retries
-        self.opener=build_opener(ProxyHandler({}))
+        self.opener=build_opener(ProxyHandler({}));self.connected=False
+    # Waits for a restarting server, about 4 minutes in all.
+    DROP_DELAYS=(2,5,10,20,30,60,60,60)
     def request(self,prompt):
         # think=False: thinking models otherwise return empty or whitespace-only replies under a constrained format.
         # Constrain the reply to the menu keys; local models otherwise answer with the action name.
@@ -57,7 +65,14 @@ class OllamaAgent(LLMAgent):
         schema={'type':'object','properties':{'action_id':{'type':'string','enum':ids}},'required':['action_id'],'additionalProperties':False}
         payload={'model':self.model,'prompt':prompt,'system':GUIDE,'stream':False,'format':schema,'think':False,'options':{'temperature':0.2,'num_predict':256,'num_ctx':16384}}
         req=Request(self.url+'/api/generate',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
-        with self.opener.open(req,timeout=self.timeout) as r:return json.loads(r.read())
+        # Only a server that has already answered is waited for, so a wrong URL still fails at once.
+        for delay in (*(self.DROP_DELAYS if self.connected else ()),None):
+            try:
+                with self.opener.open(req,timeout=self.timeout) as r:body=json.loads(r.read())
+                self.connected=True;return body
+            except (URLError,ConnectionError,HTTPException) as e:
+                if delay is None or (isinstance(e,HTTPError) and e.code not in (502,503)):raise
+                time.sleep(delay)
     def complete(self,prompt):return self.request(prompt)['response']
 
 class ClaudeAgent(LLMAgent):

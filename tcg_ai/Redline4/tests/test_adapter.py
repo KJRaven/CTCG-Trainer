@@ -1,7 +1,17 @@
-import json,threading,unittest
+import io,json,threading,unittest
+from unittest import mock
+from urllib.error import URLError
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from agents import OllamaAgent
 class Adapter(unittest.TestCase):
+    def test_retries_a_dropped_connection_only_after_a_first_answer(self):
+        down=URLError('refused');ok=lambda:io.BytesIO(b'{"response":"x"}')
+        agent=OllamaAgent('m');prompt='{"legal_actions":{"0":{}}}'
+        with mock.patch('time.sleep') as sleep:
+            with mock.patch.object(agent.opener,'open',side_effect=[down]),self.assertRaises(URLError):agent.request(prompt)
+            with mock.patch.object(agent.opener,'open',side_effect=[ok(),down,down,ok()]):
+                agent.request(prompt);self.assertEqual(agent.request(prompt)['response'],'x')
+            self.assertEqual(sleep.call_count,2)
     def test_real_http_transport(self):
         received=[]
         class Handler(BaseHTTPRequestHandler):
